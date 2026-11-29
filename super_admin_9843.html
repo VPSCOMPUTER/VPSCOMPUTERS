@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VPS Cafe Pro — Super Admin Activation Panel</title>
+<script src="firebase_config.js"></script>
+<style>
+  :root {
+    --primary: #1d4ed8; --dark: #0f172a; --success: #15803d; --warning: #b45309;
+    --danger: #b91c1c; --bg: #f1f5f9; --card: #ffffff; --border: #e2e8f0; --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--dark); min-height: 100vh; }
+  button { cursor: pointer; border: none; border-radius: 8px; font-weight: 600; padding: 8px 12px; font-size: 13px; }
+  input, select { border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 13.5px; outline: none; width: 100%; }
+  .topbar { background: var(--dark); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .container { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 26px; font-weight: 800; margin-top: 6px; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-warning { background: #d97706; color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-outline { background: #fff; color: var(--dark); border: 1px solid var(--border); }
+  .btn-sm { padding: 5px 8px; font-size: 11.5px; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .b-pending { background: #fef3c7; color: #92400e; }
+  .b-active { background: #dcfce7; color: #166534; }
+  .b-expired { background: #fee2e2; color: #991b1b; }
+  .b-suspended { background: #e2e8f0; color: #334155; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab { background: #e2e8f0; color: #334155; border-radius: 99px; padding: 6px 12px; font-size: 12.5px; }
+  .tab.active { background: var(--primary); color: #fff; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; font-size: 11.5px; text-transform: uppercase; color: #475569; }
+  .gate { position: fixed; inset: 0; background: linear-gradient(135deg,#0f172a,#1e3a8a); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .gate-box { background: #fff; border-radius: 16px; padding: 26px; width: 100%; max-width: 380px; text-align: center; }
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 90; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 14px; padding: 20px; width: 100%; max-width: 460px; }
+  .fg { margin-bottom: 10px; text-align: left; }
+  .fg label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--dark); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; display: none; z-index: 200; }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ADMIN PIN LOGIN -->
+<div id="adminGate" class="gate">
+  <div class="gate-box">
+    <div style="font-size:32px;">&#128737;&#65039;</div>
+    <h2 style="font-size:20px;margin:6px 0;">VPS Super Admin</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Online Customer License &amp; Activation Control</p>
+    <div class="fg">
+      <label>Admin PIN</label>
+      <input id="adminPinInput" type="password" placeholder="Enter Admin PIN (Default: 9843)" onkeydown="if(event.key==='Enter') loginAdmin()" />
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:6px;" onclick="loginAdmin()">Unlock Super Admin Panel</button>
+    <div id="modeNote" style="font-size:11.5px;color:var(--muted);margin-top:12px;"></div>
+  </div>
+</div>
+
+<div id="adminMain" style="display:none;">
+  <header class="topbar">
+    <div>
+      <h1 style="font-size:18px;">VPS Cafe Pro — Super Admin Activation Panel</h1>
+      <div style="font-size:12px;color:#94a3b8;" id="cloudStatusText">Connecting...</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-outline" style="background:#1e293b;color:#fff;border-color:#334155;" onclick="loadLicenses()">&#128260; Refresh</button>
+      <button class="btn-primary" onclick="openAddModal()">+ Add / Pre-Activate Customer</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-4">
+      <div class="card"><div class="kpi-lbl">Total Registered</div><div class="kpi-val" id="kTotal">0</div></div>
+      <div class="card"><div class="kpi-lbl">Pending Approval</div><div class="kpi-val" style="color:var(--warning);" id="kPending">0</div></div>
+      <div class="card"><div class="kpi-lbl">Active Customers</div><div class="kpi-val" style="color:var(--success);" id="kActive">0</div></div>
+      <div class="card"><div class="kpi-lbl">Expired / Suspended</div><div class="kpi-val" style="color:var(--danger);" id="kExpired">0</div></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div class="tabs" id="filterTabs"></div>
+        <input id="searchBox" style="max-width:280px;" placeholder="Search Shop, Owner, Mobile, City..." oninput="renderTable()" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Shop &amp; City</th>
+              <th>Owner &amp; Mobile</th>
+              <th>Registered / Last Login</th>
+              <th>Status &amp; Validity</th>
+              <th>One-Click Online Activation</th>
+            </tr>
+          </thead>
+          <tbody id="custTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD CUSTOMER MODAL -->
+<div id="addModal" class="modal">
+  <div class="modal-card">
+    <h3 style="margin-bottom:12px;">Add &amp; Pre-Activate Customer</h3>
+    <div class="fg"><label>Shop Name</label><input id="mShop" placeholder="e.g., Sri Balaji e-Sevai" /></div>
+    <div class="fg"><label>Owner Name</label><input id="mOwner" /></div>
+    <div class="fg"><label>Mobile Number (10 digits)</label><input id="mMobile" maxlength="10" /></div>
+    <div class="fg"><label>City / District</label><input id="mCity" /></div>
+    <div class="fg"><label>Activation Plan</label>
+      <select id="mDays">
+        <option value="7">7 Days (Free Trial)</option>
+        <option value="30" selected>30 Days (1 Month)</option>
+        <option value="90">90 Days (3 Months)</option>
+        <option value="365">365 Days (1 Year)</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button class="btn-outline" onclick="closeAddModal()">Cancel</button>
+      <button class="btn-primary" onclick="saveManualCustomer()">Save &amp; Activate</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEMO_CLOUD_DB_KEY = "VPS_DEMO_CLOUD_LICENSES_V2";
+let allLicenses = [];
+let activeFilter = "ALL";
+
+function getCloudUrl() {
+  return ((window.VPS_CLOUD_CONFIG || {}).dbUrl || "").trim().replace(/\/+$/, "");
+}
+function isDemoCloud() { return !getCloudUrl(); }
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+window.onload = () => {
+  document.getElementById("modeNote").textContent = isDemoCloud()
+    ? "Running in Local Demo Mode (Paste Firebase URL in firebase_config.js for Online Sync)"
+    : "Connected to Firebase Realtime Database";
+};
+
+function loginAdmin() {
+  const expected = String((window.VPS_CLOUD_CONFIG || {}).adminPin || "9843");
+  const entered = document.getElementById("adminPinInput").value.trim();
+  if (entered !== expected) { toast("Incorrect Admin PIN!"); return; }
+  document.getElementById("adminGate").style.display = "none";
+  document.getElementById("adminMain").style.display = "block";
+  document.getElementById("cloudStatusText").textContent = isDemoCloud()
+    ? "Local Demo Mode (Same-PC Testing) — Add Firebase URL in firebase_config.js to go Live"
+    : "Live Cloud Connected: " + getCloudUrl();
+  loadLicenses();
+}
+
+async function loadLicenses() {
+  try {
+    let data = {};
+    if (isDemoCloud()) {
+      data = JSON.parse(localStorage.getItem(DEMO_CLOUD_DB_KEY) || "{}");
+    } else {
+      const res = await fetch(`${getCloudUrl()}/licenses.json`);
+      data = (await res.json()) || {};
+    }
+    allLicenses = Object.values(data).filter(Boolean).sort((a, b) => (b.registeredAt || "").localeCompare(a.registeredAt || ""));
+    renderStatsAndTabs();
+    renderTable();
+  } catch (e) {
+    toast("Failed to load licenses from server!");
+  }
+}
+
+function getEffectiveStatus(lic) {
+  if (lic.status === "SUSPENDED") return "SUSPENDED";
+  if (lic.status === "ACTIVE" && lic.expiryDate) {
+    const today = new Date().toISOString().slice(0, 10);
+    return today <= lic.expiryDate ? "ACTIVE" : "EXPIRED";
+  }
+  return "PENDING";
+}
+
+function daysLeft(expiryDate) {
+  if (!expiryDate) return 0;
+  const diff = (new Date(expiryDate + "T23:59:59") - new Date()) / 86400000;
+  return Math.ceil(diff);
+}
+
+function renderStatsAndTabs() {
+  let pending = 0, active = 0, expired = 0;
+  allLicenses.forEach(l => {
+    const st = getEffectiveStatus(l);
+    if (st === "PENDING") pending++;
+    else if (st === "ACTIVE") active++;
+    else expired++;
+  });
+  document.getElementById("kTotal").textContent = allLicenses.length;
+  document.getElementById("kPending").textContent = pending;
+  document.getElementById("kActive").textContent = active;
+  document.getElementById("kExpired").textContent = expired;
+
+  const tabs = [
+    ["ALL", `All (${allLicenses.length})`],
+    ["PENDING", `Pending (${pending})`],
+    ["ACTIVE", `Active (${active})`],
+    ["EXPIRED", `Expired / Suspended (${expired})`]
+  ];
+  document.getElementById("filterTabs").innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="tab ${activeFilter === k ? "active" : ""}" onclick="activeFilter='${k}';renderStatsAndTabs();renderTable()">${lbl}</button>`
+  ).join("");
+}
+
+function renderTable() {
+  const q = (document.getElementById("searchBox").value || "").toLowerCase();
+  const list = allLicenses.filter(l => {
+    const st = getEffectiveStatus(l);
+    const fOk = activeFilter === "ALL" || (activeFilter === "EXPIRED" ? (st === "EXPIRED" || st === "SUSPENDED") : st === activeFilter);
+    const qOk = !q || (l.shopName || "").toLowerCase().includes(q) || (l.ownerName || "").toLowerCase().includes(q) || (l.mobile || "").includes(q) || (l.city || "").toLowerCase().includes(q);
+    return fOk && qOk;
+  });
+
+  document.getElementById("custTableBody").innerHTML = list.map(l => {
+    const st = getEffectiveStatus(l);
+    const bCls = st === "ACTIVE" ? "b-active" : (st === "PENDING" ? "b-pending" : (st === "SUSPENDED" ? "b-suspended" : "b-expired"));
+    const dLeft = st === "ACTIVE" ? ` (${daysLeft(l.expiryDate)} days left)` : "";
+    return `<tr>
+      <td><b>${l.shopName}</b><br/><span style="font-size:11.5px;color:var(--muted);">${l.city || "-"}</span><br/><span style="font-size:11px;color:#1d4ed8;font-family:monospace;">MAC: ${l.macId || "Not Linked"} ${l.pcName ? "(" + l.pcName + ")" : ""}</span></td>
+      <td>${l.ownerName || "-"}<br/><b>${l.mobile}</b></td>
+      <td style="font-size:12px;">
+        Reg: ${(l.registeredAt || "").slice(0, 10)}<br/>
+        <span style="color:var(--muted);">Login: ${l.lastLoginAt ? new Date(l.lastLoginAt).toLocaleString("en-IN") : "-"}</span>
+      </td>
+      <td>
+        <span class="badge ${bCls}">${st}</span><br/>
+        <span style="font-size:11.5px;color:#334155;">${l.expiryDate ? "Till: " + l.expiryDate + dLeft : "Not activated"}</span>
+      </td>
+      <td>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn-sm btn-outline" onclick="activateDays('${l.mobile}',7,'Trial')">+7d Trial</button>
+          <button class="btn-sm btn-primary" onclick="activateDays('${l.mobile}',30,'Monthly')">+1 Month</button>
+          <button class="btn-sm btn-success" onclick="activateDays('${l.mobile}',365,'Yearly')">+1 Year</button>
+          <button class="btn-sm btn-warning" onclick="notifyWhatsApp('${l.mobile}')">&#128172; WA</button>
+          <button class="btn-sm btn-outline" onclick="resetMac('${l.mobile}')" title="Unlink PC MAC ID so customer can login on a new PC">Reset MAC</button>
+          <button class="btn-sm btn-danger" onclick="suspendUser('${l.mobile}')">Suspend</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">No customers found.</td></tr>`;
+}
+
+async function saveRecord(mobile, record) {
+  if (isDemoCloud()) {
+    const db = JSON.parse(localStorage.getItem(DEMO_CLOUD_DB_KEY) || "{}");
+    db[mobile] = record;
+    localStorage.setItem(DEMO_CLOUD_DB_KEY, JSON.stringify(db));
+  } else {
+    await fetch(`${getCloudUrl()}/licenses/${mobile}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    });
+  }
+}
+
+async function activateDays(mobile, days, planName) {
+  const lic = allLicenses.find(x => x.mobile === mobile);
+  if (!lic) return;
+  const baseDate = (lic.expiryDate && getEffectiveStatus(lic) === "ACTIVE") ? new Date(lic.expiryDate) : new Date();
+  baseDate.setDate(baseDate.getDate() + days);
+  lic.status = "ACTIVE";
+  lic.plan = planName;
+  lic.expiryDate = baseDate.toISOString().slice(0, 10);
+  lic.activatedAt = new Date().toISOString();
+  await saveRecord(mobile, lic);
+  renderStatsAndTabs(); renderTable();
+  toast(`${lic.shopName} activated till ${lic.expiryDate}!`);
+}
+
+
+async function resetMac(mobile) {
+  const lic = allLicenses.find(x => x.mobile === mobile);
+  if (!lic || !confirm(`Reset MAC ID for ${lic.shopName} (${mobile})? They can then login on a new PC.`)) return;
+  const oldClean = lic.cleanMac;
+  lic.macId = "";
+  lic.cleanMac = "";
+  lic.pcName = "";
+  await saveRecord(mobile, lic);
+  if (oldClean) {
+    if (isDemoCloud()) {
+      const idx = JSON.parse(localStorage.getItem("VPS_DEMO_MAC_INDEX_V3") || "{}");
+      delete idx[oldClean];
+      localStorage.setItem("VPS_DEMO_MAC_INDEX_V3", JSON.stringify(idx));
+    } else {
+      await fetch(`${getCloudUrl()}/mac_index/${oldClean}.json`, { method: "DELETE" });
+    }
+  }
+  renderTable();
+  toast(`MAC ID reset for ${lic.shopName}!`);
+}
+
+async function suspendUser(mobile) {
+  const lic = allLicenses.find(x => x.mobile === mobile);
+  if (!lic || !confirm(`Suspend ${lic.shopName} (${mobile})?`)) return;
+  lic.status = "SUSPENDED";
+  await saveRecord(mobile, lic);
+  renderStatsAndTabs(); renderTable();
+  toast(`${lic.shopName} suspended.`);
+}
+
+function notifyWhatsApp(mobile) {
+  const lic = allLicenses.find(x => x.mobile === mobile);
+  if (!lic) return;
+  const st = getEffectiveStatus(lic);
+  const msg = st === "ACTIVE"
+    ? `வணக்கம் ${lic.ownerName}! உங்களது *${lic.shopName}* VPS Cafe Pro கணக்கு வெற்றிகரமாக ACTIVATE செய்யப்பட்டுவிட்டது.\nValid Till: *${lic.expiryDate}* (${lic.plan}).\nஇப்போது App-ல் 'Check Activation Status' பட்டனை அழுத்தி பயன்படுத்தலாம்!`
+    : `வணக்கம் ${lic.ownerName}! உங்களது *${lic.shopName}* VPS Cafe Pro சந்தா முடிவடைந்துவிட்டது. தொடர UPI மூலம் புதுப்பித்துக்கொள்ளவும்.`;
+  window.open(`https://wa.me/91${mobile}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function openAddModal() { document.getElementById("addModal").classList.add("open"); }
+function closeAddModal() { document.getElementById("addModal").classList.remove("open"); }
+async function saveManualCustomer() {
+  const shopName = document.getElementById("mShop").value.trim();
+  const ownerName = document.getElementById("mOwner").value.trim();
+  const mobile = document.getElementById("mMobile").value.replace(/\D/g, "");
+  const city = document.getElementById("mCity").value.trim();
+  const days = Number(document.getElementById("mDays").value || 30);
+  if (!shopName || mobile.length !== 10) { toast("Enter Shop Name & 10-digit Mobile!"); return; }
+  const exp = new Date(); exp.setDate(exp.getDate() + days);
+  const rec = {
+    mobile, shopName, ownerName: ownerName || "Owner", city, email: "",
+    status: "ACTIVE", plan: days + " Days",
+    registeredAt: new Date().toISOString(), lastLoginAt: "",
+    expiryDate: exp.toISOString().slice(0, 10)
+  };
+  await saveRecord(mobile, rec);
+  closeAddModal();
+  await loadLicenses();
+  toast(`Added & Activated ${shopName}!`);
+}
+</script>
+</body>
+</html>
