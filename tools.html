@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPS Smart Tools Hub | VPS COMPUTERS AND PRINTERS</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Client-side PDF & QR Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+    .nav-item.active {
+      background: linear-gradient(90deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+    .nav-item:not(.active):hover {
+      background: rgba(255,255,255,0.08);
+    }
+    .tool-section { display: none; }
+    .tool-section.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #clean-print-area, #clean-print-area * { visibility: visible !important; }
+      #clean-print-area {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 99999 !important;
+      }
+      @page { margin: 8mm; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+<!-- CLEAN PRINT CONTAINER -->
+<div id="clean-print-area" class="hidden print:block"></div>
+
+<!-- FILE PREVIEW MODAL -->
+<div id="file-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between px-4 py-3 border-b bg-slate-50">
+      <h3 id="preview-modal-title" class="font-extrabold text-sm text-slate-800 truncate">File Preview</h3>
+      <button onclick="closePreviewModal()" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 font-bold text-xs">✕ Close</button>
+    </div>
+    <div id="preview-modal-body" class="p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100"></div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODE A: CUSTOMER MOBILE UPLOAD VIEW (?mode=mobile&room=XXXX)
+====================================================================== -->
+<div id="mobile-upload-mode" class="hidden min-h-screen bg-gradient-to-b from-indigo-950 via-slate-900 to-slate-950 text-white p-4">
+  <div class="max-w-md mx-auto space-y-4">
+    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-black text-sm shadow">VPS</div>
+        <div>
+          <h1 class="font-extrabold text-sm leading-tight">VPS COMPUTERS AND PRINTERS</h1>
+          <p class="text-[11px] text-indigo-200">2-Way Mobile ↔ PC Quick Share</p>
+        </div>
+      </div>
+      <span id="mob-sync-badge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">⏳ Connecting...</span>
+    </div>
+
+    <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <div>
+          <p class="text-[11px] font-bold text-slate-500">CONNECTED ROOM</p>
+          <p id="mob-room-label" class="text-lg font-black text-indigo-700">VPS-0000</p>
+        </div>
+        <button onclick="location.reload()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg">🔄 Refresh</button>
+      </div>
+
+      <div id="mob-error-banner" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold"></div>
+
+      <div>
+        <label class="block text-xs font-extrabold text-slate-700 mb-2">📤 Photo / PDF தேர்ந்தெடுத்து PC-க்கு அனுப்பவும்:</label>
+        <label class="flex flex-col items-center justify-center w-full h-36 border-2 border-dashed border-indigo-400 rounded-2xl bg-indigo-50/70 hover:bg-indigo-100/70 cursor-pointer transition">
+          <span class="text-3xl mb-1">📸📄</span>
+          <span class="text-xs font-extrabold text-indigo-800">Tap here to Choose Photo / Camera / PDF</span>
+          <span class="text-[10px] text-slate-500 mt-1">படங்கள் தானாக சுருங்கி 3 நொடியில் PC-க்கு வரும்</span>
+          <input id="mob-file-input" type="file" accept="image/*,application/pdf" multiple class="hidden" onchange="handleMobileFileUpload(this)" />
+        </label>
+        <div id="mob-upload-status" class="mt-2 text-xs font-bold text-center text-indigo-700"></div>
+      </div>
+
+      <div class="pt-2 border-t">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold text-slate-700">📥 Room Files (PC-இல் இருந்து வந்தவை & அனுப்பியவை)</h2>
+          <span id="mob-files-count" class="text-[11px] font-extrabold text-indigo-600">0 Files</span>
+        </div>
+        <div id="mob-files-list" class="space-y-2 max-h-80 overflow-y-auto">
+          <p class="text-xs text-slate-400 text-center py-6">No files yet...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODE B: SMART TV FULLSCREEN DISPLAY (?mode=tv)
+====================================================================== -->
+<div id="tv-display-mode" class="hidden min-h-screen bg-slate-950 text-white flex flex-col justify-between p-6 select-none">
+  <div class="flex items-center justify-between border-b border-white/10 pb-4">
+    <div class="flex items-center gap-4">
+      <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center font-black text-2xl shadow-lg">VPS</div>
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">VPS COMPUTERS AND PRINTERS</h1>
+        <p class="text-sm text-amber-300 font-bold">இ-சேவை, ஆன்லைன் விண்ணப்பங்கள் & ஆஃப்செட் பிரிண்டிங் • வடகரை ஆத்தூர் • 📞 9843991974</p>
+      </div>
+    </div>
+    <div class="text-right">
+      <div id="tv-clock" class="text-3xl font-black text-emerald-400">12:00 PM</div>
+      <div id="tv-sync-pill" class="text-xs font-bold text-slate-400 mt-1">⏳ Syncing...</div>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-12 gap-6 my-6 flex-1 items-stretch">
+    <!-- Left: Ad Slides -->
+    <div class="lg:col-span-7 bg-gradient-to-br from-indigo-900 via-blue-950 to-slate-900 rounded-3xl border-2 border-indigo-500/40 p-8 flex flex-col justify-center items-center text-center shadow-2xl">
+      <span class="px-4 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-widest mb-4">VPS SPECIAL SERVICES</span>
+      <h2 id="tv-ad-title" class="text-3xl sm:text-5xl font-black text-white leading-tight mb-4">அனைத்து அரசு இ-சேவைகளும் உடனடியாக!</h2>
+      <p id="tv-ad-sub" class="text-lg sm:text-2xl text-indigo-200 font-bold">சாதி, வருமானம், இருப்பிடம், பட்டா/சிட்டா, பான் கார்டு & பாஸ்போர்ட்</p>
+    </div>
+
+    <!-- Right: Live Token Call -->
+    <div class="lg:col-span-5 bg-gradient-to-br from-emerald-950 to-slate-900 rounded-3xl border-2 border-emerald-400/50 p-8 flex flex-col justify-center items-center text-center shadow-2xl">
+      <span class="text-sm font-extrabold uppercase tracking-widest text-emerald-300 mb-2">தற்போதைய டோக்கன் எண் (NOW SERVING)</span>
+      <div id="tv-token-num" class="text-8xl sm:text-9xl font-black text-amber-400 drop-shadow-lg my-2">01</div>
+      <div id="tv-counter-name" class="text-2xl font-extrabold text-white bg-white/10 px-6 py-2 rounded-2xl mt-2">கவுண்டர் 1</div>
+      <button id="tv-sound-unlock" onclick="unlockTvAudio()" class="mt-6 bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-4 py-2 rounded-xl shadow">🔊 Enable Tamil Voice Audio</button>
+    </div>
+  </div>
+
+  <div class="bg-amber-400 text-slate-950 rounded-2xl px-6 py-3 font-black text-base flex items-center justify-between">
+    <span>🕘 வேலை நேரம்: காலை 9:00 AM – மாலை 7:00 PM</span>
+    <span>📍 3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213</span>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODE C: MAIN DESKTOP / SHOP WORKSPACE
+====================================================================== -->
+<div id="main-app-shell" class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- MOBILE TOP BAR -->
+  <div class="lg:hidden bg-slate-950 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-xs">VPS</div>
+      <div>
+        <div class="font-extrabold text-sm leading-tight">VPS Smart Tools</div>
+        <div class="text-[10px] text-slate-400">e-Sevai & Printing Suite</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="text-[11px] font-bold bg-white/10 px-2.5 py-1.5 rounded-lg">🏠 Home</a>
+      <button onclick="toggleMobileSidebar()" class="bg-indigo-600 px-3 py-1.5 rounded-lg text-xs font-extrabold">☰ Menu</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside id="app-sidebar" class="hidden lg:flex flex-col w-full lg:w-72 bg-slate-950 text-slate-200 shrink-0 lg:h-screen lg:sticky lg:top-0 border-r border-slate-800 z-30">
+    <div class="p-4 border-b border-slate-800">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center font-black text-sm text-white shadow">VPS</div>
+        <div>
+          <h1 class="font-black text-base text-white leading-tight">VPS Smart Tools</h1>
+          <p class="text-[11px] text-indigo-300 font-semibold">e-Sevai & Printing Suite</p>
+        </div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1">
+        <div class="text-[11px] font-extrabold text-white">VPS COMPUTERS AND PRINTERS</div>
+        <div class="text-[10px] text-slate-400">Paramathivelur, Namakkal • 📞 9843991974</div>
+        <div class="flex items-center gap-1.5 pt-1">
+          <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="cloud-status-text" class="text-[10px] font-bold text-amber-300">Connecting Firebase...</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-1">
+      <div class="px-2 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Offline & Print Tools (Option 1)</div>
+
+      <button onclick="switchTool('tool-pdf')" data-tool="tool-pdf" class="nav-item active w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">📄</span>
+        <div>
+          <div class="text-xs font-extrabold">PDF & Photo Tools</div>
+          <div class="text-[10px] opacity-75">20KB/50KB, Merge, <200KB</div>
+        </div>
+      </button>
+
+      <button onclick="switchTool('tool-passport')" data-tool="tool-passport" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">🪪</span>
+        <div>
+          <div class="text-xs font-extrabold">Passport Sheet & Cards</div>
+          <div class="text-[10px] opacity-75">4×6 (8), A4 (30), ID & Visiting</div>
+        </div>
+      </button>
+
+      <button onclick="switchTool('tool-vao')" data-tool="tool-vao" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">📝</span>
+        <div>
+          <div class="text-xs font-extrabold">VAO Forms + Voice Type</div>
+          <div class="text-[10px] opacity-75">தமிழ் மனுக்கள் & Voice Type</div>
+        </div>
+      </button>
+
+      <button onclick="switchTool('tool-notice')" data-tool="tool-notice" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">📢</span>
+        <div>
+          <div class="text-xs font-extrabold">Notice / Pamphlet</div>
+          <div class="text-[10px] opacity-75">A4 Poster & A5 2-in-1</div>
+        </div>
+      </button>
+
+      <button onclick="switchTool('tool-closing')" data-tool="tool-closing" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">₹</span>
+        <div>
+          <div class="text-xs font-extrabold">Rate Card & 8 PM Closing</div>
+          <div class="text-[10px] opacity-75">கணக்கு & WhatsApp பாக்கி</div>
+        </div>
+      </button>
+
+      <div class="px-2 pt-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Live Cloud Tools (Option 2)</div>
+
+      <button onclick="switchTool('tool-qr')" data-tool="tool-qr" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">📱</span>
+        <div>
+          <div class="text-xs font-extrabold">2-Way QR Photo Share</div>
+          <div class="text-[10px] opacity-75">Mobile ↔ PC Live Transfer</div>
+        </div>
+      </button>
+
+      <button onclick="switchTool('tool-tv')" data-tool="tool-tv" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">📺</span>
+        <div>
+          <div class="text-xs font-extrabold">Smart TV Ads & Token</div>
+          <div class="text-[10px] opacity-75">தமிழ் குரல் Token Display</div>
+        </div>
+      </button>
+
+      <button onclick="switchTool('tool-horoscope')" data-tool="tool-horoscope" class="nav-item w-full text-left px-3 py-2.5 rounded-xl transition flex items-center gap-2.5">
+        <span class="text-lg">🪐</span>
+        <div>
+          <div class="text-xs font-extrabold">தமிழ் ஜாதகம் (Horoscope)</div>
+          <div class="text-[10px] opacity-75">horoscope.html Workspace</div>
+        </div>
+      </button>
+
+      <div class="pt-3 border-t border-slate-800 mt-3">
+        <a href="index.html" class="w-full px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-300 flex items-center justify-between">
+          <span>🏠 Back to vpscomputers.com</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-slate-800 text-[10px] text-slate-400 space-y-0.5">
+      <div class="font-bold text-indigo-300">🕘 9:00 AM - 7:00 PM</div>
+      <div>3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213</div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+
+    <!-- ============================================================
+         TOOL 1: PDF & PHOTO TOOLS
+    ============================================================= -->
+    <section id="tool-pdf" class="tool-section active space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">📄 PDF & Photo Tools (அரசு போர்டல் சுருக்கி)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">20KB/50KB Photo-Sign Resize, Images to PDF, PDF Merge/Split மற்றும் &lt;200KB/&lt;400KB PDF Compressor.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-5">
+        <!-- 1A: Photo / Sign Resizer -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-indigo-900">1. Photo & Signature Resizer (20KB / 50KB)</h3>
+            <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">e-Sevai / TNPSC / PAN</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="applyPhotoPreset(200,230,50)" class="text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 px-2.5 py-1 rounded-lg">e-Sevai Photo (50KB)</button>
+            <button onclick="applyPhotoPreset(140,60,20)" class="text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 px-2.5 py-1 rounded-lg">Signature (20KB)</button>
+            <button onclick="applyPhotoPreset(213,213,30)" class="text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 px-2.5 py-1 rounded-lg">PAN Photo (30KB)</button>
+            <button onclick="applyPhotoPreset(200,260,50)" class="text-[11px] font-bold bg-slate-100 hover:bg-indigo-100 px-2.5 py-1 rounded-lg">TNPSC Photo (50KB)</button>
+          </div>
+          <input id="resize-file" type="file" accept="image/*" class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Width (px)</label>
+              <input id="resize-w" type="number" value="200" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Height (px)</label>
+              <input id="resize-h" type="number" value="230" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Max KB</label>
+              <input id="resize-kb" type="number" value="50" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+          </div>
+          <button onclick="runPhotoResize()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">⚡ Resize & Download JPG</button>
+          <div id="resize-output" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-3">
+            <img id="resize-preview" class="h-16 rounded border bg-white" />
+            <div class="text-xs font-bold text-emerald-800 flex-1" id="resize-info"></div>
+            <a id="resize-dl" download="resized.jpg" class="bg-emerald-600 text-white text-xs font-extrabold px-3 py-2 rounded-lg">⬇ Save</a>
+          </div>
+        </div>
+
+        <!-- 1B: Images to A4 PDF -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm text-indigo-900">2. Images → A4 PDF (படங்களை PDF ஆக்க)</h3>
+          <input id="img2pdf-files" type="file" accept="image/*" multiple class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+          <div class="flex items-center gap-3 text-xs">
+            <label class="font-bold text-slate-600">Quality:</label>
+            <select id="img2pdf-qual" class="border rounded-lg px-2.5 py-1.5 font-bold text-xs">
+              <option value="0.85">High Quality (Normal)</option>
+              <option value="0.6" selected>Medium (Balanced)</option>
+              <option value="0.35">Compact (&lt;200KB Govt Portal)</option>
+            </select>
+          </div>
+          <button onclick="runImagesToPdf()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">📑 Convert to A4 PDF</button>
+          <div id="img2pdf-status" class="text-xs font-bold text-slate-600"></div>
+        </div>
+
+        <!-- 1C: PDF Merge & Split -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm text-indigo-900">3. PDF Merge (பல PDF இணைக்க) & Split</h3>
+          <div class="space-y-2 pb-3 border-b">
+            <label class="text-[11px] font-bold text-slate-600 block">Merge Multiple PDFs:</label>
+            <input id="merge-pdfs" type="file" accept="application/pdf" multiple class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+            <button onclick="runPdfMerge()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl">🔗 Merge & Download PDF</button>
+          </div>
+          <div class="space-y-2">
+            <label class="text-[11px] font-bold text-slate-600 block">Extract Pages from PDF (எ.கா: 1-3 அல்லது 1,3):</label>
+            <input id="split-pdf" type="file" accept="application/pdf" class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+            <div class="flex gap-2">
+              <input id="split-range" type="text" placeholder="e.g. 1-2 or 1,3" value="1" class="flex-1 border rounded-xl px-3 py-2 text-xs font-bold" />
+              <button onclick="runPdfSplit()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl">✂ Split</button>
+            </div>
+          </div>
+          <div id="pdf-ops-status" class="text-xs font-bold text-indigo-700"></div>
+        </div>
+
+        <!-- 1D: PDF Compressor -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm text-indigo-900">4. PDF சுருக்கி (&lt;200KB / &lt;400KB Govt Portal)</h3>
+          <input id="compress-pdf-file" type="file" accept="application/pdf" class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Target Size</label>
+              <select id="compress-target" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                <option value="200">Under 200 KB (e-Sevai)</option>
+                <option value="400">Under 400 KB (Passport/PAN)</option>
+                <option value="100">Under 100 KB (Ultra Light)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold text-slate-500">Render Scale</label>
+              <select id="compress-scale" class="w-full border rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                <option value="1.0">Standard (Fast)</option>
+                <option value="1.3" selected>Clear Text</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="runPdfCompress()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">🗜️ Compress & Download PDF</button>
+          <div id="compress-status" class="text-xs font-bold text-slate-600"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 2: PASSPORT PHOTO SHEET & CARDS
+    ============================================================= -->
+    <section id="tool-passport" class="tool-section space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">🪪 Passport Photo Sheet, Visiting Card & School ID</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">4×6 (8 Photos), A4 (30 Photos) Passport Sheet மற்றும் Visiting / School ID Card Print.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- 2A: Passport Sheet -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm text-indigo-900">📸 Passport Photo Sheet Maker</h3>
+          <input id="pp-file" type="file" accept="image/*" onchange="renderPassportPreview()" class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="pp-layout" onchange="renderPassportPreview()" class="border rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="4x6">4×6 Sheet (8 Photos - 2×4)</option>
+              <option value="a4">A4 Sheet (30 Photos - 5×6)</option>
+            </select>
+            <label class="flex items-center gap-2 text-xs font-bold border rounded-xl px-3 py-2 bg-slate-50">
+              <input id="pp-border" type="checkbox" checked onchange="renderPassportPreview()" /> Cut Border
+            </label>
+          </div>
+          <div id="pp-preview-box" class="bg-slate-100 rounded-xl p-3 min-h-[200px] flex items-center justify-center overflow-auto border">
+            <span class="text-xs text-slate-400 font-bold">Upload photo to preview sheet...</span>
+          </div>
+          <button onclick="printPassportSheet()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">🖨️ Print Passport Sheet</button>
+        </div>
+
+        <!-- 2B: Visiting / ID Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm text-indigo-900">💳 Visiting Card / School ID Card</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="card-type" onchange="renderCardPreview()" class="border rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="visiting">Visiting Card (3.5×2 in)</option>
+              <option value="schoolid">School / Office ID Card</option>
+            </select>
+            <select id="card-theme" onchange="renderCardPreview()" class="border rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="navy">Royal Navy Blue</option>
+              <option value="emerald">Emerald Green</option>
+              <option value="maroon">Classic Maroon</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="card-org" value="VPS COMPUTERS AND PRINTERS" oninput="renderCardPreview()" placeholder="Shop / School Name" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+            <input id="card-name" value="e-Sevai & Offset Printing" oninput="renderCardPreview()" placeholder="Person / Sub Title" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+            <input id="card-phone" value="9843991974" oninput="renderCardPreview()" placeholder="Phone / Class & Roll" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+            <input id="card-addr" value="3/131, Indra Nagar, Vadakaraiattur, Namakkal" oninput="renderCardPreview()" placeholder="Address / DOB" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <input id="card-photo" type="file" accept="image/*" onchange="loadCardPhoto(this)" class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+          <div id="card-preview-wrap" class="bg-slate-100 rounded-xl p-4 flex items-center justify-center border"></div>
+          <button onclick="printCardSheet()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">🖨️ Print Card (A4 Sheet)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 3: VAO FORMS + TAMIL VOICE WRITER
+    ============================================================= -->
+    <section id="tool-vao" class="tool-section space-y-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">📝 இ-சேவை & VAO தமிழ் மனுக்கள் + Voice Writer</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">சுய உறுதிமொழி, நான்கெல்லை அடங்கல், ஜாமீன் மனு, EB பெயர் மாற்றம், வங்கி KYC — பேசி டைப் செய்து 1 கிளிக்கில் A4 Print.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadVaoTemplate('self')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-2 rounded-xl border border-indigo-200">சுய உறுதிமொழி</button>
+          <button onclick="loadVaoTemplate('nangellai')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-2 rounded-xl border border-indigo-200">நான்கெல்லை அடங்கல்</button>
+          <button onclick="loadVaoTemplate('jameen')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-2 rounded-xl border border-indigo-200">ஜாமீன் மனு</button>
+          <button onclick="loadVaoTemplate('eb')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-2 rounded-xl border border-indigo-200">EB பெயர் மாற்றம்</button>
+          <button onclick="loadVaoTemplate('kyc')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-2 rounded-xl border border-indigo-200">வங்கி KYC மனு</button>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-2.5 bg-slate-50 p-3 rounded-xl border">
+          <input id="vao-name" placeholder="மனுதாரர் பெயர்" class="border rounded-lg px-2.5 py-2 text-xs font-bold bg-white" />
+          <input id="vao-father" placeholder="தந்தை / கணவர் பெயர்" class="border rounded-lg px-2.5 py-2 text-xs font-bold bg-white" />
+          <input id="vao-village" value="வடகரை ஆத்தூர்" placeholder="கிராமம் / ஊர்" class="border rounded-lg px-2.5 py-2 text-xs font-bold bg-white" />
+          <button onclick="applyVaoAutofill()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs rounded-lg px-3 py-2">⚡ Auto-Fill</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button id="btn-voice-type" onclick="toggleTamilVoice()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow flex items-center gap-1.5">🎤 தமிழ் Voice Typing தொடங்கு</button>
+            <span id="voice-status" class="text-xs font-bold text-slate-500"></span>
+          </div>
+          <button onclick="printVaoLetter()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-2 rounded-xl shadow">🖨️ A4 Print எடு</button>
+        </div>
+
+        <textarea id="vao-editor" rows="14" class="w-full border-2 border-slate-200 rounded-2xl p-4 text-sm leading-relaxed focus:border-indigo-500 focus:outline-none"></textarea>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 4: NOTICE / PAMPHLET MAKER
+    ============================================================= -->
+    <section id="tool-notice" class="tool-section space-y-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">📢 கடை நோட்டீஸ் / Pamphlet Maker</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">VPS COMPUTERS AND PRINTERS விவரங்களுடன் A4 Poster அல்லது A5 (2-in-1) விளம்பர நோட்டீஸ் Print.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl border p-5 shadow-sm space-y-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">கடை தலைப்பு (Shop Title)</label>
+            <input id="nt-title" value="VPS COMPUTERS AND PRINTERS" oninput="renderNoticePreview()" class="w-full border rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">முக்கிய அறிவிப்பு (Headline)</label>
+            <input id="nt-head" value="அரசு இ-சேவை, ஆன்லைன் விண்ணப்பங்கள் & ஆஃப்செட் பிரிண்டிங் மையம்" oninput="renderNoticePreview()" class="w-full border rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600">சேவைகள் பட்டியல் (ஒவ்வொரு வரியிலும் ஒன்று)</label>
+            <textarea id="nt-services" rows="6" oninput="renderNoticePreview()" class="w-full border rounded-xl p-3 text-xs font-bold">★ சாதி, வருமானம், இருப்பிடம், முதல் பட்டதாரி சான்றிதழ்கள்
+★ புதிய பான் கார்டு, ஆதார், ஸ்மார்ட் ரேஷன் கார்டு & பாஸ்போர்ட்
+★ TNPSC, TRB, RRB, JEE & கல்லூரி ஆன்லைன் விண்ணப்பங்கள்
+★ பட்டா / சிட்டா, EC, TNEB கட்டணம் & டிக்கெட் புக்கிங்
+★ திருமண அழைப்பிதழ்கள், பில் புக், நோட்டீஸ் & கலர் ஜெராக்ஸ்
+★ கம்ப்யூட்டர் ஜாதகம் (திருக்கணிதம் & வாக்கியம்)</textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="nt-theme" onchange="renderNoticePreview()" class="border rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="blue">Royal Blue</option>
+              <option value="red">Festive Red</option>
+              <option value="green">Emerald Green</option>
+            </select>
+            <select id="nt-layout" class="border rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="a4">A4 Single Poster</option>
+              <option value="a5">A5 (2-in-1 A4 Sheet)</option>
+            </select>
+          </div>
+          <button onclick="printNotice()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">🖨️ Print Notice</button>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-200 rounded-2xl p-4 flex items-center justify-center">
+          <div id="notice-preview" class="w-full max-w-lg bg-white shadow-xl rounded-xl overflow-hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 5: RATE CARD, 8 PM CLOSING & WHATSAPP BAKKI
+    ============================================================= -->
+    <section id="tool-closing" class="tool-section space-y-6">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900">₹ Digital Rate Card, 8 PM Daily Closing & WhatsApp பாக்கி</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">கடை கட்டணப் பட்டியல், தினசரி கணக்கு முடிப்பு மற்றும் 1-Click வாட்ஸ்அப் பாக்கி வசூல்.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- 5A: 8 PM Daily Closing -->
+        <div class="bg-white rounded-2xl border p-5 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-sm text-indigo-900">🧾 8 PM Daily Closing கணக்கு</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Opening Cash (₹)</label>
+              <input id="cl-open" type="number" value="0" oninput="calcClosing()" class="w-full border rounded-xl px-3 py-2 text-sm font-black" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Cash Collection (₹)</label>
+              <input id="cl-cash" type="number" value="0" oninput="calcClosing()" class="w-full border rounded-xl px-3 py-2 text-sm font-black" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">GPay / UPI Total (₹)</label>
+              <input id="cl-upi" type="number" value="0" oninput="calcClosing()" class="w-full border rounded-xl px-3 py-2 text-sm font-black" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Shop Expenses (₹)</label>
+              <input id="cl-exp" type="number" value="0" oninput="calcClosing()" class="w-full border rounded-xl px-3 py-2 text-sm font-black text-rose-600" />
+            </div>
+          </div>
+          <div class="bg-slate-900 text-white rounded-2xl p-4 grid grid-cols-2 gap-3 text-center">
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold">TOTAL COLLECTION</div>
+              <div id="cl-total" class="text-xl font-black text-amber-400">₹0</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 font-bold">NET CLOSING BALANCE</div>
+              <div id="cl-net" class="text-xl font-black text-emerald-400">₹0</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="saveClosingRecord()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-2.5 rounded-xl">💾 Save Today</button>
+            <button onclick="shareClosingWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl">📲 WhatsApp Report</button>
+          </div>
+          <div id="cl-history" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+        </div>
+
+        <!-- 5B: WhatsApp Bakki & Rate Card -->
+        <div class="space-y-5">
+          <div class="bg-white rounded-2xl border p-5 shadow-sm space-y-3">
+            <h3 class="font-extrabold text-sm text-indigo-900">📲 1-Click WhatsApp பாக்கி வசூல்</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="bk-name" placeholder="வாடிக்கையாளர் பெயர்" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+              <input id="bk-phone" placeholder="10 இலக்க மொபைல் எண்" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+              <input id="bk-service" placeholder="சேவை (எ.கா: பான் / பிரிண்ட்)" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+              <input id="bk-amount" type="number" placeholder="பாக்கி தொகை (₹)" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+            </div>
+            <button onclick="sendBakkiWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">💬 WhatsApp நினைவூட்டல் அனுப்பு</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-sm text-indigo-900">📋 Shop Digital Rate Card</h3>
+              <button onclick="printRateCard()" class="bg-slate-900 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg">🖨️ Print Rate Card</button>
+            </div>
+            <div id="rate-card-list" class="divide-y text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 6: 2-WAY MOBILE QR PHOTO & PDF SHARE (FIREBASE LIVE SYNC)
+    ============================================================= -->
+    <section id="tool-qr" class="tool-section space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">📱 2-Way Mobile QR Photo & PDF Share</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">WhatsApp Web தேவையில்லை! வாடிக்கையாளர் QR ஸ்கேன் செய்தால் 3 நொடியில் Photo / PDF இங்கே வரும்; இங்கிருந்து மொபைலுக்கும் அனுப்பலாம்.</p>
+        </div>
+        <span id="qr-sync-pill" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 border border-amber-300">⏳ Connecting Cloud...</span>
+      </div>
+
+      <div id="qr-rule-alert" class="hidden bg-red-50 border-2 border-red-300 text-red-800 rounded-2xl p-4 text-xs space-y-1">
+        <div class="font-black">⚠️ Firestore Permission Denied (Rules அனுமதி தேவை)</div>
+        <div>Firebase Console → <b>Firestore Database</b> → <b>Rules</b> tab-ல் <code>match /qr_rooms/{document=**} { allow read, write: if true; }</code> சேர்த்து <b>Publish</b> செய்யவும்.</div>
+      </div>
+
+      <!-- Base URL & Room Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm grid lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-7">
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Live Base URL for QR Code (மொபைல் ஸ்கேன் முகவரி)</label>
+          <div class="flex gap-2">
+            <input id="qr-base-url" type="text" value="https://vpscomputers.com/tools.html" oninput="updateQrRoomUI()" class="flex-1 border rounded-xl px-3 py-2 text-xs font-bold bg-slate-50" />
+            <button onclick="setBaseUrlPreset()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0">vpscomputers.com</button>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Room Code (இணைப்பு எண்)</label>
+          <div class="flex gap-2">
+            <input id="qr-room-input" type="text" class="flex-1 border rounded-xl px-3 py-2 text-xs font-black uppercase bg-slate-50" />
+            <button onclick="joinCustomRoom()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-4 py-2 rounded-xl shrink-0">Join Room</button>
+            <button onclick="generateNewRoom()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs px-3 py-2 rounded-xl shrink-0" title="New Room">🔄</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: QR Card + PC Send to Mobile -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col items-center text-center space-y-3">
+            <span class="bg-indigo-50 text-indigo-700 text-xs font-extrabold px-3 py-1 rounded-full">Active Room: <span id="qr-active-room">VPS-0000</span></span>
+            <div id="qr-code-box" class="p-3 bg-white border-2 border-slate-100 rounded-2xl shadow-inner"></div>
+            <div id="qr-full-link" class="text-[11px] font-mono text-slate-500 bg-slate-50 border rounded-xl p-2 break-all w-full"></div>
+            <p class="text-xs text-slate-600 font-semibold">வாடிக்கையாளர் மொபைலில் இந்த QR-ஐ ஸ்கேன் செய்து Photo / PDF அனுப்பலாம்.</p>
+            <div class="grid grid-cols-1 gap-2 w-full">
+              <button onclick="copyMobileQrLink()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs py-2.5 rounded-xl border">📋 Copy Mobile Upload Link</button>
+              <button onclick="openMobileLinkInNewTab()" class="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs py-2.5 rounded-xl border border-indigo-200">📱 Test Mobile View (New Tab)</button>
+            </div>
+          </div>
+
+          <!-- PC to Mobile Send Box -->
+          <div class="bg-white rounded-2xl border-2 border-emerald-200 p-4 shadow-sm space-y-2.5">
+            <h3 class="text-xs font-extrabold text-emerald-900">📤 PC → Mobile அனுப்ப (Send back to Customer)</h3>
+            <input id="pc-send-file" type="file" accept="image/*,application/pdf" multiple class="w-full text-xs border rounded-xl p-2 bg-slate-50" />
+            <button onclick="handlePcSendFile()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">🚀 Send File to Mobile</button>
+            <div id="pc-send-status" class="text-[11px] font-bold text-emerald-700 text-center"></div>
+          </div>
+        </div>
+
+        <!-- Right: Live Room Files -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <h3 class="font-extrabold text-sm text-slate-900">Live Room Files (வந்த & அனுப்பிய கோப்புகள்)</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="qr-files-count" class="text-xs font-extrabold text-slate-500">0 Files</span>
+              <button onclick="clearCurrentRoomFiles()" class="text-[11px] font-bold text-red-600 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg">🗑️ Clear All</button>
+            </div>
+          </div>
+
+          <div id="qr-files-grid" class="grid sm:grid-cols-2 gap-3 min-h-[260px]">
+            <div class="col-span-full border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center py-14 text-slate-400">
+              <div class="text-3xl mb-2">📥</div>
+              <div class="text-xs font-bold">Waiting for files from mobile...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 7: SMART TV ADS & TAMIL KURAL TOKEN
+    ============================================================= -->
+    <section id="tool-tv" class="tool-section space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">📺 கடை Smart TV Ads & தமிழ் குரல் Token</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">உங்கள் Thomson TV பிரவுசரில் TV Display லிங்கை திறந்து வைத்தால், PC-இல் இருந்து Token அழைக்கலாம்.</p>
+        </div>
+        <button onclick="openTvDisplayWindow()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow">📺 Open Smart TV Fullscreen ↗</button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl border p-5 shadow-sm space-y-4">
+          <div class="bg-slate-950 text-white rounded-2xl p-6 text-center">
+            <div class="text-[11px] font-bold text-emerald-400 uppercase">Current Token</div>
+            <div id="pc-tv-token" class="text-6xl font-black text-amber-400 my-2">01</div>
+            <div id="pc-tv-counter" class="text-sm font-bold text-slate-300">கவுண்டர் 1</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <select id="tv-counter-select" class="border rounded-xl px-3 py-2 text-xs font-bold">
+              <option value="கவுண்டர் 1">கவுண்டர் 1 (e-Sevai)</option>
+              <option value="கவுண்டர் 2">கவுண்டர் 2 (Xerox / Print)</option>
+              <option value="கவுண்டர் 3">கவுண்டர் 3 (Billing)</option>
+            </select>
+            <input id="tv-custom-num" type="number" placeholder="Custom Token #" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="callNextToken()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 rounded-xl shadow">🔔 Next Token (+1)</button>
+            <button onclick="recallCurrentToken()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs py-3 rounded-xl shadow">🔊 Call Again (Voice)</button>
+            <button onclick="callCustomToken()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-2.5 rounded-xl">🎯 Call Custom #</button>
+            <button onclick="resetTokenCounter()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs py-2.5 rounded-xl">🔄 Reset to 01</button>
+          </div>
+
+          <div class="bg-slate-50 border rounded-xl p-3 text-xs space-y-1">
+            <div class="font-extrabold text-slate-700">📺 Smart TV-இல் திறக்க வேண்டிய Link:</div>
+            <div id="tv-url-display" class="font-mono text-[11px] text-indigo-700 break-all">https://vpscomputers.com/tools.html?mode=tv</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border p-5 shadow-sm space-y-3">
+          <h3 class="font-extrabold text-sm text-indigo-900">📢 Smart TV Ad Slides (கடை விளம்பர ஸ்லைடுகள்)</h3>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="tv-slide-title" placeholder="விளம்பர தலைப்பு (தமிழ் / English)" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+            <input id="tv-slide-sub" placeholder="விவரம் (Subtitle)" class="border rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <button onclick="addTvAdSlide()" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-4 py-2 rounded-xl">➕ Add Slide to TV</button>
+          <div id="tv-slides-list" class="space-y-2 pt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOOL 8: TAMIL HOROSCOPE WORKSPACE
+    ============================================================= -->
+    <section id="tool-horoscope" class="tool-section space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">🪐 தமிழ் ஜாதகம் (Horoscope Module)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">திருக்கணிதம் & வாக்கிய பஞ்சாங்கம் — A4 Single Page Print.</p>
+        </div>
+        <a id="horo-open-new" href="https://vpscomputers.com/horoscope.html" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow">🚀 Open horoscope.html in New Tab ↗</a>
+      </div>
+
+      <div class="bg-white rounded-2xl border p-3 shadow-sm flex flex-wrap items-center gap-2">
+        <input id="horo-url-input" value="./horoscope.html" class="flex-1 border rounded-xl px-3 py-2 text-xs font-mono font-bold bg-slate-50" />
+        <button onclick="setHoroUrl('./horoscope.html')" class="bg-slate-100 hover:bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">Local (./horoscope.html)</button>
+        <button onclick="setHoroUrl('https://vpscomputers.com/horoscope.html')" class="bg-slate-100 hover:bg-slate-200 text-xs font-bold px-3 py-2 rounded-xl">Live Site</button>
+        <button onclick="reloadHoroFrame()" class="bg-indigo-600 text-white text-xs font-extrabold px-4 py-2 rounded-xl">🔄 Load</button>
+      </div>
+
+      <div class="bg-white rounded-2xl border shadow-sm overflow-hidden" style="height: 75vh;">
+        <iframe id="horo-iframe" src="./horoscope.html" class="w-full h-full border-0"></iframe>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- =====================================================================
+     FIREBASE LIVE CLOUD SYNC MODULE (PRE-CONFIGURED FOR vps-computers)
+====================================================================== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, addDoc, setDoc, deleteDoc,
+    onSnapshot, query, orderBy, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAxlRBzVua_2PMi5LKMNRTyzBBMkpnZGpc",
+    authDomain: "vps-computers.firebaseapp.com",
+    projectId: "vps-computers",
+    messagingSenderId: "981776298189",
+    appId: "1:981776298189:web:d32031fd5fac961a6ff984"
+  };
+
+  let db = null;
+  let unsubQrRoom = null;
+  let unsubTvToken = null;
+  let cloudReady = false;
+  const localBc = ('BroadcastChannel' in window) ? new BroadcastChannel('vps_smart_tools_local') : null;
+
+  function setCloudBadge(mode, text) {
+    const dot = document.getElementById('cloud-status-dot');
+    const txt = document.getElementById('cloud-status-text');
+    const qrPill = document.getElementById('qr-sync-pill');
+    const mobBadge = document.getElementById('mob-sync-badge');
+    const tvPill = document.getElementById('tv-sync-pill');
+
+    if (mode === 'live') {
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      if (txt) { txt.className = 'text-[10px] font-bold text-emerald-400'; txt.textContent = text || 'Live Cloud Sync'; }
+      if (qrPill) { qrPill.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300'; qrPill.textContent = '🟢 Live Cloud Sync Active'; }
+      if (mobBadge) { mobBadge.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'; mobBadge.textContent = '🟢 Live Cloud'; }
+      if (tvPill) { tvPill.className = 'text-xs font-bold text-emerald-400 mt-1'; tvPill.textContent = '🟢 Live Cloud Sync'; }
+    } else if (mode === 'error') {
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-red-500';
+      if (txt) { txt.className = 'text-[10px] font-bold text-red-400'; txt.textContent = text || 'Firestore Rules Needed'; }
+      if (qrPill) { qrPill.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold bg-red-100 text-red-800 border border-red-300'; qrPill.textContent = '🔴 Rules Permission Needed'; }
+      if (mobBadge) { mobBadge.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-400/30'; mobBadge.textContent = '🔴 Permission Error'; }
+      const alertBox = document.getElementById('qr-rule-alert');
+      if (alertBox) alertBox.classList.remove('hidden');
+      const mobErr = document.getElementById('mob-error-banner');
+      if (mobErr) {
+        mobErr.classList.remove('hidden');
+        mobErr.textContent = '⚠️ Firebase Firestore Rules-ல் qr_rooms அனுமதி இல்லை. Firebase Console-ல் Rules Publish செய்யவும்.';
+      }
+    } else {
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      if (txt) { txt.className = 'text-[10px] font-bold text-amber-300'; txt.textContent = text || 'Local Sync Mode'; }
+    }
+  }
+
+  try {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    cloudReady = true;
+    setCloudBadge('live', 'Live Cloud Sync');
+  } catch (err) {
+    console.error('Firebase init failed:', err);
+    setCloudBadge('local', 'Local Sync Mode');
+  }
+
+  // Compress image to stay comfortably under Firestore's 1MB document limit
+  async function prepareFileForCloud(file) {
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (isPdf) {
+      if (file.size > 680 * 1024) {
+        throw new Error('PDF கோப்பு 680KB-க்கு கீழ் இருக்க வேண்டும். Tool 1 (PDF சுருக்கி) மூலம் சுருக்கி அனுப்பவும்.');
+      }
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+      return {
+        name: file.name,
+        mime: 'application/pdf',
+        sizeKB: Math.round(file.size / 1024),
+        dataUrl
+      };
+    }
+
+    // Image auto-compression (max 1200px width, quality 0.72 -> usually 80KB-300KB)
+    const dataUrl = await new Promise((res, rej) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1200;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = canvas.toDataURL('image/jpeg', 0.72);
+          if (out.length > 850000) out = canvas.toDataURL('image/jpeg', 0.5);
+          res(out);
+        };
+        img.onerror = rej;
+        img.src = ev.target.result;
+      };
+      reader.onerror = rej;
+      reader.readAsDataURL(file);
+    });
+    const approxKB = Math.round((dataUrl.length * 3) / 4 / 1024);
+    return {
+      name: file.name.replace(/\.[^.]+$/, '') + '.jpg',
+      mime: 'image/jpeg',
+      sizeKB: approxKB,
+      dataUrl
+    };
+  }
+
+  window.cloudUploadRoomFile = async function (roomCode, file, sender) {
+    const cleanRoom = String(roomCode || 'VPS-8044').trim().toUpperCase();
+    const prepared = await prepareFileForCloud(file);
+    const payload = {
+      name: prepared.name,
+      mime: prepared.mime,
+      sizeKB: prepared.sizeKB,
+      dataUrl: prepared.dataUrl,
+      sender: sender || 'mobile',
+      createdAtMs: Date.now()
+    };
+
+    if (cloudReady && db) {
+      try {
+        await addDoc(collection(db, 'qr_rooms', cleanRoom, 'files'), {
+          ...payload,
+          createdAt: serverTimestamp()
+        });
+        setCloudBadge('live', 'Live Cloud Sync');
+        return true;
+      } catch (e) {
+        console.error('Firestore upload error:', e);
+        if (String(e.code || '').includes('permission-denied')) {
+          setCloudBadge('error', 'Firestore Rules Needed');
+          throw new Error('Firebase Firestore Rules-ல் qr_rooms அனுமதி இல்லை. Rules Publish செய்யவும்.');
+        }
+        throw e;
+      }
+    } else {
+      const key = 'vps_local_room_' + cleanRoom;
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      arr.unshift({ id: 'loc-' + Date.now(), ...payload });
+      localStorage.setItem(key, JSON.stringify(arr.slice(0, 15)));
+      if (localBc) localBc.postMessage({ type: 'room_update', room: cleanRoom });
+      if (window.onRoomFilesUpdated) window.onRoomFilesUpdated(arr);
+      return true;
+    }
+  };
+
+  window.cloudSubscribeRoom = function (roomCode, callback) {
+    const cleanRoom = String(roomCode || 'VPS-8044').trim().toUpperCase();
+    if (unsubQrRoom) { unsubQrRoom(); unsubQrRoom = null; }
+
+    if (cloudReady && db) {
+      try {
+        const q = query(collection(db, 'qr_rooms', cleanRoom, 'files'), orderBy('createdAtMs', 'desc'));
+        unsubQrRoom = onSnapshot(q, (snap) => {
+          setCloudBadge('live', 'Live Cloud Sync');
+          const alertBox = document.getElementById('qr-rule-alert');
+          if (alertBox) alertBox.classList.add('hidden');
+          const files = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          callback(files);
+        }, (err) => {
+          console.error('Firestore subscribe error:', err);
+          if (String(err.code || '').includes('permission-denied')) {
+            setCloudBadge('error', 'Firestore Rules Needed');
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    } else {
+      const loadLocal = () => {
+        const arr = JSON.parse(localStorage.getItem('vps_local_room_' + cleanRoom) || '[]');
+        callback(arr);
+      };
+      loadLocal();
+      if (localBc) {
+        localBc.onmessage = (ev) => {
+          if (ev.data && ev.data.type === 'room_update' && ev.data.room === cleanRoom) loadLocal();
+        };
+      }
+    }
+  };
+
+  window.cloudDeleteRoomFile = async function (roomCode, fileId) {
+    const cleanRoom = String(roomCode || 'VPS-8044').trim().toUpperCase();
+    if (cloudReady && db) {
+      await deleteDoc(doc(db, 'qr_rooms', cleanRoom, 'files', fileId));
+    } else {
+      const key = 'vps_local_room_' + cleanRoom;
+      const arr = JSON.parse(localStorage.getItem(key) || '[]').filter(f => f.id !== fileId);
+      localStorage.setItem(key, JSON.stringify(arr));
+      if (window.onRoomFilesUpdated) window.onRoomFilesUpdated(arr);
+    }
+  };
+
+  window.cloudClearRoom = async function (roomCode) {
+    const cleanRoom = String(roomCode || 'VPS-8044').trim().toUpperCase();
+    if (cloudReady && db) {
+      const snap = await getDocs(collection(db, 'qr_rooms', cleanRoom, 'files'));
+      await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+    } else {
+      localStorage.removeItem('vps_local_room_' + cleanRoom);
+      if (window.onRoomFilesUpdated) window.onRoomFilesUpdated([]);
+    }
+  };
+
+  // ---- TV TOKEN & ADS LIVE CLOUD SYNC ----
+  window.cloudPushTvState = async function (stateObj) {
+    localStorage.setItem('vps_tv_state_v1', JSON.stringify(stateObj));
+    if (localBc) localBc.postMessage({ type: 'tv_update', state: stateObj });
+    if (cloudReady && db) {
+      try {
+        await setDoc(doc(db, 'tv_tokens', 'shop_main'), {
+          ...stateObj,
+          updatedAtMs: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        console.warn('TV Firestore push error:', e);
+      }
+    }
+  };
+
+  window.cloudSubscribeTvState = function (callback) {
+    if (unsubTvToken) { unsubTvToken(); unsubTvToken = null; }
+    if (cloudReady && db) {
+      unsubTvToken = onSnapshot(doc(db, 'tv_tokens', 'shop_main'), (snap) => {
+        if (snap.exists()) {
+          setCloudBadge('live', 'Live Cloud Sync');
+          callback(snap.data());
+        }
+      }, (err) => {
+        console.warn('TV Firestore subscribe notice:', err);
+      });
+    }
+    if (localBc) {
+      localBc.addEventListener('message', (ev) => {
+        if (ev.data && ev.data.type === 'tv_update') callback(ev.data.state);
+      });
+    }
+  };
+
+  // Trigger app init once module is ready
+  window.dispatchEvent(new Event('vps-cloud-ready'));
+</script>
+
+<!-- =====================================================================
+     MAIN APPLICATION LOGIC (TOOLS 1 TO 8)
+====================================================================== -->
+<script>
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  // ---- NAVIGATION & PRINT HELPERS ----
+  function toggleMobileSidebar() {
+    const sb = document.getElementById('app-sidebar');
+    sb.classList.toggle('hidden');
+    sb.classList.toggle('flex');
+  }
+
+  function switchTool(toolId) {
+    document.querySelectorAll('.tool-section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(toolId);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tool === toolId);
+    });
+    if (window.innerWidth < 1024) {
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.add('hidden');
+      sb.classList.remove('flex');
+    }
+    if (toolId === 'tool-qr') updateQrRoomUI();
+  }
+
+  function triggerCleanPrint(htmlContent) {
+    const area = document.getElementById('clean-print-area');
+    area.innerHTML = htmlContent;
+    area.classList.remove('hidden');
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => { area.classList.add('hidden'); }, 400);
+    }, 150);
+  }
+
+  function closePreviewModal() {
+    const m = document.getElementById('file-preview-modal');
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  function openPreviewModal(title, dataUrl, mime) {
+    document.getElementById('preview-modal-title').textContent = title;
+    const body = document.getElementById('preview-modal-body');
+    if (mime === 'application/pdf') {
+      body.innerHTML = `<iframe src="${dataUrl}" class="w-full h-[72vh] rounded-xl bg-white"></iframe>`;
+    } else {
+      body.innerHTML = `<img src="${dataUrl}" class="max-h-[75vh] max-w-full rounded-xl shadow" />`;
+    }
+    const m = document.getElementById('file-preview-modal');
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+
+  // =================================================================
+  // TOOL 1: PDF & PHOTO TOOLS
+  // =================================================================
+  function applyPhotoPreset(w, h, kb) {
+    document.getElementById('resize-w').value = w;
+    document.getElementById('resize-h').value = h;
+    document.getElementById('resize-kb').value = kb;
+  }
+
+  function runPhotoResize() {
+    const input = document.getElementById('resize-file');
+    if (!input.files.length) return alert('முதலில் ஒரு படத்தைத் தேர்ந்தெடுக்கவும்!');
+    const w = parseInt(document.getElementById('resize-w').value) || 200;
+    const h = parseInt(document.getElementById('resize-h').value) || 230;
+    const maxKb = parseInt(document.getElementById('resize-kb').value) || 50;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+
+        let q = 0.92;
+        let dataUrl = canvas.toDataURL('image/jpeg', q);
+        while (((dataUrl.length * 3) / 4 / 1024) > maxKb && q > 0.1) {
+          q -= 0.06;
+          dataUrl = canvas.toDataURL('image/jpeg', q);
+        }
+        const finalKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+        document.getElementById('resize-preview').src = dataUrl;
+        document.getElementById('resize-info').textContent = `Ready: ${w}×${h}px • ${finalKb} KB`;
+        const dl = document.getElementById('resize-dl');
+        dl.href = dataUrl;
+        dl.download = `vps_${w}x${h}_${finalKb}kb.jpg`;
+        document.getElementById('resize-output').classList.remove('hidden');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  async function runImagesToPdf() {
+    const files = document.getElementById('img2pdf-files').files;
+    const status = document.getElementById('img2pdf-status');
+    if (!files.length) return alert('படங்களைத் தேர்ந்தெடுக்கவும்!');
+    const qual = parseFloat(document.getElementById('img2pdf-qual').value) || 0.6;
+    status.textContent = '⏳ Creating A4 PDF...';
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+    for (let i = 0; i < files.length; i++) {
+      if (i > 0) pdf.addPage();
+      const dataUrl = await new Promise((res) => {
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const maxW = qual < 0.5 ? 1000 : 1600;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            res({ url: c.toDataURL('image/jpeg', qual), w, h });
+          };
+          img.src = ev.target.result;
+        };
+        r.readAsDataURL(files[i]);
+      });
+      const pageW = 190, pageH = 277;
+      const ratio = Math.min(pageW / dataUrl.w, pageH / dataUrl.h);
+      const drawW = dataUrl.w * ratio, drawH = dataUrl.h * ratio;
+      pdf.addImage(dataUrl.url, 'JPEG', (210 - drawW) / 2, (297 - drawH) / 2, drawW, drawH);
+    }
+    pdf.save('vps_images_a4.pdf');
+    status.textContent = `✅ ${files.length} படங்கள் A4 PDF ஆக Download ஆனது!`;
+  }
+
+  async function runPdfMerge() {
+    const files = document.getElementById('merge-pdfs').files;
+    const status = document.getElementById('pdf-ops-status');
+    if (files.length < 2) return alert('குறைந்தது 2 PDF கோப்புகளைத் தேர்ந்தெடுக்கவும்!');
+    status.textContent = '⏳ Merging PDFs...';
+    const merged = await PDFLib.PDFDocument.create();
+    for (const f of files) {
+      const bytes = await f.arrayBuffer();
+      const doc = await PDFLib.PDFDocument.load(bytes);
+      const pages = await merged.copyPages(doc, doc.getPageIndices());
+      pages.forEach(p => merged.addPage(p));
+    }
+    const outBytes = await merged.save();
+    downloadBlob(new Blob([outBytes], { type: 'application/pdf' }), 'vps_merged.pdf');
+    status.textContent = `✅ ${files.length} PDFs வெற்றிகரமாக இணைக்கப்பட்டது!`;
+  }
+
+  async function runPdfSplit() {
+    const file = document.getElementById('split-pdf').files[0];
+    const rangeStr = document.getElementById('split-range').value.trim();
+    const status = document.getElementById('pdf-ops-status');
+    if (!file) return alert('PDF கோப்பைத் தேர்ந்தெடுக்கவும்!');
+    const bytes = await file.arrayBuffer();
+    const src = await PDFLib.PDFDocument.load(bytes);
+    const total = src.getPageCount();
+    const indices = new Set();
+    rangeStr.split(',').forEach(part => {
+      const p = part.trim();
+      if (p.includes('-')) {
+        const [a, b] = p.split('-').map(n => parseInt(n));
+        for (let i = Math.max(1, a); i <= Math.min(total, b); i++) indices.add(i - 1);
+      } else {
+        const n = parseInt(p);
+        if (n >= 1 && n <= total) indices.add(n - 1);
+      }
+    });
+    if (!indices.size) return alert(`சரியான பக்க எண்ணை உள்ளிடவும் (1 முதல் ${total} வரை)`);
+    const out = await PDFLib.PDFDocument.create();
+    const copied = await out.copyPages(src, Array.from(indices));
+    copied.forEach(p => out.addPage(p));
+    downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'vps_split.pdf');
+    status.textContent = `✅ ${indices.size} பக்கம்(கள்) பிரித்து Download ஆனது!`;
+  }
+
+  async function runPdfCompress() {
+    const file = document.getElementById('compress-pdf-file').files[0];
+    const status = document.getElementById('compress-status');
+    if (!file) return alert('PDF கோப்பைத் தேர்ந்தெடுக்கவும்!');
+    const targetKb = parseInt(document.getElementById('compress-target').value) || 200;
+    const scale = parseFloat(document.getElementById('compress-scale').value) || 1.2;
+    status.textContent = '⏳ Compressing PDF...';
+
+    const bytes = await file.arrayBuffer();
+    const pdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+    const numPages = pdfDoc.numPages;
+    const perPageKb = Math.max(25, Math.floor((targetKb - 15) / numPages));
+
+    const { jsPDF } = window.jspdf;
+    const outPdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+    for (let i = 1; i <= numPages; i++) {
+      if (i > 1) outPdf.addPage();
+      const page = await pdfDoc.getPage(i);
+      const vp = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      let q = 0.7;
+      let imgUrl = canvas.toDataURL('image/jpeg', q);
+      while (((imgUrl.length * 3) / 4 / 1024) > perPageKb && q > 0.15) {
+        q -= 0.08;
+        imgUrl = canvas.toDataURL('image/jpeg', q);
+      }
+      outPdf.addImage(imgUrl, 'JPEG', 0, 0, 210, 297);
+    }
+    const blob = outPdf.output('blob');
+    const finalKb = Math.round(blob.size / 1024);
+    downloadBlob(blob, `vps_compressed_${finalKb}kb.pdf`);
+    status.textContent = `✅ சுருக்கப்பட்டது! Original: ${Math.round(file.size/1024)}KB → New: ${finalKb}KB`;
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // =================================================================
+  // TOOL 2: PASSPORT PHOTO SHEET & CARDS
+  // =================================================================
+  let ppImgData = '';
+  let cardPhotoData = '';
+
+  function renderPassportPreview() {
+    const file = document.getElementById('pp-file').files[0];
+    if (file) {
+      const r = new FileReader();
+      r.onload = (e) => { ppImgData = e.target.result; buildPassportGrid(); };
+      r.readAsDataURL(file);
+    } else if (ppImgData) {
+      buildPassportGrid();
+    }
+  }
+
+  function buildPassportGrid() {
+    const layout = document.getElementById('pp-layout').value;
+    const border = document.getElementById('pp-border').checked ? '1px solid #334155' : 'none';
+    const count = layout === '4x6' ? 8 : 30;
+    const cols = layout === '4x6' ? 4 : 5;
+    let html = `<div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:6px;background:#fff;padding:10px;border:1px solid #cbd5e1;">`;
+    for (let i = 0; i < count; i++) {
+      html += `<img src="${ppImgData}" style="width:100%;aspect-ratio:35/45;object-fit:cover;border:${border};" />`;
+    }
+    html += `</div>`;
+    document.getElementById('pp-preview-box').innerHTML = html;
+  }
+
+  function printPassportSheet() {
+    if (!ppImgData) return alert('முதலில் Passport Photo-வை Upload செய்யவும்!');
+    triggerCleanPrint(document.getElementById('pp-preview-box').innerHTML);
+  }
+
+  function loadCardPhoto(input) {
+    if (!input.files.length) return;
+    const r = new FileReader();
+    r.onload = (e) => { cardPhotoData = e.target.result; renderCardPreview(); };
+    r.readAsDataURL(input.files[0]);
+  }
+
+  function renderCardPreview() {
+    const type = document.getElementById('card-type').value;
+    const theme = document.getElementById('card-theme').value;
+    const org = document.getElementById('card-org').value;
+    const name = document.getElementById('card-name').value;
+    const phone = document.getElementById('card-phone').value;
+    const addr = document.getElementById('card-addr').value;
+    const bgMap = { navy: '#1e3a8a', emerald: '#065f46', maroon: '#881337' };
+    const bg = bgMap[theme] || '#1e3a8a';
+
+    let html = '';
+    if (type === 'visiting') {
+      html = `<div style="width:336px;height:192px;background:#fff;border:2px solid ${bg};border-radius:12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font-family:sans-serif;">
+        <div style="background:${bg};color:#fff;padding:12px 14px;">
+          <div style="font-weight:900;font-size:15px;">${org}</div>
+          <div style="font-size:11px;opacity:0.9;">${name}</div>
+        </div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:11px;color:#1e293b;line-height:1.5;">
+            <div style="font-weight:800;font-size:13px;color:${bg};">📞 ${phone}</div>
+            <div>📍 ${addr}</div>
+          </div>
+          ${cardPhotoData ? `<img src="${cardPhotoData}" style="width:52px;height:52px;border-radius:8px;object-fit:cover;border:1px solid #cbd5e1;" />` : ''}
+        </div>
+      </div>`;
+    } else {
+      html = `<div style="width:210px;height:320px;background:#fff;border:2px solid ${bg};border-radius:14px;overflow:hidden;text-align:center;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="background:${bg};color:#fff;padding:10px;font-weight:900;font-size:12px;">${org}</div>
+        <div style="padding:10px;">
+          ${cardPhotoData ? `<img src="${cardPhotoData}" style="width:84px;height:100px;object-fit:cover;border-radius:8px;border:2px solid ${bg};margin:0 auto 8px;" />` : `<div style="width:84px;height:100px;background:#e2e8f0;margin:0 auto 8px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;">PHOTO</div>`}
+          <div style="font-weight:900;font-size:14px;color:#0f172a;">${name}</div>
+          <div style="font-size:11px;font-weight:700;color:${bg};margin-top:2px;">${phone}</div>
+          <div style="font-size:10px;color:#475569;margin-top:4px;">${addr}</div>
+        </div>
+        <div style="background:${bg};color:#fff;padding:6px;font-size:10px;font-weight:700;">IDENTITY CARD</div>
+      </div>`;
+    }
+    document.getElementById('card-preview-wrap').innerHTML = html;
+  }
+
+  function printCardSheet() {
+    const cardHtml = document.getElementById('card-preview-wrap').innerHTML;
+    const type = document.getElementById('card-type').value;
+    const copies = type === 'visiting' ? 8 : 4;
+    let grid = `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:10px;">`;
+    for (let i = 0; i < copies; i++) grid += `<div>${cardHtml}</div>`;
+    grid += `</div>`;
+    triggerCleanPrint(grid);
+  }
+
+  // =================================================================
+  // TOOL 3: VAO FORMS + TAMIL VOICE WRITER
+  // =================================================================
+  const vaoTemplates = {
+    self: `சுய உறுதிமொழிப் படிவம் (SELF DECLARATION)\n\nஅனுப்புநர்:\nபெயர்: [NAME]\nதந்தை / கணவர் பெயர்: [FATHER]\nமுகவரி: [VILLAGE], பரமத்திவேலூர் வட்டம், நாமக்கல் மாவட்டம்.\n\nபெறுநர்:\nவட்டாட்சியர் அவர்கள்,\nபரமத்திவேலூர் வட்டம், நாமக்கல் மாவட்டம்.\n\nஐயா / அம்மா,\n\nநான் மேற்கண்ட முகவரியில் வசித்து வருகிறேன். அரசு இ-சேவை விண்ணப்பத்திற்காக நான் சமர்ப்பிக்கும் தகவல்கள் மற்றும் ஆவணங்கள் அனைத்தும் உண்மையானவை என இதன் மூலம் உறுதி கூறுகிறேன்.\n\nஇப்படிக்கு,\nதங்கள் உண்மையுள்ள,\n([NAME])\nஇடம்: [VILLAGE]\nதேதி: [DATE]`,
+    nangellai: `நான்கெல்லை விவரம் & அடங்கல் மனு\n\nஅனுப்புநர்:\n[NAME], த/பெ [FATHER],\n[VILLAGE], பரமத்திவேலூர் வட்டம், நாமக்கல் மாவட்டம்.\n\nபெறுநர்:\nகிராம நிர்வாக அலுவலர் (VAO) அவர்கள்,\n[VILLAGE] கிராமம்.\n\nபொருள்: நிலத்தின் நான்கெல்லை & அடங்கல் சான்று வழங்குதல் சார்பாக.\n\nஐயா,\nஎனக்குச் சொந்தமான சர்வே எண்: __________, பட்டா எண்: __________ நிலத்திற்கு நான்கெல்லை விவரம்:\n• வடக்கு: ____________________\n• தெற்கு: ____________________\n• கிழக்கு: ____________________\n• மேற்கு: ____________________\n\nமேற்கண்ட நிலத்திற்கு அடங்கல் / சிட்டா சான்று வழங்கி உதவுமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்.\n\nஇப்படிக்கு,\n([NAME])   தேதி: [DATE]`,
+    jameen: `ஜாமீன் / பிணை உறுதிமொழி மனு\n\nஅனுப்புநர்:\n[NAME], த/பெ [FATHER], [VILLAGE].\n\nபெறுநர்:\nசம்பந்தப்பட்ட அலுவலர் அவர்கள்.\n\nஐயா,\nதிரு/திருமதி ______________________ என்பவருக்கு நான் முழுப் பொறுப்புடன் ஜாமீன் / பிணை கையொப்பம் இடுகிறேன். மேற்கண்ட நபர் விதிகளுக்கு உட்பட்டு நடந்து கொள்வார் என உறுதி அளிக்கிறேன்.\n\nஇப்படிக்கு,\n([NAME])\nஇடம்: [VILLAGE]   தேதி: [DATE]`,
+    eb: `தமிழ்நாடு மின்சார வாரியம் (TNEB) - பெயர் மாற்ற மனு\n\nஅனுப்புநர்:\n[NAME], த/பெ [FATHER], [VILLAGE].\n\nபெறுநர்:\nஉதவிப் பொறியாளர் (AE), TANGEDCO,\nபரமத்திவேலூர்.\n\nபொருள்: மின் இணைப்பு எண் ______________ பெயர் மாற்றம் கோருதல்.\n\nஐயா,\nமேற்கண்ட மின் இணைப்பு முன்பு ______________________ பெயரில் இருந்தது. தற்போது கிரையப் பத்திரம் / வாரிசு அடிப்படையில் என் பெயருக்கு மாற்றம் செய்து தருமாறு கேட்டுக்கொள்கிறேன்.\n\nஇணைப்புகள்: 1. பத்திர நகல்  2. வீட்டு வரி ரசீது  3. ஆதார் நகல்\n\nஇப்படிக்கு,\n([NAME])   தேதி: [DATE]`,
+    kyc: `வங்கி கணக்கு KYC புதுப்பிப்பு மனு\n\nஅனுப்புநர்:\n[NAME], த/பெ [FATHER], [VILLAGE].\n\nபெறுநர்:\nகிளை மேலாளர் அவர்கள்,\n______________________ வங்கி.\n\nபொருள்: வங்கி கணக்கு எண் ______________________ KYC புதுப்பித்தல் சார்பாக.\n\nஐயா,\nஎனது மேற்கண்ட சேமிப்புக் கணக்கிற்கு ஆதார் அட்டை, பான் கார்டு மற்றும் மொபைல் எண் இணைத்து KYC புதுப்பித்துத் தருமாறு பணிவுடன் கேட்டுக்கொள்கிறேன்.\n\nஇப்படிக்கு,\n([NAME])   தேதி: [DATE]`
+  };
+
+  function loadVaoTemplate(key) {
+    document.getElementById('vao-editor').value = vaoTemplates[key] || '';
+    applyVaoAutofill();
+  }
+
+  function applyVaoAutofill() {
+    let txt = document.getElementById('vao-editor').value;
+    const name = document.getElementById('vao-name').value.trim() || '__________________';
+    const father = document.getElementById('vao-father').value.trim() || '__________________';
+    const village = document.getElementById('vao-village').value.trim() || 'வடகரை ஆத்தூர்';
+    const today = new Date().toLocaleDateString('en-IN');
+    txt = txt.replaceAll('[NAME]', name).replaceAll('[FATHER]', father).replaceAll('[VILLAGE]', village).replaceAll('[DATE]', today);
+    document.getElementById('vao-editor').value = txt;
+  }
+
+  let recognition = null;
+  let isListening = false;
+  function toggleTamilVoice() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) return alert('உங்கள் பிரவுசரில் Voice Typing ஆதரவு இல்லை. Google Chrome பயன்படுத்தவும்.');
+    const btn = document.getElementById('btn-voice-type');
+    const st = document.getElementById('voice-status');
+
+    if (isListening && recognition) {
+      recognition.stop();
+      isListening = false;
+      btn.textContent = '🎤 தமிழ் Voice Typing தொடங்கு';
+      st.textContent = 'Stopped.';
+      return;
+    }
+    recognition = new SpeechRec();
+    recognition.lang = 'ta-IN';
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.onresult = (ev) => {
+      const last = ev.results[ev.results.length - 1][0].transcript;
+      const ed = document.getElementById('vao-editor');
+      ed.value += (ed.value.endsWith('\n') || !ed.value ? '' : ' ') + last;
+    };
+    recognition.onerror = () => {
+      isListening = false;
+      btn.textContent = '🎤 தமிழ் Voice Typing தொடங்கு';
+      st.textContent = 'Mic error / permission denied';
+    };
+    recognition.start();
+    isListening = true;
+    btn.textContent = '⏹️ Voice Typing நிறுத்து';
+    st.textContent = '🔴 Listening (தமிழில் பேசுங்கள்)...';
+  }
+
+  function printVaoLetter() {
+    const text = document.getElementById('vao-editor').value;
+    triggerCleanPrint(`<div style="font-family:'Noto Sans Tamil',sans-serif;font-size:15px;line-height:1.9;white-space:pre-wrap;padding:24px;color:#000;">${text.replace(/</g,'&lt;')}</div>`);
+  }
+
+  // =================================================================
+  // TOOL 4: NOTICE / PAMPHLET MAKER
+  // =================================================================
+  function buildNoticeHtml() {
+    const title = document.getElementById('nt-title').value;
+    const head = document.getElementById('nt-head').value;
+    const services = document.getElementById('nt-services').value.split('\n').filter(Boolean);
+    const theme = document.getElementById('nt-theme').value;
+    const colors = { blue: ['#1e3a8a', '#eff6ff'], red: ['#991b1b', '#fef2f2'], green: ['#065f46', '#ecfdf5'] };
+    const [primary, light] = colors[theme] || colors.blue;
+
+    return `<div style="border:4px solid ${primary};border-radius:14px;overflow:hidden;font-family:'Noto Sans Tamil',sans-serif;background:#fff;">
+      <div style="background:${primary};color:#fff;padding:18px;text-align:center;">
+        <div style="font-size:22px;font-weight:900;">${title}</div>
+        <div style="font-size:12px;font-weight:700;color:#fde047;margin-top:4px;">${head}</div>
+      </div>
+      <div style="padding:18px;background:${light};">
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:13px;font-weight:700;color:#0f172a;">
+          ${services.map(s => `<li style="background:#fff;padding:8px 12px;border-radius:8px;border-left:4px solid ${primary};">${s}</li>`).join('')}
+        </ul>
+      </div>
+      <div style="background:#0f172a;color:#fff;padding:12px 16px;text-align:center;font-size:11px;line-height:1.6;">
+        <div style="font-weight:900;color:#fbbf24;font-size:14px;">📞 தொடர்புக்கு: 9843991974 • 🕘 9:00 AM – 7:00 PM</div>
+        <div>📍 3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213</div>
+      </div>
+    </div>`;
+  }
+
+  function renderNoticePreview() {
+    document.getElementById('notice-preview').innerHTML = buildNoticeHtml();
+  }
+
+  function printNotice() {
+    const layout = document.getElementById('nt-layout').value;
+    const h = buildNoticeHtml();
+    if (layout === 'a5') {
+      triggerCleanPrint(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px;">${h}${h}</div>`);
+    } else {
+      triggerCleanPrint(`<div style="padding:10px;">${h}</div>`);
+    }
+  }
+
+  // =================================================================
+  // TOOL 5: RATE CARD, 8 PM CLOSING & WHATSAPP BAKKI
+  // =================================================================
+  const defaultRates = [
+    ['வருமான / சாதி / இருப்பிட சான்றிதழ்', '₹60 - ₹100'],
+    ['புதிய பான் கார்டு / திருத்தம்', '₹200'],
+    ['பட்டா / சிட்டா / EC பிரிண்ட்', '₹50'],
+    ['TNPSC / TRB / RRB ஆன்லைன் விண்ணப்பம்', '₹100'],
+    ['பாஸ்போர்ட் சைஸ் போட்டோ (8 Nos)', '₹50'],
+    ['கலர் பிரிண்ட் / ஜெராக்ஸ் / லேமினேஷன்', '₹10 - ₹30']
+  ];
+
+  function renderRateCard() {
+    document.getElementById('rate-card-list').innerHTML = defaultRates.map(r => `
+      <div class="py-2 flex items-center justify-between">
+        <span class="font-bold text-slate-700">${r[0]}</span>
+        <span class="font-black text-indigo-700">${r[1]}</span>
+      </div>`).join('');
+  }
+
+  function printRateCard() {
+    const rows = defaultRates.map(r => `<tr><td style="padding:10px;border:1px solid #cbd5e1;font-weight:700;">${r[0]}</td><td style="padding:10px;border:1px solid #cbd5e1;font-weight:900;text-align:right;color:#1e3a8a;">${r[1]}</td></tr>`).join('');
+    triggerCleanPrint(`<div style="padding:20px;font-family:'Noto Sans Tamil',sans-serif;">
+      <h2 style="text-align:center;font-size:22px;font-weight:900;color:#1e3a8a;">VPS COMPUTERS AND PRINTERS</h2>
+      <p style="text-align:center;font-size:12px;margin-bottom:16px;">3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 • 📞 9843991974</p>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">${rows}</table>
+    </div>`);
+  }
+
+  function calcClosing() {
+    const o = +document.getElementById('cl-open').value || 0;
+    const c = +document.getElementById('cl-cash').value || 0;
+    const u = +document.getElementById('cl-upi').value || 0;
+    const e = +document.getElementById('cl-exp').value || 0;
+    document.getElementById('cl-total').textContent = '₹' + (c + u);
+    document.getElementById('cl-net').textContent = '₹' + (o + c + u - e);
+  }
+
+  function saveClosingRecord() {
+    const rec = {
+      date: new Date().toLocaleDateString('en-IN'),
+      total: document.getElementById('cl-total').textContent,
+      net: document.getElementById('cl-net').textContent
+    };
+    const arr = JSON.parse(localStorage.getItem('vps_closing_hist') || '[]');
+    arr.unshift(rec);
+    localStorage.setItem('vps_closing_hist', JSON.stringify(arr.slice(0, 15)));
+    renderClosingHistory();
+  }
+
+  function renderClosingHistory() {
+    const arr = JSON.parse(localStorage.getItem('vps_closing_hist') || '[]');
+    document.getElementById('cl-history').innerHTML = arr.map(r => `<div class="bg-slate-50 border rounded-lg px-3 py-1.5 flex justify-between font-bold"><span>📅 ${r.date}</span><span>Total: ${r.total} • Net: <b class="text-emerald-700">${r.net}</b></span></div>`).join('');
+  }
+
+  function shareClosingWhatsApp() {
+    const tot = document.getElementById('cl-total').textContent;
+    const net = document.getElementById('cl-net').textContent;
+    const msg = `*VPS COMPUTERS AND PRINTERS - Daily Closing (${new Date().toLocaleDateString('en-IN')})*\nTotal Collection: ${tot}\nNet Balance: ${net}`;
+    window.open(`https://wa.me/919843991974?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  function sendBakkiWhatsApp() {
+    const name = document.getElementById('bk-name').value.trim();
+    const phone = document.getElementById('bk-phone').value.replace(/\D/g, '');
+    const srv = document.getElementById('bk-service').value.trim() || 'சேவை';
+    const amt = document.getElementById('bk-amount').value.trim();
+    if (!phone || !amt) return alert('மொபைல் எண் மற்றும் பாக்கி தொகையை உள்ளிடவும்!');
+    const fullPhone = phone.length === 10 ? '91' + phone : phone;
+    const msg = `வணக்கம் ${name || ''},\n*VPS COMPUTERS AND PRINTERS*, வடகரை ஆத்தூர்.\n\nஉங்கள் *${srv}* சேவைக்கான பாக்கி தொகை *₹${amt}* நிலுவையில் உள்ளது. தயவுசெய்து GPay / PhonePe (9843991974) அல்லது கடையில் செலுத்தவும்.\nநன்றி!`;
+    window.open(`https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // =================================================================
+  // TOOL 6: 2-WAY MOBILE QR PHOTO & PDF SHARE
+  // =================================================================
+  let activeRoomCode = localStorage.getItem('vps_qr_room') || ('VPS-' + Math.floor(1000 + Math.random() * 9000));
+  let currentRoomFiles = [];
+
+  function getMobileQrLink() {
+    const base = (document.getElementById('qr-base-url').value || 'https://vpscomputers.com/tools.html').trim().split('?')[0];
+    return `${base}?mode=mobile&room=${encodeURIComponent(activeRoomCode)}`;
+  }
+
+  function setBaseUrlPreset() {
+    document.getElementById('qr-base-url').value = 'https://vpscomputers.com/tools.html';
+    updateQrRoomUI();
+  }
+
+  function updateQrRoomUI() {
+    localStorage.setItem('vps_qr_room', activeRoomCode);
+    const inp = document.getElementById('qr-room-input');
+    if (inp) inp.value = activeRoomCode;
+    const lbl = document.getElementById('qr-active-room');
+    if (lbl) lbl.textContent = activeRoomCode;
+
+    const url = getMobileQrLink();
+    const linkBox = document.getElementById('qr-full-link');
+    if (linkBox) linkBox.textContent = url;
+
+    const qrBox = document.getElementById('qr-code-box');
+    if (qrBox && window.QRCode) {
+      qrBox.innerHTML = '';
+      new QRCode(qrBox, { text: url, width: 175, height: 175, colorDark: '#1e1b4b', colorLight: '#ffffff' });
+    }
+  }
+
+  function joinCustomRoom() {
+    const val = document.getElementById('qr-room-input').value.trim().toUpperCase();
+    if (!val) return;
+    activeRoomCode = val;
+    updateQrRoomUI();
+    subscribeActiveRoom();
+  }
+
+  function generateNewRoom() {
+    activeRoomCode = 'VPS-' + Math.floor(1000 + Math.random() * 9000);
+    updateQrRoomUI();
+    subscribeActiveRoom();
+  }
+
+  function copyMobileQrLink() {
+    navigator.clipboard.writeText(getMobileQrLink());
+    alert('✅ Mobile Upload Link Copied!');
+  }
+
+  function openMobileLinkInNewTab() {
+    window.open(getMobileQrLink(), '_blank');
+  }
+
+  function subscribeActiveRoom() {
+    if (window.cloudSubscribeRoom) {
+      window.cloudSubscribeRoom(activeRoomCode, renderPcRoomFiles);
+    }
+  }
+
+  function renderPcRoomFiles(files) {
+    currentRoomFiles = files || [];
+    window.onRoomFilesUpdated = renderPcRoomFiles;
+    const countEl = document.getElementById('qr-files-count');
+    if (countEl) countEl.textContent = `${currentRoomFiles.length} Files`;
+
+    const grid = document.getElementById('qr-files-grid');
+    if (!grid) return;
+    if (!currentRoomFiles.length) {
+      grid.innerHTML = `<div class="col-span-full border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center py-14 text-slate-400"><div class="text-3xl mb-2">📥</div><div class="text-xs font-bold">Waiting for files from mobile...</div></div>`;
+      return;
+    }
+
+    grid.innerHTML = currentRoomFiles.map((f, idx) => {
+      const isPdf = f.mime === 'application/pdf';
+      const badge = f.sender === 'pc'
+        ? `<span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">PC → Mobile</span>`
+        : `<span class="text-[10px] font-extrabold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full">Mobile → PC</span>`;
+      return `<div class="border border-slate-200 rounded-2xl p-3 bg-slate-50 flex flex-col justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">${badge}<span class="text-[10px] font-bold text-slate-500">${f.sizeKB || 0} KB</span></div>
+        <div onclick="previewRoomFile(${idx})" class="h-36 bg-white rounded-xl border flex items-center justify-center overflow-hidden cursor-pointer">
+          ${isPdf ? `<div class="text-center"><div class="text-4xl">📄</div><div class="text-[11px] font-bold text-slate-600 mt-1 px-2 truncate max-w-[180px]">${f.name}</div></div>` : `<img src="${f.dataUrl}" class="w-full h-full object-contain" />`}
+        </div>
+        <div class="text-xs font-extrabold text-slate-800 truncate">${f.name}</div>
+        <div class="grid grid-cols-4 gap-1.5 text-[11px] font-extrabold">
+          <button onclick="previewRoomFile(${idx})" class="bg-white border hover:bg-slate-100 py-1.5 rounded-lg">👁 View</button>
+          <a href="${f.dataUrl}" download="${f.name}" class="bg-indigo-600 hover:bg-indigo-700 text-white py-1.5 rounded-lg text-center">⬇ Save</a>
+          <button onclick="printRoomFile(${idx})" class="bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 rounded-lg">🖨 Print</button>
+          <button onclick="deleteRoomFile('${f.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 py-1.5 rounded-lg">🗑 Del</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function previewRoomFile(idx) {
+    const f = currentRoomFiles[idx];
+    if (f) openPreviewModal(f.name, f.dataUrl, f.mime);
+  }
+
+  function printRoomFile(idx) {
+    const f = currentRoomFiles[idx];
+    if (!f) return;
+    if (f.mime === 'application/pdf') {
+      const w = window.open('');
+      w.document.write(`<iframe src="${f.dataUrl}" style="width:100%;height:100vh;border:0;"></iframe>`);
+    } else {
+      triggerCleanPrint(`<div style="text-align:center;padding:10px;"><img src="${f.dataUrl}" style="max-width:100%;max-height:95vh;" /></div>`);
+    }
+  }
+
+  async function deleteRoomFile(id) {
+    if (window.cloudDeleteRoomFile) await window.cloudDeleteRoomFile(activeRoomCode, id);
+  }
+
+  async function clearCurrentRoomFiles() {
+    if (!confirm('இந்த Room-ல் உள்ள அனைத்து கோப்புகளையும் நீக்கவா?')) return;
+    if (window.cloudClearRoom) await window.cloudClearRoom(activeRoomCode);
+  }
+
+  async function handlePcSendFile() {
+    const input = document.getElementById('pc-send-file');
+    const st = document.getElementById('pc-send-status');
+    if (!input.files.length) return alert('மொபைலுக்கு அனுப்ப ஒரு Photo / PDF தேர்ந்தெடுக்கவும்!');
+    st.textContent = '⏳ Uploading to Cloud...';
+    try {
+      for (const f of input.files) {
+        await window.cloudUploadRoomFile(activeRoomCode, f, 'pc');
+      }
+      input.value = '';
+      st.textContent = '✅ மொபைலுக்கு அனுப்பப்பட்டது!';
+      setTimeout(() => st.textContent = '', 3000);
+    } catch (e) {
+      st.textContent = '❌ ' + (e.message || 'Upload Error');
+    }
+  }
+
+  // ---- MOBILE MODE HANDLERS ----
+  let mobileRoomCode = '';
+  let mobileFilesCache = [];
+
+  async function handleMobileFileUpload(input) {
+    if (!input.files.length) return;
+    const st = document.getElementById('mob-upload-status');
+    const errBox = document.getElementById('mob-error-banner');
+    errBox.classList.add('hidden');
+    st.textContent = `⏳ Sending ${input.files.length} file(s) to PC...`;
+    try {
+      for (const f of input.files) {
+        await window.cloudUploadRoomFile(mobileRoomCode, f, 'mobile');
+      }
+      input.value = '';
+      st.textContent = '✅ PC-க்கு வெற்றிகரமாக அனுப்பப்பட்டது!';
+      setTimeout(() => st.textContent = '', 3500);
+    } catch (e) {
+      st.textContent = '';
+      errBox.classList.remove('hidden');
+      errBox.textContent = '❌ ' + (e.message || 'Upload failed');
+    }
+  }
+
+  function renderMobileFilesList(files) {
+    mobileFilesCache = files || [];
+    document.getElementById('mob-files-count').textContent = `${mobileFilesCache.length} Files`;
+    const list = document.getElementById('mob-files-list');
+    if (!mobileFilesCache.length) {
+      list.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No files yet...</p>`;
+      return;
+    }
+    list.innerHTML = mobileFilesCache.map(f => {
+      const fromLbl = f.sender === 'pc' ? '🖥️ From PC' : '📱 Sent by You';
+      return `<div class="flex items-center justify-between gap-2 bg-slate-50 border rounded-xl p-2.5">
+        <div class="min-w-0">
+          <div class="text-[10px] font-extrabold text-indigo-600">${fromLbl} • ${f.sizeKB || 0} KB</div>
+          <div class="text-xs font-bold text-slate-800 truncate">${f.name}</div>
+        </div>
+        <a href="${f.dataUrl}" download="${f.name}" class="bg-emerald-600 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-lg shrink-0">⬇ Download</a>
+      </div>`;
+    }).join('');
+  }
+
+  // =================================================================
+  // TOOL 7: SMART TV ADS & TAMIL KURAL TOKEN
+  // =================================================================
+  let tvState = JSON.parse(localStorage.getItem('vps_tv_state_v1') || 'null') || {
+    token: 1,
+    counter: 'கவுண்டர் 1',
+    callSeq: 0,
+    slides: [
+      { title: 'அனைத்து அரசு இ-சேவைகளும் உடனடியாக!', sub: 'சாதி, வருமானம், இருப்பிடம், பட்டா/சிட்டா & பான் கார்டு' },
+      { title: 'திருமண அழைப்பிதழ்கள் & ஆஃப்செட் பிரிண்டிங்', sub: 'பில் புக், நோட்டீஸ், விசிட்டிங் கார்டு & கலர் ஜெராக்ஸ்' },
+      { title: 'TNPSC, TRB, RRB, JEE & TTD டிக்கெட் புக்கிங்', sub: 'VPS COMPUTERS AND PRINTERS • 📞 9843991974' }
+    ]
+  };
+
+  function syncTvUiFromState(st, announce) {
+    if (!st) return;
+    tvState = { ...tvState, ...st };
+    const pad = String(tvState.token || 1).padStart(2, '0');
+    if (document.getElementById('pc-tv-token')) document.getElementById('pc-tv-token').textContent = pad;
+    if (document.getElementById('pc-tv-counter')) document.getElementById('pc-tv-counter').textContent = tvState.counter || 'கவுண்டர் 1';
+    if (document.getElementById('tv-token-num')) document.getElementById('tv-token-num').textContent = pad;
+    if (document.getElementById('tv-counter-name')) document.getElementById('tv-counter-name').textContent = tvState.counter || 'கவுண்டர் 1';
+    renderTvSlidesList();
+    if (announce) speakTamilToken(tvState.token, tvState.counter);
+  }
+
+  function speakTamilToken(num, counter) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(`டோக்கன் எண் ${num}, தயவுசெய்து ${counter}-க்கு வரவும்`);
+      u.lang = 'ta-IN';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function unlockTvAudio() {
+    speakTamilToken(tvState.token, tvState.counter);
+    document.getElementById('tv-sound-unlock').textContent = '🔊 Tamil Voice Enabled';
+  }
+
+  function callNextToken() {
+    tvState.token = (parseInt(tvState.token) || 0) + 1;
+    tvState.counter = document.getElementById('tv-counter-select').value;
+    tvState.callSeq = Date.now();
+    syncTvUiFromState(tvState, true);
+    if (window.cloudPushTvState) window.cloudPushTvState(tvState);
+  }
+
+  function recallCurrentToken() {
+    tvState.counter = document.getElementById('tv-counter-select').value;
+    tvState.callSeq = Date.now();
+    syncTvUiFromState(tvState, true);
+    if (window.cloudPushTvState) window.cloudPushTvState(tvState);
+  }
+
+  function callCustomToken() {
+    const n = parseInt(document.getElementById('tv-custom-num').value);
+    if (!n || n < 1) return alert('சரியான Token எண்ணை உள்ளிடவும்!');
+    tvState.token = n;
+    tvState.counter = document.getElementById('tv-counter-select').value;
+    tvState.callSeq = Date.now();
+    syncTvUiFromState(tvState, true);
+    if (window.cloudPushTvState) window.cloudPushTvState(tvState);
+  }
+
+  function resetTokenCounter() {
+    tvState.token = 1;
+    tvState.callSeq = Date.now();
+    syncTvUiFromState(tvState, false);
+    if (window.cloudPushTvState) window.cloudPushTvState(tvState);
+  }
+
+  function addTvAdSlide() {
+    const title = document.getElementById('tv-slide-title').value.trim();
+    const sub = document.getElementById('tv-slide-sub').value.trim();
+    if (!title) return alert('தலைப்பை உள்ளிடவும்!');
+    tvState.slides = [...(tvState.slides || []), { title, sub }];
+    document.getElementById('tv-slide-title').value = '';
+    document.getElementById('tv-slide-sub').value = '';
+    renderTvSlidesList();
+    if (window.cloudPushTvState) window.cloudPushTvState(tvState);
+  }
+
+  function deleteTvSlide(idx) {
+    tvState.slides.splice(idx, 1);
+    renderTvSlidesList();
+    if (window.cloudPushTvState) window.cloudPushTvState(tvState);
+  }
+
+  function renderTvSlidesList() {
+    const box = document.getElementById('tv-slides-list');
+    if (!box) return;
+    box.innerHTML = (tvState.slides || []).map((s, i) => `
+      <div class="bg-slate-50 border rounded-xl p-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-xs font-extrabold text-slate-800">${s.title}</div>
+          <div class="text-[11px] text-slate-500">${s.sub || ''}</div>
+        </div>
+        <button onclick="deleteTvSlide(${i})" class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-lg">🗑</button>
+      </div>`).join('');
+  }
+
+  function openTvDisplayWindow() {
+    const base = (document.getElementById('qr-base-url').value || location.href).split('?')[0];
+    window.open(`${base}?mode=tv`, '_blank');
+  }
+
+  // =================================================================
+  // TOOL 8: HOROSCOPE WORKSPACE
+  // =================================================================
+  function setHoroUrl(u) {
+    document.getElementById('horo-url-input').value = u;
+    reloadHoroFrame();
+  }
+  function reloadHoroFrame() {
+    const u = document.getElementById('horo-url-input').value.trim();
+    document.getElementById('horo-iframe').src = u;
+    document.getElementById('horo-open-new').href = u;
+  }
+
+  // =================================================================
+  // INITIALIZATION & MODE ROUTING
+  // =================================================================
+  function initApp() {
+    const params = new URLSearchParams(location.search);
+    const mode = params.get('mode');
+
+    if (mode === 'mobile') {
+      document.getElementById('main-app-shell').classList.add('hidden');
+      document.getElementById('mobile-upload-mode').classList.remove('hidden');
+      mobileRoomCode = (params.get('room') || 'VPS-8044').toUpperCase();
+      document.getElementById('mob-room-label').textContent = mobileRoomCode;
+      if (window.cloudSubscribeRoom) {
+        window.cloudSubscribeRoom(mobileRoomCode, renderMobileFilesList);
+      }
+      return;
+    }
+
+    if (mode === 'tv') {
+      document.getElementById('main-app-shell').classList.add('hidden');
+      document.getElementById('tv-display-mode').classList.remove('hidden');
+      let lastSeq = 0;
+      let slideIdx = 0;
+      const updateSlide = () => {
+        const slides = tvState.slides || [];
+        if (!slides.length) return;
+        const s = slides[slideIdx % slides.length];
+        document.getElementById('tv-ad-title').textContent = s.title;
+        document.getElementById('tv-ad-sub').textContent = s.sub || '';
+        slideIdx++;
+      };
+      updateSlide();
+      setInterval(updateSlide, 6000);
+      setInterval(() => {
+        document.getElementById('tv-clock').textContent = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      }, 1000);
+      syncTvUiFromState(tvState, false);
+      if (window.cloudSubscribeTvState) {
+        window.cloudSubscribeTvState((st) => {
+          const shouldSpeak = st.callSeq && st.callSeq !== lastSeq;
+          lastSeq = st.callSeq || lastSeq;
+          syncTvUiFromState(st, shouldSpeak);
+        });
+      }
+      return;
+    }
+
+    // Default PC Mode
+    if (location.protocol.startsWith('http') && !location.hostname.includes('localhost')) {
+      const cleanBase = location.origin + location.pathname;
+      document.getElementById('qr-base-url').value = cleanBase;
+      document.getElementById('tv-url-display').textContent = cleanBase + '?mode=tv';
+    }
+    renderCardPreview();
+    loadVaoTemplate('self');
+    renderNoticePreview();
+    renderRateCard();
+    renderClosingHistory();
+    updateQrRoomUI();
+    subscribeActiveRoom();
+    syncTvUiFromState(tvState, false);
+  }
+
+  window.addEventListener('vps-cloud-ready', initApp);
+</script>
+</body>
+</html>
