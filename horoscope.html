@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPS Astro Software — தமிழ் ஜாதக கணிப்பான் (v7)</title>
+  <style>
+    :root {
+      --primary: #7c1d1d;
+      --primary-dark: #581111;
+      --accent: #b45309;
+      --gold: #c27803;
+      --bg: #f6f2eb;
+      --card: #ffffff;
+      --border: #cbb79d;
+      --text: #111827;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans Tamil", "Latha", "Nirmala UI", "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    /* Top App Bar (Screen Only) */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    }
+    .topbar h1 { font-size: 1.15rem; font-weight: 700; }
+    .topbar .sub { font-size: 0.78rem; color: #fde68a; }
+
+    .container {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 0 12px 32px;
+    }
+
+    /* Input Panel */
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .input-card h2 {
+      font-size: 0.98rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-bottom: 2px solid #f3e8d8;
+      padding-bottom: 5px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { font-size: 0.78rem; font-weight: 600; color: #374151; }
+    .field input, .field select, .field textarea {
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 62px;
+      line-height: 1.4;
+    }
+    .field-full { grid-column: 1 / -1; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(180,83,9,0.15);
+    }
+    .hint { font-size: 0.68rem; color: #6b7280; }
+
+    .btn-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-print { background: #15803d; color: #fff; }
+    .btn-print:hover { background: #166534; }
+    .btn-gold { background: var(--accent); color: #fff; }
+    .btn-gold:hover { background: #92400e; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; }
+    .btn-secondary:hover { background: #d1d5db; }
+
+    .settings-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #fffbeb;
+      border: 1px dashed var(--gold);
+      border-radius: 8px;
+    }
+    .settings-box.open { display: block; }
+
+    .error-msg {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fee2e2;
+      color: #991b1b;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    /* ================= STRICT 1-PAGE A4 SHEET ================= */
+    .a4-sheet {
+      background: #fff;
+      width: 210mm;
+      height: 292mm;
+      margin: 0 auto;
+      padding: 5mm 6mm;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+      overflow: hidden;
+    }
+    .sheet-frame {
+      border: 2px solid var(--primary);
+      padding: 2.5px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .sheet-inner {
+      border: 1px solid var(--gold);
+      padding: 7px 10px 5px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    /* Header with Left Vinayagar & Right Murugar */
+    .sheet-header {
+      display: grid;
+      grid-template-columns: 58px 1fr 58px;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1.5px solid var(--primary);
+      padding-bottom: 5px;
+      margin-bottom: 0;
+    }
+    .deity-box {
+      width: 56px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+    .deity-box img, .deity-box svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .header-center {
+      text-align: center;
+    }
+    .om-line {
+      font-size: 0.67rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .centre-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+    .centre-addr {
+      font-size: 0.68rem;
+      color: #374151;
+      margin-top: 1px;
+    }
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      color: #7c1d1d;
+      font-weight: 700;
+    }
+    .doc-pill {
+      padding: 1.5px 14px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 10px;
+    }
+
+    /* Birth & Panchangam Table (Compact 7 rows) */
+    table.bio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      margin-bottom: 0;
+      background: #fdfbf7;
+    }
+    table.bio-table td {
+      border: 0.75px solid #dfd3c3;
+      padding: 3.8px 6px;
+      vertical-align: middle;
+    }
+    table.bio-table td.lbl {
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f7efe4;
+      width: 18%;
+      white-space: nowrap;
+    }
+    table.bio-table td.val {
+      width: 32%;
+      color: #111827;
+      font-weight: 500;
+    }
+
+    /* Section Title Bar */
+    .sec-bar {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      padding: 2.5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* Rasi (LEFT) & Navamsam (RIGHT) */
+    .charts-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 0;
+    }
+    .chart-box {
+      border: 1.5px solid var(--primary);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 50px);
+      background: #fff;
+    }
+    .cell {
+      border: 0.8px solid #b45309;
+      padding: 2.5px 3.5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 1.5px 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cell-tag {
+      position: absolute;
+      bottom: 1px;
+      right: 2.5px;
+      font-size: 0.53rem;
+      color: #cbb79d;
+      font-weight: 400;
+      pointer-events: none;
+    }
+    .chart-center {
+      grid-column: 2 / 4;
+      grid-row: 2 / 4;
+      border: 0.8px solid #b45309;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #fffcf7;
+      padding: 3px;
+    }
+    .chart-center .ctitle {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .chart-center .csub {
+      font-size: 0.67rem;
+      color: #4b5563;
+      margin-top: 1px;
+    }
+    .pl-lagna { color: #b91c1c; font-weight: 800; text-decoration: underline; }
+    .pl-retro { color: #9a3412; }
+    .pl-normal { color: #1e3a8a; }
+    .pl-maandhi { color: #6b21a8; }
+
+    /* Split 2-Column Planetary Table */
+    .planet-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+    table.pl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+    table.pl-table th, table.pl-table td {
+      border: 0.75px solid #cbb79d;
+      padding: 3px 5px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.pl-table th {
+      background: #f5ece0;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    table.pl-table tr:nth-child(even) { background: #fdfbf7; }
+
+    /* Highlight Summary Box (Clean — No Sevvai Dosham text) */
+    .summary-box {
+      border: 1.1px solid #d97706;
+      background: #fffbeb;
+      border-radius: 4px;
+      padding: 5.5px 9px;
+      margin-bottom: 0;
+      font-size: 0.73rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5px 12px;
+    }
+    .summary-box strong { color: #78350f; }
+    .summary-full { grid-column: 1 / -1; }
+
+    /* Mahadasa 3x3 Grid */
+    .dasa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 0;
+    }
+    .dasa-item {
+      border: 0.8px solid #cbb79d;
+      border-radius: 3.5px;
+      padding: 4.5px 6px;
+      font-size: 0.7rem;
+      background: #fff;
+      cursor: pointer;
+    }
+    .dasa-item:hover { background: #fef3c7; }
+    .dasa-item.current {
+      background: #fef3c7;
+      border: 1.4px solid #d97706;
+    }
+    .dasa-item .dlord { font-weight: 700; color: var(--primary-dark); }
+    .dasa-item .ddates { color: #374151; font-size: 0.65rem; margin-top: 1px; }
+
+    /* Exact 3-Line Writing Space at Bottom */
+    .notes-box {
+      border: 1px solid #cbb79d;
+      border-radius: 4px;
+      padding: 3.5px 8px 5px;
+      margin-bottom: 0;
+      background: #fffefb;
+    }
+    .notes-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1px;
+    }
+    .note-line {
+      height: 6.3mm;
+      border-bottom: 0.8px dotted #b5a38a;
+    }
+    .notes-typed {
+      font-size: 0.72rem;
+      color: #111827;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      min-height: 18.9mm;
+      padding-top: 2px;
+    }
+
+    .sheet-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: #4b5563;
+    }
+
+    /* Interactive Bukthi Panel (Screen Only) */
+    .bukthi-panel {
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: none;
+    }
+    .bukthi-panel.open { display: block; }
+    .bukthi-panel h3 { font-size: 0.92rem; color: var(--primary); }
+
+    /* Mobile stacking ONLY on screen, NEVER during print */
+    @media screen and (max-width: 850px) {
+      .a4-sheet { width: 100%; height: auto; padding: 8px; overflow: visible; }
+      .sheet-frame, .sheet-inner { height: auto; }
+      .charts-wrap, .planet-split, .summary-box { grid-template-columns: 1fr; }
+      .dasa-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* STRICT SINGLE-PAGE A4 PRINT LOCK */
+    @media print {
+      @page { size: A4 portrait; margin: 3.5mm; }
+      html, body {
+        width: 203mm;
+        height: 288mm;
+        max-height: 288mm;
+        background: #fff;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .no-print { display: none !important; }
+      .container { margin: 0; padding: 0; max-width: none; }
+      .a4-sheet {
+        width: 203mm;
+        height: 286mm;
+        max-height: 286mm;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        overflow: hidden;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+      .sheet-frame {
+        height: 285mm;
+        max-height: 285mm;
+      }
+      .sheet-inner {
+        height: 100%;
+      }
+      .sheet-header {
+        display: grid !important;
+        grid-template-columns: 58px 1fr 58px !important;
+      }
+      .charts-wrap {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 11px !important;
+      }
+      .planet-split {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+      }
+      .summary-box {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+      }
+      .dasa-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar no-print">
+    <div>
+      <h1>VPS Astro Software v7 — தமிழ் ஜாதக கணிப்பான்</h1>
+      <div class="sub">விநாயகர் & முருகர் • திருக்கணிதம் (True Lahiri + ELP-2000) • 100% Single-Page A4 PDF</div>
+    </div>
+    <div style="font-size:0.78rem; color:#fef3c7;">API Key தேவையில்லை • Unlimited இலவசம்</div>
+  </div>
+
+  <div class="container">
+    <!-- INPUT FORM -->
+    <div class="input-card no-print">
+      <h2>பிறப்பு விவரங்களை உள்ளிடவும் (Birth Details)</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="inpName">பெயர் (Name)</label>
+          <input type="text" id="inpName" value="L.DEEPIKA" placeholder="பெயர்" />
+        </div>
+        <div class="field">
+          <label for="inpGender">பாலினம் (Gender)</label>
+          <select id="inpGender">
+            <option value="ஆண்">ஆண் (Male)</option>
+            <option value="பெண்" selected>பெண் (Female)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inpFather">தந்தை பெயர் (Father)</label>
+          <input type="text" id="inpFather" value="LAKSHMANAN" placeholder="தந்தை பெயர்" />
+        </div>
+        <div class="field">
+          <label for="inpMother">தாயார் பெயர் (Mother)</label>
+          <input type="text" id="inpMother" value="POOMANI" placeholder="தாயார் பெயர்" />
+        </div>
+        <div class="field">
+          <label for="inpDate">பிறந்த தேதி (DOB)</label>
+          <input type="date" id="inpDate" value="1999-04-04" />
+        </div>
+        <div class="field">
+          <label for="inpTime">பிறந்த நேரம் (24-Hr / AM-PM)</label>
+          <input type="time" id="inpTime" step="1" value="22:26:00" />
+        </div>
+        <div class="field">
+          <label for="inpCity">பிறந்த ஊர் (City / Town)</label>
+          <input type="text" id="inpCity" list="cityList" value="Punjaipuliampatti" placeholder="ஊரைத் தேடவும்..." />
+          <datalist id="cityList"></datalist>
+        </div>
+        <div class="field">
+          <label for="inpLat">அட்சரேகை (11:22 அல்லது 11.3667)</label>
+          <input type="text" id="inpLat" value="11:22" />
+          <span class="hint">Deg:Min (11:22) அல்லது Decimal</span>
+        </div>
+        <div class="field">
+          <label for="inpLon">தீர்க்கரேகை (77:10 அல்லது 77.1667)</label>
+          <input type="text" id="inpLon" value="77:10" />
+          <span class="hint">Deg:Min (77:10) அல்லது Decimal</span>
+        </div>
+        <div class="field">
+          <label for="inpTz">நேர மண்டலம் (Timezone)</label>
+          <input type="number" id="inpTz" step="0.5" value="5.5" />
+        </div>
+        <div class="field">
+          <label for="inpAyanamsa">அயனாம்சம் / பஞ்சாங்க முறை</label>
+          <select id="inpAyanamsa">
+            <option value="lahiri_se" selected>திருக்கணிதம் — லஹிரி (Standard / SE)</option>
+            <option value="lahiri_true">திருக்கணிதம் — True Lahiri (பிம்ப மத்தி)</option>
+            <option value="kp">கே.பி (Krishnamurti - KP)</option>
+            <option value="raman">பி.வி. ராமன் (Raman)</option>
+          </select>
+        </div>
+        <div class="field field-full">
+          <label for="inpNotes">குறிப்பு (Notes — 3 வரிகள் வரை டைப் செய்யலாம்; காலியாக விட்டால் கையால் எழுதும் கோடுகள் வரும்)</label>
+          <textarea id="inpNotes" rows="3" placeholder="எ.கா: செல்: 9843991974 | குலம், கோவில், உடன்பிறப்பு, படிப்பு / வேலை விவரம்..."></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calculateAndRender()">ஜாதகம் கணி (Generate)</button>
+        <button class="btn btn-print" onclick="window.print()">A4 பிரிண்ட் / PDF (1 Page)</button>
+        <button class="btn btn-gold" onclick="toggleSettings()">Header & படங்கள் அமைப்பு</button>
+        <button class="btn btn-secondary" onclick="resetForm()">புதிய ஜாதகம்</button>
+      </div>
+
+      <div id="errorMsg" class="error-msg"></div>
+
+      <!-- Editable Print Header & Custom Deity Image Settings -->
+      <div id="settingsBox" class="settings-box">
+        <div style="font-weight:700; color:#92400e; margin-bottom:8px;">பிரிண்ட் Header மற்றும் விநாயகர் / முருகர் படங்கள் அமைப்பு</div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="setCentre">நிறுவனத்தின் பெயர்</label>
+            <input type="text" id="setCentre" value="VPS COMPUTERS AND PRINTERS" />
+          </div>
+          <div class="field">
+            <label for="setAddr">முகவரி & தொலைபேசி</label>
+            <input type="text" id="setAddr" value="3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 | Ph: 9843991974" />
+          </div>
+          <div class="field">
+            <label for="uploadVinayagar">இடதுபுறம்: விநாயகர் படம் மாற்ற (PNG/JPG)</label>
+            <input type="file" id="uploadVinayagar" accept="image/*" onchange="handleDeityUpload(this, 'vinayagar')" />
+          </div>
+          <div class="field">
+            <label for="uploadMurugar">வலதுபுறம்: முருகர் படம் மாற்ற (PNG/JPG)</label>
+            <input type="file" id="uploadMurugar" accept="image/*" onchange="handleDeityUpload(this, 'murugar')" />
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary" onclick="saveHeaderSettings()">சேமி (Save)</button>
+          <button class="btn btn-secondary" onclick="resetDeityImages()">Default படங்கள்</button>
+          <button class="btn btn-secondary" onclick="toggleSettings()">மூடு</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRICT 1-PAGE A4 OUTPUT SHEET -->
+    <div class="a4-sheet" id="printSheet">
+      <div class="sheet-frame">
+        <div class="sheet-inner">
+            <!-- Header: Left Vinayagar | Center Details | Right Murugar -->
+            <div class="sheet-header">
+              <!-- LEFT: VINAYAGAR -->
+              <div class="deity-box" id="vinayagarSlot" title="விநாயகர்">
+                <svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg" aria-label="Vinayagar">
+                  <defs>
+                    <radialGradient id="vgHalo" cx="50%" cy="42%" r="48%">
+                      <stop offset="0%" stop-color="#fef3c7"/>
+                      <stop offset="100%" stop-color="#f59e0b"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Halo Arch -->
+                  <circle cx="50" cy="48" r="43" fill="url(#vgHalo)" stroke="#7c1d1d" stroke-width="2.2"/>
+                  <!-- Crown (Kireedam) -->
+                  <path d="M36 27 L50 10 L64 27 Z" fill="#b45309" stroke="#7c1d1d" stroke-width="1.5"/>
+                  <circle cx="50" cy="10" r="2.6" fill="#7c1d1d"/>
+                  <rect x="35" y="25" width="30" height="4" rx="2" fill="#d97706" stroke="#7c1d1d" stroke-width="1.2"/>
+                  <!-- Ears -->
+                  <ellipse cx="26" cy="43" rx="10" ry="13" fill="#dc2626" stroke="#7c1d1d" stroke-width="1.6"/>
+                  <ellipse cx="74" cy="43" rx="10" ry="13" fill="#dc2626" stroke="#7c1d1d" stroke-width="1.6"/>
+                  <ellipse cx="27" cy="43" rx="5.5" ry="8" fill="#fbbf24"/>
+                  <ellipse cx="73" cy="43" rx="5.5" ry="8" fill="#fbbf24"/>
+                  <!-- Head -->
+                  <circle cx="50" cy="42" r="15" fill="#ea580c" stroke="#7c1d1d" stroke-width="1.6"/>
+                  <!-- Thiruneeru & Tilak -->
+                  <line x1="44" y1="33" x2="56" y2="33" stroke="#fff" stroke-width="1.4"/>
+                  <line x1="45" y1="35.5" x2="55" y2="35.5" stroke="#fff" stroke-width="1.4"/>
+                  <circle cx="50" cy="34.5" r="1.6" fill="#b91c1c"/>
+                  <!-- Eyes -->
+                  <circle cx="43.5" cy="41" r="1.7" fill="#1f2937"/>
+                  <circle cx="56.5" cy="41" r="1.7" fill="#1f2937"/>
+                  <!-- Trunk curving left -->
+                  <path d="M47 45 Q47 57 42 59 Q37 60 39 54" fill="none" stroke="#7c1d1d" stroke-width="4.2" stroke-linecap="round"/>
+                  <path d="M47 45 Q47 57 42 59 Q37 60 39 54" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- Tusks -->
+                  <path d="M42 48 L39 52" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M57 48 L59 51" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Body & Dhoti -->
+                  <ellipse cx="50" cy="69" rx="19" ry="15" fill="#ea580c" stroke="#7c1d1d" stroke-width="1.6"/>
+                  <path d="M32 72 Q50 82 68 72 L65 82 Q50 88 35 82 Z" fill="#facc15" stroke="#7c1d1d" stroke-width="1.3"/>
+                  <!-- Garland -->
+                  <path d="M38 56 Q50 68 62 56" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="2,1.5"/>
+                  <!-- Lotus Base -->
+                  <path d="M22 86 Q50 96 78 86 Q68 95 50 95 Q32 95 22 86 Z" fill="#be123c" stroke="#7c1d1d" stroke-width="1.2"/>
+                  <text x="50" y="102" font-size="7.5" font-weight="700" text-anchor="middle" fill="#7c1d1d">உ விநாயகர்</text>
+                </svg>
+              </div>
+
+              <!-- CENTER: SHOP & TITLE -->
+              <div class="header-center">
+                <div class="om-line">ஓம் நமச்சிவாய • ஸ்ரீ கணேசாய நமஹ • ஓம் சரவணபவ</div>
+                <div class="centre-name" id="outCentreName">VPS COMPUTERS AND PRINTERS</div>
+                <div class="centre-addr" id="outCentreAddr">3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 | Ph: 9843991974</div>
+                <div class="header-meta">
+                  <span class="doc-pill">ஜாதக குறிப்பு (திருக்கணித முறை)</span>
+                  <span id="outGenDate">தேதி: -</span>
+                </div>
+              </div>
+
+              <!-- RIGHT: MURUGAR -->
+              <div class="deity-box" id="murugarSlot" title="முருகர்">
+                <svg viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg" aria-label="Murugar">
+                  <defs>
+                    <radialGradient id="mgHalo" cx="50%" cy="42%" r="48%">
+                      <stop offset="0%" stop-color="#fef3c7"/>
+                      <stop offset="100%" stop-color="#f59e0b"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Halo Arch -->
+                  <circle cx="50" cy="48" r="43" fill="url(#mgHalo)" stroke="#7c1d1d" stroke-width="2.2"/>
+                  <!-- Peacock Feathers Backdrop -->
+                  <path d="M18 68 Q12 46 27 38 M82 68 Q88 46 73 38" fill="none" stroke="#047857" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="20" cy="47" r="3" fill="#0f766e" stroke="#facc15" stroke-width="1"/>
+                  <circle cx="80" cy="47" r="3" fill="#0f766e" stroke="#facc15" stroke-width="1"/>
+                  <!-- Crown (Kireedam) -->
+                  <path d="M37 28 L50 11 L63 28 Z" fill="#b45309" stroke="#7c1d1d" stroke-width="1.5"/>
+                  <circle cx="50" cy="11" r="2.5" fill="#7c1d1d"/>
+                  <rect x="36" y="26" width="28" height="4" rx="2" fill="#facc15" stroke="#7c1d1d" stroke-width="1.2"/>
+                  <!-- Face -->
+                  <circle cx="50" cy="42" r="13.5" fill="#fed7aa" stroke="#7c1d1d" stroke-width="1.6"/>
+                  <!-- Thiruneeru & Kumkum -->
+                  <line x1="44" y1="35" x2="56" y2="35" stroke="#fff" stroke-width="1.5"/>
+                  <line x1="45" y1="37.5" x2="55" y2="37.5" stroke="#fff" stroke-width="1.5"/>
+                  <circle cx="50" cy="36.2" r="1.5" fill="#b91c1c"/>
+                  <!-- Eyes & Smile -->
+                  <circle cx="45" cy="42" r="1.5" fill="#1f2937"/>
+                  <circle cx="55" cy="42" r="1.5" fill="#1f2937"/>
+                  <path d="M46 47 Q50 50 54 47" fill="none" stroke="#991b1b" stroke-width="1.3" stroke-linecap="round"/>
+                  <!-- Body & Silk Attire -->
+                  <path d="M34 57 Q50 53 66 57 L68 83 Q50 88 32 83 Z" fill="#dc2626" stroke="#7c1d1d" stroke-width="1.5"/>
+                  <path d="M36 69 L64 69 L66 82 Q50 87 34 82 Z" fill="#facc15" stroke="#7c1d1d" stroke-width="1.2"/>
+                  <!-- Garland -->
+                  <path d="M40 56 Q50 68 60 56" fill="none" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="2,1.5"/>
+                  <!-- Golden VEL (Spear) on Right -->
+                  <line x1="76" y1="22" x2="76" y2="86" stroke="#b45309" stroke-width="2.4"/>
+                  <path d="M76 11 L82 24 L76 28 L70 24 Z" fill="#facc15" stroke="#7c1d1d" stroke-width="1.4"/>
+                  <!-- Lotus Base -->
+                  <path d="M22 86 Q50 96 78 86 Q68 95 50 95 Q32 95 22 86 Z" fill="#be123c" stroke="#7c1d1d" stroke-width="1.2"/>
+                  <text x="50" y="102" font-size="7.5" font-weight="700" text-anchor="middle" fill="#7c1d1d">முருகர் துணை</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 7-Row Birth & Panchangam Table -->
+            <table class="bio-table">
+              <tr>
+                <td class="lbl">பெயர்</td><td class="val" id="outName" style="font-weight:700;">-</td>
+                <td class="lbl">பிறந்த ஊர்</td><td class="val" id="outPlace">-</td>
+              </tr>
+              <tr>
+                <td class="lbl">தந்தை / தாயார்</td><td class="val" id="outParents">-</td>
+                <td class="lbl">ஜென்ம நட்சத்திரம்</td><td class="val" id="outNak" style="font-weight:700;">-</td>
+              </tr>
+              <tr>
+                <td class="lbl">பிறந்த தேதி & கிழமை</td><td class="val" id="outDateDay">-</td>
+                <td class="lbl">ஜென்ம ராசி</td><td class="val" id="outRasi" style="font-weight:700;color:#1e3a8a;">-</td>
+              </tr>
+              <tr>
+                <td class="lbl">தமிழ் தேதி</td><td class="val" id="outTamilDate">-</td>
+                <td class="lbl">ஜென்ம லக்னம்</td><td class="val" id="outLagna" style="font-weight:700;color:#991b1b;">-</td>
+              </tr>
+              <tr>
+                <td class="lbl">பிறந்த நேரம்</td><td class="val" id="outTime">-</td>
+                <td class="lbl">திதி</td><td class="val" id="outThithi">-</td>
+              </tr>
+              <tr>
+                <td class="lbl">உதயாதி நாழிகை</td><td class="val" id="outNazhigai">-</td>
+                <td class="lbl">யோகம் / கரணம்</td><td class="val" id="outYogaKarana">-</td>
+              </tr>
+              <tr>
+                <td class="lbl">சூரிய உதயம் / அஸ்தமனம்</td><td class="val" id="outSunTimes">-</td>
+                <td class="lbl">அயனாம்சம் / அயனம்</td><td class="val" id="outAyanBoth">-</td>
+              </tr>
+            </table>
+
+            <!-- South Indian Rasi (LEFT) & Navamsa (RIGHT) Charts -->
+            <div class="charts-wrap">
+              <div class="chart-box">
+                <div class="cell" id="r-11"><span class="cell-tag">மீனம்</span></div>
+                <div class="cell" id="r-0"><span class="cell-tag">மேஷம்</span></div>
+                <div class="cell" id="r-1"><span class="cell-tag">ரிஷபம்</span></div>
+                <div class="cell" id="r-2"><span class="cell-tag">மிதுனம்</span></div>
+                <div class="cell" id="r-10"><span class="cell-tag">கும்பம்</span></div>
+                <div class="chart-center">
+                  <div class="ctitle">ராசி</div>
+                  <div class="csub" id="rasiCenterSub">Rasi Chart</div>
+                </div>
+                <div class="cell" id="r-3"><span class="cell-tag">கடகம்</span></div>
+                <div class="cell" id="r-9"><span class="cell-tag">மகரம்</span></div>
+                <div class="cell" id="r-4"><span class="cell-tag">சிம்மம்</span></div>
+                <div class="cell" id="r-8"><span class="cell-tag">தனுசு</span></div>
+                <div class="cell" id="r-7"><span class="cell-tag">விருச்சிகம்</span></div>
+                <div class="cell" id="r-6"><span class="cell-tag">துலாம்</span></div>
+                <div class="cell" id="r-5"><span class="cell-tag">கன்னி</span></div>
+              </div>
+
+              <div class="chart-box">
+                <div class="cell" id="n-11"><span class="cell-tag">மீனம்</span></div>
+                <div class="cell" id="n-0"><span class="cell-tag">மேஷம்</span></div>
+                <div class="cell" id="n-1"><span class="cell-tag">ரிஷபம்</span></div>
+                <div class="cell" id="n-2"><span class="cell-tag">மிதுனம்</span></div>
+                <div class="cell" id="n-10"><span class="cell-tag">கும்பம்</span></div>
+                <div class="chart-center">
+                  <div class="ctitle">நவாம்சம்</div>
+                  <div class="csub">Navamsa (D-9)</div>
+                </div>
+                <div class="cell" id="n-3"><span class="cell-tag">கடகம்</span></div>
+                <div class="cell" id="n-9"><span class="cell-tag">மகரம்</span></div>
+                <div class="cell" id="n-4"><span class="cell-tag">சிம்மம்</span></div>
+                <div class="cell" id="n-8"><span class="cell-tag">தனுசு</span></div>
+                <div class="cell" id="n-7"><span class="cell-tag">விருச்சிகம்</span></div>
+                <div class="cell" id="n-6"><span class="cell-tag">துலாம்</span></div>
+                <div class="cell" id="n-5"><span class="cell-tag">கன்னி</span></div>
+              </div>
+            </div>
+
+            <!-- Split 2-Column Planetary Positions Table -->
+            <div>
+            <div class="sec-bar">
+              <span>திருக்கணித கிரக ஸ்புடம் (நிராயனம் — Planetary Longitudes)</span>
+              <span style="font-weight:400; font-size:0.65rem;">(வ) = வக்ரம்</span>
+            </div>
+            <div class="planet-split">
+              <table class="pl-table">
+                <thead>
+                  <tr><th>கிரகம்</th><th>பாகை° கலை' வி'</th><th>நட்சத்திரம்</th><th>பா</th></tr>
+                </thead>
+                <tbody id="plLeftBody"></tbody>
+              </table>
+              <table class="pl-table">
+                <thead>
+                  <tr><th>கிரகம்</th><th>பாகை° கலை' வி'</th><th>நட்சத்திரம்</th><th>பா</th></tr>
+                </thead>
+                <tbody id="plRightBody"></tbody>
+              </table>
+            </div>
+            </div>
+
+            <!-- Dasa Balance, Current Bukthi & Baby Letters (No Sevvai Dosham) -->
+            <div class="summary-box">
+              <div><strong>ஜனன கால தசை இருப்பு:</strong> <span id="outDasaBalance">-</span></div>
+              <div><strong>நட்சத்திர முதல் எழுத்து:</strong> <span id="outBabyLetters">-</span></div>
+              <div class="summary-full"><strong>நடப்பு தசா புக்தி:</strong> <span id="outCurrentBukthi">-</span></div>
+            </div>
+
+            <!-- Vimshottari Mahadasa 3x3 Grid -->
+            <div>
+            <div class="sec-bar" style="margin-bottom:4px;">
+              <span>விம்சோத்தரி மகா தசை விவரம் (Mahadasa Periods)</span>
+              <span class="no-print" style="font-weight:400; font-size:0.65rem;">(புக்தி பார்க்க கிளிக் செய்க)</span>
+            </div>
+            <div class="dasa-grid" id="dasaGrid"></div>
+            </div>
+
+            <!-- Bottom Section: Typed Kurippu OR Exact 3-Line Writing Area -->
+            <div class="notes-box">
+              <div class="notes-title">குறிப்பு :</div>
+              <div id="outNotesArea">
+                <div class="note-line"></div>
+                <div class="note-line"></div>
+                <div class="note-line"></div>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <span>சுபம் • ஓம் நமச்சிவாய • திருக்கணித வானியல் கணிப்பு</span>
+              <span>VPS COMPUTERS AND PRINTERS — Vadakaraiattur, Namakkal</span>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Bukthi Details (Screen Only) -->
+    <div class="bukthi-panel no-print" id="bukthiPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 id="bukthiTitle">புக்தி விவரம்</h3>
+        <button class="btn btn-secondary" style="padding:4px 10px; font-size:0.78rem;" onclick="document.getElementById('bukthiPanel').classList.remove('open')">மூடு</button>
+      </div>
+      <table class="pl-table" style="font-size:0.78rem;">
+        <thead>
+          <tr><th>புக்தி நாதன்</th><th>ஆரம்ப தேதி</th><th>முடிவு தேதி</th><th>கால அளவு</th></tr>
+        </thead>
+        <tbody id="bukthiBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+// ================= 1. TAMIL NADU & INDIA CITIES DATABASE =================
+const CITIES = [
+  { name: "Punjaipuliampatti", tz: 5.5, latStr: "11:22", lonStr: "77:10" },
+  { name: "Namakkal", tz: 5.5, latStr: "11:13", lonStr: "78:10" },
+  { name: "Paramathivelur", tz: 5.5, latStr: "11:07", lonStr: "78:00" },
+  { name: "Vadakaraiattur", tz: 5.5, latStr: "11:08", lonStr: "78:01" },
+  { name: "Kodumudi", tz: 5.5, latStr: "11:05", lonStr: "77:53" },
+  { name: "Tiruchengode", tz: 5.5, latStr: "11:23", lonStr: "77:56" },
+  { name: "Rasipuram", tz: 5.5, latStr: "11:28", lonStr: "78:10" },
+  { name: "Komarapalayam", tz: 5.5, latStr: "11:27", lonStr: "77:42" },
+  { name: "Pallipalayam", tz: 5.5, latStr: "11:22", lonStr: "77:45" },
+  { name: "Mohanur", tz: 5.5, latStr: "11:04", lonStr: "78:08" },
+  { name: "Senthamangalam", tz: 5.5, latStr: "11:18", lonStr: "78:14" },
+  { name: "Kabilarmalai", tz: 5.5, latStr: "11:11", lonStr: "77:56" },
+  { name: "Jedarpalayam", tz: 5.5, latStr: "11:09", lonStr: "77:53" },
+  { name: "Erode", tz: 5.5, latStr: "11:20", lonStr: "77:43" },
+  { name: "Modakkurichi", tz: 5.5, latStr: "11:15", lonStr: "77:47" },
+  { name: "Perundurai", tz: 5.5, latStr: "11:16", lonStr: "77:35" },
+  { name: "Chennimalai", tz: 5.5, latStr: "11:10", lonStr: "77:36" },
+  { name: "Sathyamangalam", tz: 5.5, latStr: "11:30", lonStr: "77:14" },
+  { name: "Gobichettipalayam", tz: 5.5, latStr: "11:27", lonStr: "77:27" },
+  { name: "Bhavani", tz: 5.5, latStr: "11:27", lonStr: "77:41" },
+  { name: "Anthiyur", tz: 5.5, latStr: "11:35", lonStr: "77:35" },
+  { name: "Salem", tz: 5.5, latStr: "11:40", lonStr: "78:09" },
+  { name: "Sankagiri", tz: 5.5, latStr: "11:29", lonStr: "77:52" },
+  { name: "Edappadi", tz: 5.5, latStr: "11:35", lonStr: "77:50" },
+  { name: "Mettur", tz: 5.5, latStr: "11:47", lonStr: "77:48" },
+  { name: "Karur", tz: 5.5, latStr: "10:58", lonStr: "78:05" },
+  { name: "Aravakurichi", tz: 5.5, latStr: "10:47", lonStr: "77:55" },
+  { name: "Vellakoil", tz: 5.5, latStr: "10:57", lonStr: "77:43" },
+  { name: "Coimbatore", tz: 5.5, latStr: "11:01", lonStr: "76:57" },
+  { name: "Tiruppur", tz: 5.5, latStr: "11:07", lonStr: "77:20" },
+  { name: "Avinashi", tz: 5.5, latStr: "11:12", lonStr: "77:16" },
+  { name: "Kangeyam", tz: 5.5, latStr: "11:00", lonStr: "77:34" },
+  { name: "Dharapuram", tz: 5.5, latStr: "10:44", lonStr: "77:32" },
+  { name: "Pollachi", tz: 5.5, latStr: "10:39", lonStr: "77:01" },
+  { name: "Udumalpet", tz: 5.5, latStr: "10:35", lonStr: "77:15" },
+  { name: "Mettupalayam", tz: 5.5, latStr: "11:18", lonStr: "76:56" },
+  { name: "Chennai", tz: 5.5, latStr: "13:05", lonStr: "80:16" },
+  { name: "Madurai", tz: 5.5, latStr: "09:56", lonStr: "78:07" },
+  { name: "Tiruchirappalli", tz: 5.5, latStr: "10:47", lonStr: "78:42" },
+  { name: "Musiri", tz: 5.5, latStr: "10:57", lonStr: "78:27" },
+  { name: "Thottiyam", tz: 5.5, latStr: "11:00", lonStr: "78:21" },
+  { name: "Thanjavur", tz: 5.5, latStr: "10:47", lonStr: "79:08" },
+  { name: "Kumbakonam", tz: 5.5, latStr: "10:58", lonStr: "79:23" },
+  { name: "Dindigul", tz: 5.5, latStr: "10:22", lonStr: "77:59" },
+  { name: "Palani", tz: 5.5, latStr: "10:27", lonStr: "77:31" },
+  { name: "Vellore", tz: 5.5, latStr: "12:55", lonStr: "79:08" },
+  { name: "Tirunelveli", tz: 5.5, latStr: "08:43", lonStr: "77:45" },
+  { name: "Thoothukudi", tz: 5.5, latStr: "08:46", lonStr: "78:08" },
+  { name: "Nagercoil", tz: 5.5, latStr: "08:11", lonStr: "77:25" },
+  { name: "Dharmapuri", tz: 5.5, latStr: "12:07", lonStr: "78:09" },
+  { name: "Krishnagiri", tz: 5.5, latStr: "12:31", lonStr: "78:13" },
+  { name: "Hosur", tz: 5.5, latStr: "12:44", lonStr: "77:50" },
+  { name: "Cuddalore", tz: 5.5, latStr: "11:45", lonStr: "79:46" },
+  { name: "Villupuram", tz: 5.5, latStr: "11:56", lonStr: "79:29" },
+  { name: "Tiruvannamalai", tz: 5.5, latStr: "12:14", lonStr: "79:04" },
+  { name: "Kanchipuram", tz: 5.5, latStr: "12:50", lonStr: "79:42" },
+  { name: "Nagapattinam", tz: 5.5, latStr: "10:46", lonStr: "79:51" },
+  { name: "Pudukkottai", tz: 5.5, latStr: "10:23", lonStr: "78:48" },
+  { name: "Sivaganga", tz: 5.5, latStr: "09:51", lonStr: "78:29" },
+  { name: "Virudhunagar", tz: 5.5, latStr: "09:34", lonStr: "77:58" },
+  { name: "Theni", tz: 5.5, latStr: "10:01", lonStr: "77:29" },
+  { name: "Ooty", tz: 5.5, latStr: "11:25", lonStr: "76:42" },
+  { name: "Perambalur", tz: 5.5, latStr: "11:14", lonStr: "78:53" },
+  { name: "Kallakurichi", tz: 5.5, latStr: "11:44", lonStr: "78:58" },
+  { name: "Tenkasi", tz: 5.5, latStr: "08:58", lonStr: "77:19" },
+  { name: "Puducherry", tz: 5.5, latStr: "11:56", lonStr: "79:48" },
+  { name: "Bengaluru", tz: 5.5, latStr: "12:58", lonStr: "77:36" },
+  { name: "Hyderabad", tz: 5.5, latStr: "17:23", lonStr: "78:29" },
+  { name: "Mumbai", tz: 5.5, latStr: "19:05", lonStr: "72:53" },
+  { name: "New Delhi", tz: 5.5, latStr: "28:37", lonStr: "77:13" },
+  { name: "Singapore", tz: 8.0, latStr: "01:21", lonStr: "103:49" },
+  { name: "Dubai", tz: 4.0, latStr: "25:12", lonStr: "55:16" }
+];
+
+// ================= 2. TAMIL ASTROLOGY TABLES =================
+const RASIS_TA = ["மேஷம்","ரிஷபம்","மிதுனம்","கடகம்","சிம்மம்","கன்னி","துலாம்","விருச்சிகம்","தனுசு","மகரம்","கும்பம்","மீனம்"];
+const TAMIL_MONTHS = ["சித்திரை","வைகாசி","ஆனி","ஆடி","ஆவணி","புரட்டாசி","ஐப்பசி","கார்த்திகை","மார்கழி","தை","மாசி","பங்குனி"];
+const TAMIL_YEARS_60 = [
+  "பிரபவ","விபவ","சுக்ல","பிரமோதூத","பிரஜோற்பத்தி","ஆங்கீரச","ஸ்ரீமுக","பவ","யுவ","தாது",
+  "ஈஸ்வர","வெகுதாணிய","பிரமாதி","விக்கிரம","விஷு","சித்திரபானு","சுபானு","தாரண","பார்த்திப","விய",
+  "சர்வஜித்","சர்வதாரி","விரோதி","விக்ருதி","கர","நந்தன","விஜய","ஜய","மன்மத","துன்முகி",
+  "ஹேவிளம்பி","விளம்பி","விகாரி","சார்வரி","பிலவ","சுபகிருது","சோபகிருது","குரோதி","விசுவாவசு","பராபவ",
+  "பிலவங்க","கீலக","சௌமிய","சாதாரண","விரோதிகிருது","பரிதாபி","பிரமாதீச","ஆனந்த","ராட்சச","நள",
+  "பிங்கள","காளயுக்தி","சித்தார்த்தி","ரௌத்ரி","துன்மதி","துந்துபி","ருத்ரோத்காரி","ரக்தாட்சி","குரோதன","அக்ஷய"
+];
+const NAKSHATRAS_TA = [
+  "அஸ்வினி","பரணி","கார்த்திகை","ரோகிணி","மிருகசீரிஷம்","திருவாதிரை","புனர்பூசம்","பூசம்","ஆயில்யம்",
+  "மகம்","பூரம்","உத்திரம்","அஸ்தம்","சித்திரை","சுவாதி","விசாகம்","அனுஷம்","கேட்டை",
+  "மூலம்","பூராடம்","உத்திராடம்","திருவோணம்","அவிட்டம்","சதயம்","பூரட்டாதி","உத்திரட்டாதி","ரேவதி"
+];
+const NAK_LETTERS = [
+  "சு, சே, சோ, லா","லி, லு, லே, லோ","அ, இ, உ, எ","ஒ, வா, வி, வு","வே, வோ, கா, கி","கு, ஞ, ச, கே",
+  "கே, கோ, ஹா, ஹி","ஹு, ஹே, ஹோ, டா","டி, டு, டே, டோ","மா, மி, மு, மே","மோ, டா, டி, டு","டே, டோ, பா, பி",
+  "பு, ஷ, ண, ட","பே, போ, ரா, ரி","ரு, ரே, ரோ, தா","தி, து, தே, தோ","நா, நி, நு, நே","நோ, யா, யி, யு",
+  "யே, யோ, பா, பி","பு, த, ப, ட","பே, போ, ஜா, ஜி","ஜு, ஜே, ஜோ, கா","கா, கி, கு, கே","கோ, சா, சி, சு",
+  "சே, சோ, தா, தி","து, த, ஞ, ஞா","தே, தோ, சா, சி"
+];
+const DAYS_TA = ["ஞாயிறு","திங்கள்","செவ்வாய்","புதன்","வியாழன்","வெள்ளி","சனி"];
+const THITHI_TA = [
+  "பிரதமை","துவிதியை","திருதியை","சதுர்த்தி","பஞ்சமி","சஷ்டி","சப்தமி","அஷ்டமி","நவமி","தசமி",
+  "ஏகாதசி","துவாதசி","திரயோதசி","சதுர்தசி","பௌர்ணமி",
+  "பிரதமை","துவிதியை","திருதியை","சதுர்த்தி","பஞ்சமி","சஷ்டி","சப்தமி","அஷ்டமி","நவமி","தசமி",
+  "ஏகாதசி","துவாதசி","திரயோதசி","சதுர்தசி","அமாவாசை"
+];
+const YOGAM_TA = [
+  "விஷ்கம்பம்","ப்ரீதி","ஆயுஷ்மான்","சௌபாக்கியம்","சோபனம்","அதிகண்டம்","சுகர்மம்","திருதி","சூலம்",
+  "கண்டம்","விருத்தி","துருவம்","வியாகாதம்","ஹர்ஷணம்","வஜ்ரம்","சித்தி","வியதீபாதம்","வரியான்",
+  "பரிகம்","சிவம்","சித்தம்","சாத்தியம்","சுபம்","சுப்பிரம்","பிராமியம்","ஐந்திரம்","வைதிருதி"
+];
+const KARANAM_MOVABLE = ["பவம்","பாலவம்","கௌலவம்","தைதுலம்","கரசை","வணிசை","பத்திரை"];
+const DASA_LORDS = [
+  { name: "கேது", years: 7 }, { name: "சுக்கிரன்", years: 20 }, { name: "சூரியன்", years: 6 },
+  { name: "சந்திரன்", years: 10 }, { name: "செவ்வாய்", years: 7 }, { name: "ராகு", years: 18 },
+  { name: "குரு", years: 16 }, { name: "சனி", years: 19 }, { name: "புதன்", years: 17 }
+];
+
+// ================= 3. HIGH-PRECISION ASTRONOMICAL ENGINE =================
+const D2R = Math.PI / 180.0;
+const R2D = 180.0 / Math.PI;
+
+function norm360(x) { let r = x % 360.0; return r < 0 ? r + 360.0 : r; }
+
+function parseCoord(str) {
+  const s = String(str).trim().replace(/[°'"]/g, ":").replace(/\s+/g, "");
+  if (s.includes(":")) {
+    const parts = s.split(":").filter(Boolean).map(Number);
+    if (parts.some(isNaN)) return NaN;
+    const deg = parts[0] || 0, min = parts[1] || 0, sec = parts[2] || 0;
+    const sign = deg < 0 ? -1 : 1;
+    return sign * (Math.abs(deg) + min / 60.0 + sec / 3600.0);
+  }
+  return parseFloat(s);
+}
+
+function fmtCoordDM(val, posChar, negChar) {
+  const ch = val >= 0 ? posChar : negChar;
+  const av = Math.abs(val);
+  const d = Math.floor(av);
+  const m = Math.round((av - d) * 60);
+  const dd = m === 60 ? d + 1 : d;
+  const mm = m === 60 ? 0 : m;
+  return `${String(dd).padStart(2,'0')}°${String(mm).padStart(2,'0')}'${ch}`;
+}
+
+function toJD(year, month, day, hourUTC) {
+  let y = year, m = month;
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + hourUTC / 24.0 + B - 1524.5;
+}
+
+function deltaTSec(year) {
+  if (year < 1900) { const t = year - 1820; return -2.79 + 1.494119 * t - 0.0598939 * t * t; }
+  if (year < 1920) { const t = year - 1900; return -2.79 + 1.494119 * t - 0.0598939 * t * t + 0.0061966 * t ** 3 - 0.000197 * t ** 4; }
+  if (year < 1941) { const t = year - 1920; return 21.20 + 0.84493 * t - 0.076100 * t * t + 0.0020936 * t ** 3; }
+  if (year < 1961) { const t = year - 1950; return 29.07 + 0.407 * t - t * t / 233.0 + t ** 3 / 2547.0; }
+  if (year < 1986) { const t = year - 1975; return 45.45 + 1.067 * t - t * t / 260.0 - t ** 3 / 718.0; }
+  if (year < 2005) { const t = year - 2000; return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t ** 3 + 0.000651814 * t ** 4 + 0.00002373599 * t ** 5; }
+  if (year < 2050) { const t = year - 2000; return 62.92 + 0.32217 * t + 0.005589 * t * t; }
+  const t = (year - 1820) / 100.0;
+  return -20 + 32 * t * t;
+}
+
+function nutationLon(T) {
+  const Om = (125.04452 - 1934.136261 * T) * D2R;
+  const L  = (280.4665 + 36000.7698 * T) * D2R;
+  const Lp = (218.3165 + 481267.8813 * T) * D2R;
+  return (-17.20 * Math.sin(Om) - 1.32 * Math.sin(2 * L) - 0.23 * Math.sin(2 * Lp) + 0.21 * Math.sin(2 * Om)) / 3600.0;
+}
+
+function getAyanamsa(jdTT, type) {
+  const T = (jdTT - 2451545.0) / 36525.0;
+  const meanLahiri = 23.85709233 + 1.396971278 * T + 0.0003086 * T * T;
+  if (type === "lahiri_true") return meanLahiri + nutationLon(T);
+  if (type === "kp") return meanLahiri - 0.1000;
+  if (type === "raman") return meanLahiri - 1.4480;
+  return meanLahiri; // Standard Swiss Ephemeris Lahiri (Mean Lahiri subtracted from apparent longitudes)
+}
+
+function getSunLon(T) {
+  const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+  const M  = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T);
+  const Mr = M * D2R;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr)
+          + 0.000289 * Math.sin(3 * Mr);
+  return norm360(L0 + C - 0.00569 + nutationLon(T));
+}
+
+function getMoonLon(T) {
+  const T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+  const Lp = norm360(218.3164477 + 481267.88123421 * T - 0.0015786 * T2 + T3 / 538841.0 - T4 / 65194000.0);
+  const D  = norm360(297.8501921 + 445267.1114034  * T - 0.0018819 * T2 + T3 / 545868.0 - T4 / 113065000.0);
+  const M  = norm360(357.5291092 + 35999.0502909   * T - 0.0001536 * T2 + T3 / 24490000.0);
+  const Mp = norm360(134.9633964 + 477198.8675055  * T + 0.0087414 * T2 + T3 / 69699.0  - T4 / 14712000.0);
+  const F  = norm360(93.2720950  + 483202.0175233  * T - 0.0036539 * T2 - T3 / 3526000.0 + T4 / 863310000.0);
+  const E  = 1.0 - 0.002516 * T - 0.0000074 * T2;
+  const E2 = E * E;
+
+  const terms = [
+    [0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],
+    [0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],
+    [2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],
+    [0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],
+    [4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],
+    [2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],
+    [2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],
+    [2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],
+    [0,1,2,0,-2120],[0,2,0,0,-2069],[2,-2,-1,0,2048],[2,0,1,-2,-1773],
+    [2,0,0,2,-1595],[4,-1,-1,0,1215],[0,0,2,2,-1110],[3,0,-1,0,-892],
+    [2,1,1,0,-810],[4,-1,-2,0,759],[0,2,-1,0,-713],[2,2,-1,0,-700],
+    [2,1,-2,0,691],[2,-1,0,-2,596],[4,0,1,0,549],[0,0,4,0,537],
+    [4,-1,0,0,520],[1,0,-2,0,-487],[2,1,0,-2,-399],[0,0,2,-2,-381],
+    [1,1,1,0,351],[3,0,-2,0,-340],[4,0,-3,0,330],[2,-1,2,0,327],
+    [0,2,1,0,-323],[1,1,-1,0,299],[2,0,3,0,294]
+  ];
+  let sumL = 0;
+  for (let i = 0; i < terms.length; i++) {
+    const [d, m, mp, f, c] = terms[i];
+    const arg = (d * D + m * M + mp * Mp + f * F) * D2R;
+    const fac = Math.abs(m) === 1 ? E : (Math.abs(m) === 2 ? E2 : 1.0);
+    sumL += c * fac * Math.sin(arg);
+  }
+  const A1 = norm360(119.75 + 131.849 * T);
+  const A2 = norm360(53.09 + 479264.290 * T);
+  sumL += 3958 * Math.sin(A1 * D2R) + 1962 * Math.sin((Lp - F) * D2R) + 318 * Math.sin(A2 * D2R);
+  return norm360(Lp + sumL / 1000000.0 + nutationLon(T));
+}
+
+const PLANET_ELEMS = {
+  Earth:   [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0.0, 0.0],
+  Mercury: [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081],
+  Venus:   [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418],
+  Mars:    [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343],
+  Jupiter: [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106],
+  Saturn:  [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794]
+};
+
+function helioXYZPerturbed(name, jdTT) {
+  const T = (jdTT - 2451545.0) / 36525.0;
+  const d = jdTT - 2451543.5;
+  const [a0, da, e0, de, i0, di, L0, dL, w0, dw, O0, dO] = PLANET_ELEMS[name];
+  const a = a0 + da * T;
+  const e = e0 + de * T;
+  const inc = (i0 + di * T) * D2R;
+  const L = norm360(L0 + dL * T);
+  const wbar = norm360(w0 + dw * T);
+  const Om = norm360(O0 + dO * T);
+  const w = (wbar - Om) * D2R;
+  const M = norm360(L - wbar);
+  const Mr = M * D2R;
+  let E = Mr;
+  for (let k = 0; k < 10; k++) E = E - (E - e * Math.sin(E) - Mr) / (1.0 - e * Math.cos(E));
+  const xp = a * (Math.cos(E) - e);
+  const yp = a * Math.sqrt(1.0 - e * e) * Math.sin(E);
+  const Omr = Om * D2R;
+  const cw = Math.cos(w), sw = Math.sin(w), cO = Math.cos(Omr), sO = Math.sin(Omr), ci = Math.cos(inc);
+  let x = (cw * cO - sw * sO * ci) * xp + (-sw * cO - cw * sO * ci) * yp;
+  let y = (cw * sO + sw * cO * ci) * xp + (-sw * sO + cw * cO * ci) * yp;
+  const z = (sw * Math.sin(inc)) * xp + (cw * Math.sin(inc)) * yp;
+
+  if (name === "Jupiter" || name === "Saturn") {
+    const Mj = norm360(19.8950 + 0.0830853001 * d) * D2R;
+    const Ms = norm360(316.9670 + 0.0334442282 * d) * D2R;
+    let dlon = 0;
+    if (name === "Jupiter") {
+      dlon = -0.332 * Math.sin(2 * Mj - 5 * Ms - 67.6 * D2R)
+             - 0.056 * Math.sin(2 * Mj - 2 * Ms + 21.0 * D2R)
+             + 0.042 * Math.sin(3 * Mj - 5 * Ms + 21.0 * D2R)
+             - 0.036 * Math.sin(Mj - 2 * Ms)
+             + 0.022 * Math.cos(Mj - Ms)
+             + 0.023 * Math.sin(2 * Mj - 3 * Ms + 52.0 * D2R)
+             - 0.016 * Math.sin(Mj - 5 * Ms - 69.0 * D2R);
+    } else {
+      dlon = +0.812 * Math.sin(2 * Mj - 5 * Ms - 67.6 * D2R)
+             - 0.229 * Math.cos(2 * Mj - 4 * Ms - 2.0 * D2R)
+             + 0.119 * Math.sin(Mj - 2 * Ms - 3.0 * D2R)
+             + 0.046 * Math.sin(2 * Mj - 6 * Ms - 69.0 * D2R)
+             + 0.014 * Math.sin(Mj - 3 * Ms + 32.0 * D2R);
+    }
+    const rdl = dlon * D2R, cd = Math.cos(rdl), sd = Math.sin(rdl);
+    const nx = x * cd - y * sd, ny = x * sd + y * cd;
+    x = nx; y = ny;
+  }
+  return [x, y, z];
+}
+
+function getPlanetApparentLon(name, jdTT) {
+  const T = (jdTT - 2451545.0) / 36525.0;
+  const [xe, ye, ze] = helioXYZPerturbed("Earth", jdTT);
+  let [xp, yp, zp] = helioXYZPerturbed(name, jdTT);
+  const dist = Math.hypot(xp - xe, yp - ye, zp - ze);
+  const tau = 0.0057755183 * dist;
+  [xp, yp, zp] = helioXYZPerturbed(name, jdTT - tau);
+  const lonJ2000 = norm360(Math.atan2(yp - ye, xp - xe) * R2D);
+  const prec = 1.396971278 * T + 0.0003086 * T * T;
+  return norm360(lonJ2000 + prec + nutationLon(T) - 0.00569);
+}
+
+function isRetrograde(name, jdTT) {
+  const l1 = getPlanetApparentLon(name, jdTT - 0.05);
+  const l2 = getPlanetApparentLon(name, jdTT + 0.05);
+  let diff = l2 - l1;
+  if (diff > 180) diff -= 360;
+  if (diff < -180) diff += 360;
+  return diff < 0;
+}
+
+function getRahuLon(T) {
+  return norm360(125.04452 - 1934.136261 * T + 0.0020708 * T * T + (T * T * T) / 450000.0 + nutationLon(T));
+}
+
+function getAscendant(jdUT, lat, lon) {
+  const T = (jdUT - 2451545.0) / 36525.0;
+  const gmst = norm360(280.46061837 + 360.98564736629 * (jdUT - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0);
+  const lst = norm360(gmst + lon + nutationLon(T) * Math.cos(23.4393 * D2R));
+  const ramc = lst * D2R;
+  const eps = (23.4392911 - 0.013004167 * T) * D2R;
+  const latr = lat * D2R;
+  return norm360(Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(latr) * Math.sin(eps))) * R2D);
+}
+
+function getSunTimes(year, month, day, lat, lon, tz, zenithDeg = 90.8333) {
+  const jd0 = toJD(year, month, day, 12.0 - tz);
+  const T = (jd0 - 2451545.0) / 36525.0;
+  const L0 = norm360(280.46646 + T * (36000.76983 + 0.0003032 * T));
+  const M  = norm360(357.52911 + T * (35999.05029 - 0.0001537 * T));
+  const e  = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const eps = (23.4392911 - 0.013004167 * T) * D2R;
+  const y  = Math.pow(Math.tan(eps / 2), 2);
+  const eqTime = 4 * R2D * (
+    y * Math.sin(2 * L0 * D2R) - 2 * e * Math.sin(M * D2R)
+    + 4 * e * y * Math.sin(M * D2R) * Math.cos(2 * L0 * D2R)
+    - 0.5 * y * y * Math.sin(4 * L0 * D2R)
+    - 1.25 * e * e * Math.sin(2 * M * D2R)
+  );
+  const sunL = getSunLon(T);
+  const decl = Math.asin(Math.sin(eps) * Math.sin(sunL * D2R));
+  const cosHA = (Math.cos(zenithDeg * D2R) / (Math.cos(lat * D2R) * Math.cos(decl))) - Math.tan(lat * D2R) * Math.tan(decl);
+  if (Math.abs(cosHA) > 1) return { riseHr: 6, setHr: 18, riseStr: "06:00:00 AM", setStr: "06:00:00 PM" };
+  const ha = Math.acos(cosHA) * R2D;
+  const noonMin = 720.0 - 4.0 * lon - eqTime + tz * 60.0;
+  const riseMin = noonMin - ha * 4.0;
+  const setMin  = noonMin + ha * 4.0;
+  const fmt = (mins) => {
+    let s = Math.round(mins * 60) % 86400;
+    if (s < 0) s += 86400;
+    const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+    const ap = hh >= 12 ? "PM" : "AM";
+    const h12 = (hh % 12) || 12;
+    return `${String(h12).padStart(2,'0')}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')} ${ap}`;
+  };
+  return { riseHr: riseMin / 60.0, setHr: setMin / 60.0, riseStr: fmt(riseMin), setStr: fmt(setMin) };
+}
+
+function getMaandhiTrop(year, month, day, localHour, tz, lat, lon, sunTimes) {
+  const dt = new Date(year, month - 1, day);
+  let wd = dt.getDay();
+  const isDay = localHour >= sunTimes.riseHr && localHour < sunTimes.setHr;
+  let maandhiLocalHr;
+  const DAY_GHATIKA   = [26, 22, 18, 14, 10, 6, 2];
+  const NIGHT_GHATIKA = [10, 6, 2, 26, 22, 18, 14];
+
+  if (isDay) {
+    maandhiLocalHr = sunTimes.riseHr + (DAY_GHATIKA[wd] / 30.0) * (sunTimes.setHr - sunTimes.riseHr);
+  } else {
+    const nightDur = (24.0 - sunTimes.setHr) + sunTimes.riseHr;
+    if (localHour < sunTimes.riseHr) {
+      wd = (wd + 6) % 7;
+      maandhiLocalHr = (sunTimes.setHr - 24.0) + (NIGHT_GHATIKA[wd] / 30.0) * nightDur;
+    } else {
+      maandhiLocalHr = sunTimes.setHr + (NIGHT_GHATIKA[wd] / 30.0) * nightDur;
+    }
+  }
+  return getAscendant(toJD(year, month, day, maandhiLocalHr - tz), lat, lon);
+}
+
+function getTamilDateInfo(year, month, day, sunSid) {
+  const mIdx = Math.floor(sunSid / 30.0);
+  const approxDay = Math.floor((sunSid % 30.0) / 0.9856) + 1;
+  const tamilStartYear = (month < 4 || (month === 4 && mIdx === 11)) ? year - 1 : year;
+  const yIdx = ((tamilStartYear - 1987) % 60 + 60) % 60;
+  return `${TAMIL_YEARS_60[yIdx]} ${TAMIL_MONTHS[mIdx]} ${approxDay}`;
+}
+
+function fmtDMS3(deg) {
+  let totSec = Math.round(deg * 3600);
+  const d = Math.floor(totSec / 3600);
+  const m = Math.floor((totSec % 3600) / 60);
+  const s = totSec % 60;
+  return `${String(d).padStart(3,'0')}° ${String(m).padStart(2,'0')}' ${String(s).padStart(2,'0')}"`;
+}
+
+function fmtDMS2(deg) {
+  let totSec = Math.round(deg * 3600);
+  const d = Math.floor(totSec / 3600);
+  const m = Math.floor((totSec % 3600) / 60);
+  const s = totSec % 60;
+  return `${String(d).padStart(2,'0')}° ${String(m).padStart(2,'0')}' ${String(s).padStart(2,'0')}"`;
+}
+
+function addDays(dateObj, days) { return new Date(dateObj.getTime() + days * 86400000); }
+function fmtDate(d) {
+  return `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+}
+
+function getKaranam(moonSid, sunSid) {
+  const idx = Math.floor(norm360(moonSid - sunSid) / 6.0);
+  if (idx === 0) return "கிம்ஸ்துக்னம்";
+  if (idx === 57) return "சகுனி";
+  if (idx === 58) return "சதுஷ்பாதம்";
+  if (idx === 59) return "நாகவம்";
+  return KARANAM_MOVABLE[(idx - 1) % 7];
+}
+
+let lastMahadasas = [];
+let defaultVinayagarHTML = "";
+let defaultMurugarHTML = "";
+
+function calculateAndRender() {
+  const errEl = document.getElementById("errorMsg");
+  errEl.style.display = "none";
+
+  const name = document.getElementById("inpName").value.trim() || "-";
+  const gender = document.getElementById("inpGender").value;
+  const father = document.getElementById("inpFather").value.trim();
+  const mother = document.getElementById("inpMother").value.trim();
+  const dateStr = document.getElementById("inpDate").value;
+  const timeStr = document.getElementById("inpTime").value;
+  const city = document.getElementById("inpCity").value.trim() || "Namakkal";
+  const lat = parseCoord(document.getElementById("inpLat").value);
+  const lon = parseCoord(document.getElementById("inpLon").value);
+  const tz = parseFloat(document.getElementById("inpTz").value);
+  const ayanType = document.getElementById("inpAyanamsa").value;
+
+  if (!dateStr || !timeStr || isNaN(lat) || isNaN(lon) || isNaN(tz)) {
+    errEl.textContent = "பிறந்த தேதி, நேரம், அட்சரேகை மற்றும் தீர்க்கரேகையைச் சரியாக உள்ளிடவும்.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const tParts = timeStr.split(":").map(Number);
+  const hr = tParts[0] || 0, min = tParts[1] || 0, sec = tParts[2] || 0;
+  const localHour = hr + min / 60.0 + sec / 3600.0;
+  const utcHour = localHour - tz;
+
+  const jdUT = toJD(year, month, day, utcHour);
+  const dtSec = deltaTSec(year + (month - 0.5) / 12.0);
+  const jdTT = jdUT + dtSec / 86400.0;
+  const T_tt = (jdTT - 2451545.0) / 36525.0;
+  const ayan = getAyanamsa(jdTT, ayanType);
+
+  const sunZenith = (ayanType === "lahiri_true") ? 90.0 : 90.8333;
+  const sunTimes = getSunTimes(year, month, day, lat, lon, tz, sunZenith);
+  const tropLagna   = getAscendant(jdUT, lat, lon);
+  const tropMaandhi = getMaandhiTrop(year, month, day, localHour, tz, lat, lon, sunTimes);
+  const tropSun     = getSunLon(T_tt);
+  const tropMoon    = getMoonLon(T_tt);
+  const tropRahu    = getRahuLon(T_tt);
+
+  const bodies = [
+    { key: "Sun",     ta: "சூரியன்",   short: "சூரி", trop: tropSun,   retro: false },
+    { key: "Moon",    ta: "சந்திரன்",  short: "சந்",  trop: tropMoon,  retro: false },
+    { key: "Mars",    ta: "செவ்வாய்",  short: "செவ்", trop: getPlanetApparentLon("Mars", jdTT),    retro: isRetrograde("Mars", jdTT) },
+    { key: "Mercury", ta: "புதன்",     short: "புத",  trop: getPlanetApparentLon("Mercury", jdTT), retro: isRetrograde("Mercury", jdTT) },
+    { key: "Jupiter", ta: "குரு",      short: "குரு", trop: getPlanetApparentLon("Jupiter", jdTT), retro: isRetrograde("Jupiter", jdTT) },
+    { key: "Venus",   ta: "சுக்கிரன்", short: "சுக்", trop: getPlanetApparentLon("Venus", jdTT),   retro: isRetrograde("Venus", jdTT) },
+    { key: "Saturn",  ta: "சனி",       short: "சனி",  trop: getPlanetApparentLon("Saturn", jdTT),  retro: isRetrograde("Saturn", jdTT) },
+    { key: "Rahu",    ta: "ராகு",      short: "ராகு", trop: tropRahu,  retro: true },
+    { key: "Ketu",    ta: "கேது",      short: "கேது", trop: norm360(tropRahu + 180.0), retro: true },
+    { key: "Maandhi", ta: "மாந்தி",    short: "மாந்", trop: tropMaandhi, retro: false, isMaandhi: true },
+    { key: "Lagnam",  ta: "லக்னம்",    short: "லக்",  trop: tropLagna, retro: false, isLagna: true }
+  ];
+
+  for (let i = 0; i < 12; i++) {
+    document.getElementById("r-" + i).innerHTML = `<span class="cell-tag">${RASIS_TA[i]}</span>`;
+    document.getElementById("n-" + i).innerHTML = `<span class="cell-tag">${RASIS_TA[i]}</span>`;
+  }
+
+  let leftRows = "", rightRows = "";
+  let lagnaInfo, moonInfo, sunInfo;
+
+  bodies.forEach((b, idx) => {
+    const sid = norm360(b.trop - ayan);
+    const rasiIdx = Math.floor(sid / 30.0);
+    const navIdx = Math.floor(sid / (360.0 / 108.0)) % 12;
+    const nakIdx = Math.floor(sid / (360.0 / 27.0));
+    const pada = Math.floor((sid % (360.0 / 27.0)) / (360.0 / 108.0)) + 1;
+    b.sid = sid; b.rasiIdx = rasiIdx; b.navIdx = navIdx; b.nakIdx = nakIdx; b.pada = pada;
+
+    if (b.key === "Lagnam") lagnaInfo = b;
+    if (b.key === "Moon") moonInfo = b;
+    if (b.key === "Sun") sunInfo = b;
+
+    const showRetro = b.retro && b.key !== "Rahu" && b.key !== "Ketu";
+    const cls = b.isLagna ? "pl-lagna" : (b.isMaandhi ? "pl-maandhi" : (showRetro ? "pl-retro" : "pl-normal"));
+    const tag = b.short + (showRetro ? "(வ)" : "");
+
+    document.getElementById("r-" + rasiIdx).insertAdjacentHTML("beforeend", `<span class="${cls}">${tag}</span>`);
+    document.getElementById("n-" + navIdx).insertAdjacentHTML("beforeend", `<span class="${cls}">${tag}</span>`);
+
+    const row = `<tr>
+      <td><strong>${b.ta}${showRetro ? " (வ)" : ""}</strong></td>
+      <td>${fmtDMS3(sid)}</td>
+      <td>${NAKSHATRAS_TA[nakIdx]}</td>
+      <td>${pada}</td>
+    </tr>`;
+    if (idx < 6) leftRows += row;
+    else rightRows += row;
+  });
+
+  rightRows += `<tr><td colspan="4" style="color:#6b7280;text-align:center;">நிராயன ஸ்புடம் • திருக்கணிதம்</td></tr>`;
+  document.getElementById("plLeftBody").innerHTML = leftRows;
+  document.getElementById("plRightBody").innerHTML = rightRows;
+
+  const birthDateObj = new Date(year, month - 1, day, hr, min, sec);
+  const dayName = DAYS_TA[birthDateObj.getDay()];
+
+  let diffHr = localHour - sunTimes.riseHr;
+  if (diffHr < 0) diffHr += 24.0;
+  const totalNaz = diffHr * 2.5;
+  const naz = Math.floor(totalNaz);
+  const vinaz = Math.floor((totalNaz - naz) * 60);
+  const thar = Math.round(((totalNaz - naz) * 60 - vinaz) * 60);
+
+  const thithiIdx = Math.floor(norm360(moonInfo.sid - sunInfo.sid) / 12.0);
+  const paksha = thithiIdx < 15 ? "சுக்ல (வளர்பிறை)" : "கிருஷ்ண (தேய்பிறை)";
+  const thithiName = (thithiIdx === 14 || thithiIdx === 29) ? THITHI_TA[thithiIdx] : `${paksha} ${THITHI_TA[thithiIdx]}`;
+  const yogamIdx = Math.floor(norm360(sunInfo.sid + moonInfo.sid) / (360.0 / 27.0));
+  const karanamName = getKaranam(moonInfo.sid, sunInfo.sid);
+  const ayanamName = (sunInfo.rasiIdx >= 9 || sunInfo.rasiIdx <= 2) ? "உத்தராயணம்" : "தக்ஷிணாயணம்";
+
+  const ap = hr >= 12 ? "PM" : "AM";
+  const hr12 = (hr % 12) || 12;
+  const timeFmt = `${String(hr12).padStart(2,'0')}:${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')} ${ap}`;
+
+  const parentsTxt = [father, mother].filter(Boolean).join(" / ") || "-";
+
+  document.getElementById("outName").textContent = `${name} (${gender})`;
+  document.getElementById("outParents").textContent = parentsTxt;
+  document.getElementById("outDateDay").textContent = `${fmtDate(birthDateObj)} (${dayName})`;
+  document.getElementById("outTamilDate").textContent = getTamilDateInfo(year, month, day, sunInfo.sid);
+  document.getElementById("outTime").textContent = timeFmt;
+  document.getElementById("outNazhigai").textContent = `${naz} நாழிகை ${vinaz} விநாழிகை ${thar} தர்பரை`;
+  document.getElementById("outSunTimes").textContent = `${sunTimes.riseStr} / ${sunTimes.setStr}`;
+  document.getElementById("outPlace").textContent = `${city} (${fmtCoordDM(lat,'N','S')}, ${fmtCoordDM(lon,'E','W')})`;
+  document.getElementById("outNak").textContent = `${NAKSHATRAS_TA[moonInfo.nakIdx]} — பாதம் ${moonInfo.pada}`;
+  document.getElementById("outRasi").textContent = RASIS_TA[moonInfo.rasiIdx];
+  document.getElementById("outLagna").textContent = `${RASIS_TA[lagnaInfo.rasiIdx]} (${fmtDMS2(lagnaInfo.sid % 30)})`;
+  document.getElementById("outThithi").textContent = thithiName;
+  document.getElementById("outYogaKarana").textContent = `${YOGAM_TA[yogamIdx]} / ${karanamName}`;
+  document.getElementById("outAyanBoth").textContent = `${fmtDMS2(ayan)} (${ayanamName})`;
+  document.getElementById("outBabyLetters").textContent = NAK_LETTERS[moonInfo.nakIdx];
+  document.getElementById("rasiCenterSub").textContent = `${RASIS_TA[lagnaInfo.rasiIdx]} லக்னம்`;
+  document.getElementById("outGenDate").textContent = `தேதி: ${fmtDate(new Date())}`;
+
+  // Vimshottari Dasa & Current Bukthi
+  const nakSpan = 360.0 / 27.0;
+  const fracElapsed = (moonInfo.sid % nakSpan) / nakSpan;
+  const fracRem = 1.0 - fracElapsed;
+  const startLordIdx = moonInfo.nakIdx % 9;
+  const firstLord = DASA_LORDS[startLordIdx];
+
+  const remYExact = fracRem * firstLord.years;
+  const rY = Math.floor(remYExact);
+  const rMExact = (remYExact - rY) * 12.0;
+  const rM = Math.floor(rMExact);
+  const rD = Math.round((rMExact - rM) * 30.0);
+
+  document.getElementById("outDasaBalance").textContent = `${firstLord.name} ${rY} வருடம் ${rM} மாதம் ${rD} நாள்`;
+
+  const DAYS_PER_YEAR = 365.2425;
+  let curStart = addDays(birthDateObj, -fracElapsed * firstLord.years * DAYS_PER_YEAR);
+  const now = new Date();
+  lastMahadasas = [];
+  let dasaHTML = "";
+  let curBukthiStr = "-";
+
+  for (let i = 0; i < 9; i++) {
+    const idx = (startLordIdx + i) % 9;
+    const lord = DASA_LORDS[idx];
+    const endDt = addDays(curStart, lord.years * DAYS_PER_YEAR);
+    const displayStart = i === 0 ? birthDateObj : curStart;
+    const isCurrent = now >= displayStart && now <= endDt;
+
+    lastMahadasas.push({
+      lordIdx: idx, name: lord.name, years: lord.years,
+      fullStart: new Date(curStart.getTime()),
+      displayStart: new Date(displayStart.getTime()),
+      end: new Date(endDt.getTime())
+    });
+
+    if (isCurrent) {
+      let bS = new Date(curStart.getTime());
+      for (let j = 0; j < 9; j++) {
+        const bIdx = (idx + j) % 9;
+        const bLord = DASA_LORDS[bIdx];
+        const bE = addDays(bS, ((lord.years * bLord.years) / 120.0) * DAYS_PER_YEAR);
+        if (now >= bS && now <= bE) {
+          curBukthiStr = `${lord.name} தசை — ${bLord.name} புக்தி (முடிவு: ${fmtDate(bE)})`;
+          break;
+        }
+        bS = bE;
+      }
+    }
+
+    dasaHTML += `<div class="dasa-item ${isCurrent ? 'current' : ''}" onclick="showBukthi(${i})">
+      <div class="dlord">${lord.name} தசை (${lord.years} வ)${isCurrent ? ' ★' : ''}</div>
+      <div class="ddates">${fmtDate(displayStart)} → ${fmtDate(endDt)}</div>
+    </div>`;
+    curStart = endDt;
+  }
+
+  document.getElementById("outCurrentBukthi").textContent = curBukthiStr;
+  document.getElementById("dasaGrid").innerHTML = dasaHTML;
+  document.getElementById("bukthiPanel").classList.remove("open");
+  renderNotes();
+}
+
+function renderNotes() {
+  const txt = document.getElementById("inpNotes").value.trim();
+  const area = document.getElementById("outNotesArea");
+  if (txt) {
+    area.innerHTML = "";
+    const div = document.createElement("div");
+    div.className = "notes-typed";
+    div.textContent = txt;
+    area.appendChild(div);
+  } else {
+    area.innerHTML = '<div class="note-line"></div><div class="note-line"></div><div class="note-line"></div>';
+  }
+}
+
+function showBukthi(mahaIndex) {
+  const maha = lastMahadasas[mahaIndex];
+  if (!maha) return;
+  const DAYS_PER_YEAR = 365.2425;
+  let bStart = new Date(maha.fullStart.getTime());
+  let rows = "";
+  for (let j = 0; j < 9; j++) {
+    const bIdx = (maha.lordIdx + j) % 9;
+    const bLord = DASA_LORDS[bIdx];
+    const bYrs = (maha.years * bLord.years) / 120.0;
+    const bEnd = addDays(bStart, bYrs * DAYS_PER_YEAR);
+    const by = Math.floor(bYrs), bmEx = (bYrs - by) * 12, bm = Math.floor(bmEx), bd = Math.round((bmEx - bm) * 30);
+    rows += `<tr>
+      <td><strong>${bLord.name} புக்தி</strong></td>
+      <td>${fmtDate(bStart)}</td>
+      <td>${fmtDate(bEnd)}</td>
+      <td>${by > 0 ? by + ' வ ' : ''}${bm} மா ${bd} நா</td>
+    </tr>`;
+    bStart = bEnd;
+  }
+  document.getElementById("bukthiTitle").textContent = `${maha.name} மகா தசை — புக்தி விவரம்`;
+  document.getElementById("bukthiBody").innerHTML = rows;
+  const panel = document.getElementById("bukthiPanel");
+  panel.classList.add("open");
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// Header & Custom Deity Image Storage
+function toggleSettings() { document.getElementById("settingsBox").classList.toggle("open"); }
+function saveHeaderSettings() {
+  localStorage.setItem("vps_astro_centre", document.getElementById("setCentre").value.trim());
+  localStorage.setItem("vps_astro_addr", document.getElementById("setAddr").value.trim());
+  applyHeaderSettings(); toggleSettings();
+}
+function handleDeityUpload(input, key) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    localStorage.setItem("vps_astro_img_" + key, e.target.result);
+    applyDeityImages();
+  };
+  reader.readAsDataURL(file);
+}
+function resetDeityImages() {
+  localStorage.removeItem("vps_astro_img_vinayagar");
+  localStorage.removeItem("vps_astro_img_murugar");
+  document.getElementById("uploadVinayagar").value = "";
+  document.getElementById("uploadMurugar").value = "";
+  applyDeityImages();
+}
+function applyDeityImages() {
+  const vImg = localStorage.getItem("vps_astro_img_vinayagar");
+  const mImg = localStorage.getItem("vps_astro_img_murugar");
+  document.getElementById("vinayagarSlot").innerHTML = vImg ? `<img src="${vImg}" alt="விநாயகர்" />` : defaultVinayagarHTML;
+  document.getElementById("murugarSlot").innerHTML = mImg ? `<img src="${mImg}" alt="முருகர்" />` : defaultMurugarHTML;
+}
+function applyHeaderSettings() {
+  const c = localStorage.getItem("vps_astro_centre") || "VPS COMPUTERS AND PRINTERS";
+  const a = localStorage.getItem("vps_astro_addr") || "3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 | Ph: 9843991974";
+  document.getElementById("setCentre").value = c;
+  document.getElementById("setAddr").value = a;
+  document.getElementById("outCentreName").textContent = c;
+  document.getElementById("outCentreAddr").textContent = a;
+}
+function resetForm() {
+  document.getElementById("inpName").value = "";
+  document.getElementById("inpFather").value = "";
+  document.getElementById("inpMother").value = "";
+  document.getElementById("inpNotes").value = "";
+  renderNotes();
+  document.getElementById("inpDate").value = new Date().toISOString().split("T")[0];
+  document.getElementById("inpTime").value = "09:00:00";
+  document.getElementById("inpCity").value = "Namakkal";
+  document.getElementById("inpLat").value = "11:13";
+  document.getElementById("inpLon").value = "78:10";
+  document.getElementById("inpTz").value = "5.5";
+  document.getElementById("inpName").focus();
+}
+
+(function init() {
+  defaultVinayagarHTML = document.getElementById("vinayagarSlot").innerHTML;
+  defaultMurugarHTML = document.getElementById("murugarSlot").innerHTML;
+  const dl = document.getElementById("cityList");
+  CITIES.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.name;
+    dl.appendChild(opt);
+  });
+  document.getElementById("inpCity").addEventListener("input", function () {
+    const val = this.value.trim().toLowerCase();
+    const match = CITIES.find(c => c.name.toLowerCase() === val);
+    if (match) {
+      document.getElementById("inpLat").value = match.latStr;
+      document.getElementById("inpLon").value = match.lonStr;
+      document.getElementById("inpTz").value = match.tz;
+    }
+  });
+  document.getElementById("inpNotes").addEventListener("input", renderNotes);
+  applyHeaderSettings();
+  applyDeityImages();
+  calculateAndRender();
+})();
+</script>
+</body>
+</html>
