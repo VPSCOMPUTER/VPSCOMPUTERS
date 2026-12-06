@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPS LandPro — Tamil Nadu Patta, Chitta & FMB Online</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --blue: #2563eb;
+      --amber: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    nav {
+      background: #ffffff; border-bottom: 1px solid var(--border);
+      padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 1px 6px rgba(15,23,42,0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 9px; background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); display: block; }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #fef3c7; color: #b45309; cursor: pointer; border: 1px solid #fde68a;
+    }
+    .status-pill.online { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+    .status-pill.offline { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff; padding: 22px 20px 46px 20px; text-align: center;
+    }
+    .hero h1 { margin: 0 0 6px 0; font-size: 23px; font-weight: 700; }
+    .hero p { margin: 0; font-size: 13.5px; color: #ccfbf1; }
+
+    main { max-width: 1060px; width: 100%; margin: -28px auto 28px auto; padding: 0 16px; flex: 1; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .card-header h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 820px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+    .field { flex: 1; min-width: 170px; }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    select, input {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
+      font-size: 14px; background: #fff; color: var(--text); outline: none;
+    }
+    select:focus, input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,118,110,0.12); }
+    select:disabled { background: #f8fafc; color: #94a3b8; }
+
+    button {
+      padding: 10px 16px; border: none; border-radius: 9px; background: var(--primary);
+      color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    button:hover { background: var(--primary-dark); }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-blue { background: var(--blue); }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-amber { background: var(--amber); }
+    .btn-amber:hover { background: #b45309; }
+    .btn-dark { background: #1e293b; }
+    .btn-dark:hover { background: #0f172a; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-soft); }
+
+    .locked-bar {
+      display: none; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 12px; background: var(--primary-soft); border: 1px solid #5eead4;
+      border-radius: 10px; padding: 12px 16px;
+    }
+    .locked-bar span { font-size: 14px; color: #115e59; }
+    .locked-bar b { color: #0f172a; }
+
+    .mode-switch {
+      display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 10px; margin-bottom: 14px;
+    }
+    .mode-btn { padding: 7px 16px; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13.5px; }
+    .mode-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .verify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 780px) { .verify-grid { grid-template-columns: 1fr; } }
+    .step-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #f8fafc; }
+    .step-box h3 { margin: 0 0 10px 0; font-size: 13.5px; color: var(--primary-dark); }
+
+    .security-panel {
+      display: none; margin-top: 14px; padding: 14px 16px;
+      background: #f0fdf4; border: 2px solid #16a34a; border-radius: 12px;
+    }
+    .security-panel h3 { margin: 0 0 10px 0; font-size: 14px; color: #15803d; }
+    .captcha-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .captcha-img { max-height: 60px; max-width: 320px; border: 1px solid #86efac; border-radius: 8px; background: #fff; padding: 3px; }
+
+    .status-bar {
+      margin-top: 14px; padding: 10px 14px; border-radius: 9px;
+      background: #0f172a; color: #38bdf8; font-family: monospace; font-size: 12.5px;
+    }
+
+    .pdf-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+    .pdf-toolbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; padding: 11px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
+    }
+    .pdf-toolbar h3 { margin: 0; font-size: 15px; }
+    .pdf-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+    .pdf-btns button { padding: 7px 12px; font-size: 13px; }
+    iframe.pdf-viewer { width: 100%; height: 680px; border: none; display: block; background: #e2e8f0; }
+
+    footer {
+      text-align: center; padding: 14px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border); background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="https://vpscomputers.com">
+    <div class="brand-icon">VPS</div>
+    <div>
+      <span class="brand-title">VPS LandPro</span>
+      <span class="brand-sub">Online Patta, Chitta & FMB Service</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="https://vpscomputers.com" style="text-decoration:none;">
+      <button type="button" class="btn-outline" style="padding:7px 12px; font-size:13px;">VPS Home</button>
+    </a>
+    <button type="button" class="btn-outline" style="padding:7px 12px; font-size:13px;" onclick="loadDistricts(true)">Reload Portal</button>
+    <div id="serverPill" class="status-pill" onclick="initApp()">Connecting Cloud...</div>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Tamil Nadu Patta, Chitta &amp; FMB Extract</h1>
+  <p>Clean single-page A4 Patta &amp; original FMB Sketch directly on VPS Computers portal.</p>
+</div>
+
+<main>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>1. Village Location (Locked for Next Chittas)</h2>
+    </div>
+
+    <div id="lockedBar" class="locked-bar">
+      <span>Active Village: <b id="lockedLabel"></b></span>
+      <button type="button" class="btn-amber" style="padding:8px 14px; font-size:13px;" onclick="unlockVillage()">Change Village</button>
+    </div>
+
+    <div id="locationForm" class="grid-4">
+      <div>
+        <label>District</label>
+        <select id="district" onchange="onDistrictChange()">
+          <option value="">Loading Districts...</option>
+        </select>
+      </div>
+      <div>
+        <label>Taluk</label>
+        <select id="taluk" onchange="onTalukChange()" disabled>
+          <option value="">-- Select District --</option>
+        </select>
+      </div>
+      <div>
+        <label>Village</label>
+        <select id="village" onchange="onVillageSelected()" disabled>
+          <option value="">-- Select Taluk --</option>
+        </select>
+      </div>
+      <div>
+        <label>Land Type</label>
+        <select id="landType" onchange="onVillageSelected()">
+          <option value="Rural">Rural</option>
+          <option value="Natham">Natham</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>2. Survey / Patta &amp; Customer Verification</h2>
+      <button type="button" class="btn-blue" id="btnNextChitta" style="padding:8px 14px; font-size:13px;" onclick="nextChittaSameVillage()">Next Chitta (Same Village)</button>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" id="modeSurvey" class="mode-btn active" onclick="setMode('survey')">Survey Number</button>
+      <button type="button" id="modePatta" class="mode-btn" onclick="setMode('patta')">Patta Number</button>
+    </div>
+
+    <div id="surveyBox" class="grid-3">
+      <div>
+        <label>Survey Number</label>
+        <input type="text" id="surveyNo" placeholder="e.g. 118" onkeydown="if(event.key==='Enter') loadSubdivisions()" />
+      </div>
+      <div>
+        <button type="button" id="btnSubdiv" onclick="loadSubdivisions()">Load Sub-Divisions</button>
+      </div>
+      <div>
+        <label>Sub-Division Number</label>
+        <select id="subdivSelect">
+          <option value="">-- Load Survey No first --</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="pattaBox" style="display:none; max-width: 360px;">
+      <label>Patta Number</label>
+      <input type="text" id="pattaNo" placeholder="e.g. 1345" />
+    </div>
+
+    <div class="verify-grid">
+      <div class="step-box">
+        <h3>Step A: Mobile Number (Click again to Re-send)</h3>
+        <div class="row">
+          <div class="field">
+            <input type="tel" id="customerMobile" maxlength="10" placeholder="10-digit mobile" onkeydown="if(event.key==='Enter') sendCustomerOtp()" />
+          </div>
+          <button type="button" id="btnGetOtp" onclick="sendCustomerOtp()">Get OTP</button>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h3>Step B: Verify OTP (Auto-Captcha Submit)</h3>
+        <div class="row">
+          <div class="field">
+            <input type="text" id="customerOtp" maxlength="6" placeholder="6-digit OTP" onkeydown="if(event.key==='Enter') verifyCustomerOtp()" />
+          </div>
+          <button type="button" id="btnVerifyOtp" class="btn-blue" onclick="verifyCustomerOtp()">Verify &amp; Fetch PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="securityPanel" class="security-panel">
+      <h3>Manual Backup — Enter Security Code &amp; Submit</h3>
+      <div class="captcha-row">
+        <img id="captchaImg" class="captcha-img" alt="Security Verification Captcha" />
+        <button type="button" class="btn-outline" style="padding:7px 12px; font-size:12.5px;" onclick="refreshCaptcha(true)">Refresh Code</button>
+      </div>
+      <div class="row">
+        <div class="field" style="max-width: 320px;">
+          <input type="text" id="captchaCode" placeholder="Enter answer &amp; press Enter" onkeydown="if(event.key==='Enter') submitChitta()" />
+        </div>
+        <button type="button" id="btnSubmitChitta" onclick="submitChitta()">Submit &amp; Fetch PDF</button>
+      </div>
+    </div>
+
+    <div id="logBox" class="status-bar">Connecting to VPS Cloud Engine...</div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none;">
+    <div class="card-header">
+      <h2>3. Extracted Clean A4 Documents</h2>
+      <button type="button" class="btn-blue" style="padding:8px 14px; font-size:13px;" onclick="nextChittaSameVillage()">Next Chitta (Same Village)</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="pdf-card">
+        <div class="pdf-toolbar">
+          <h3>Patta / Chitta (Clean A4)</h3>
+          <div class="pdf-btns">
+            <button type="button" class="btn-dark" onclick="printDoc('patta')">Print A4</button>
+            <button type="button" class="btn-amber" onclick="openDocTab('patta')">Full Screen</button>
+            <a id="dlPatta" download="Patta_Chitta.pdf" style="text-decoration:none;">
+              <button type="button" class="btn-blue">Download</button>
+            </a>
+          </div>
+        </div>
+        <iframe id="pattaFrame" class="pdf-viewer"></iframe>
+      </div>
+
+      <div class="pdf-card" id="fmbPanel" style="display:none;">
+        <div class="pdf-toolbar">
+          <h3>FMB Sketch (Original PDF)</h3>
+          <div class="pdf-btns">
+            <button type="button" class="btn-dark" onclick="printDoc('fmb')">Print A4</button>
+            <button type="button" class="btn-amber" onclick="openDocTab('fmb')">Full Screen</button>
+            <a id="dlFmb" download="FMB_Sketch.pdf" style="text-decoration:none;">
+              <button type="button" class="btn-blue">Download</button>
+            </a>
+          </div>
+        </div>
+        <iframe id="fmbFrame" class="pdf-viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  VPS COMPUTERS AND PRINTERS • 3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 • 9:00 AM - 7:00 PM
+</footer>
+
+<script>
+  // >>> INGA UNGA LIVE CLOUD BACKEND URL-A PASTE PANNUNGA (ending slash '/' podadheenga) <<<
+  const CLOUD_API = "https://landpro.vpscomputers.com";
+
+  // Unique per-user session ID so multiple users on vpscomputers.com never clash
+  const SESSION_ID = sessionStorage.getItem("vps_landpro_sid") || (
+    (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : "vps_" + Math.random().toString(36).slice(2) + Date.now()
+  );
+  sessionStorage.setItem("vps_landpro_sid", SESSION_ID);
+
+  let searchMode = "survey";
+  let villageLocked = false;
+  let otpAlreadyRequested = false;
+  let pattaBlobUrl = null;
+  let fmbBlobUrl = null;
+
+  function log(msg) {
+    document.getElementById("logBox").textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  }
+
+  async function apiFetch(path, options = {}) {
+    const headers = Object.assign({ "X-Session-Id": SESSION_ID }, options.headers || {});
+    return fetch(`${CLOUD_API}${path}`, Object.assign({}, options, { headers }));
+  }
+
+  function currentFileTag() {
+    if (searchMode === "patta") {
+      return `Patta_${document.getElementById("pattaNo").value.trim() || "Record"}`;
+    }
+    const s = document.getElementById("surveyNo").value.trim() || "Record";
+    const sub = document.getElementById("subdivSelect").selectedOptions[0]?.textContent || "";
+    return (sub && !sub.includes("--")) ? `${s}_${sub}` : s;
+  }
+
+  function b64ToBlobUrl(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  }
+
+  function printDoc(kind) {
+    const frame = document.getElementById(kind === "patta" ? "pattaFrame" : "fmbFrame");
+    const blobUrl = kind === "patta" ? pattaBlobUrl : fmbBlobUrl;
+    if (!blobUrl) return;
+    try {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+      return;
+    } catch (e) {}
+    window.open(blobUrl, "_blank");
+  }
+
+  function openDocTab(kind) {
+    const blobUrl = kind === "patta" ? pattaBlobUrl : fmbBlobUrl;
+    if (blobUrl) window.open(blobUrl, "_blank");
+  }
+
+  function fillSelect(id, items, placeholder) {
+    const sel = document.getElementById(id);
+    sel.innerHTML = `<option value="">${placeholder}</option>`;
+    (items || []).forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.value;
+      opt.textContent = item.label;
+      sel.appendChild(opt);
+    });
+    sel.disabled = !items || items.length === 0;
+  }
+
+  function showSecurityCaptcha(b64) {
+    if (!b64) return;
+    document.getElementById("captchaImg").src = "data:image/png;base64," + b64;
+    document.getElementById("securityPanel").style.display = "block";
+    document.getElementById("captchaCode").value = "";
+    document.getElementById("captchaCode").focus();
+  }
+
+  function hideSecurityPanel() {
+    document.getElementById("securityPanel").style.display = "none";
+    document.getElementById("captchaCode").value = "";
+  }
+
+  async function refreshCaptcha(forceRefresh = true) {
+    log("Refreshing Security Code...");
+    const res = await apiFetch(`/api/captcha?refresh=${forceRefresh}`);
+    const data = await res.json();
+    if (data.captcha_image) showSecurityCaptcha(data.captcha_image);
+    else log(data.message || "Could not refresh captcha.");
+  }
+
+  function setMode(mode) {
+    searchMode = mode;
+    document.getElementById("modeSurvey").classList.toggle("active", mode === "survey");
+    document.getElementById("modePatta").classList.toggle("active", mode === "patta");
+    document.getElementById("surveyBox").style.display = mode === "survey" ? "grid" : "none";
+    document.getElementById("pattaBox").style.display = mode === "patta" ? "block" : "none";
+  }
+
+  function showLockedBanner(loc) {
+    villageLocked = true;
+    document.getElementById("lockedLabel").textContent =
+      `${loc.district_label} > ${loc.taluk_label} > ${loc.village_label} (${loc.land_type})`;
+    document.getElementById("lockedBar").style.display = "flex";
+    document.getElementById("locationForm").style.display = "none";
+  }
+
+  function unlockVillage() {
+    villageLocked = false;
+    otpAlreadyRequested = false;
+    document.getElementById("lockedBar").style.display = "none";
+    document.getElementById("locationForm").style.display = "grid";
+    log("Village unlocked. Select new District / Taluk / Village.");
+  }
+
+  async function initApp() {
+    const pill = document.getElementById("serverPill");
+    pill.textContent = "Connecting Cloud...";
+    pill.className = "status-pill";
+    log("Connecting to VPS Cloud Engine...");
+    try {
+      const res = await apiFetch("/health");
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      pill.textContent = "Cloud Online";
+      pill.className = "status-pill online";
+      await loadDistricts(false);
+      if (data.locked_location && data.locked_location.village) {
+        showLockedBanner(data.locked_location);
+      }
+    } catch {
+      pill.textContent = "Cloud Offline — Retry";
+      pill.className = "status-pill offline";
+      log("Cloud server starting up or URL not set yet. Click 'Cloud Offline — Retry' in 10s.");
+    }
+  }
+
+  async function loadDistricts(forceReload = false) {
+    otpAlreadyRequested = false;
+    hideSecurityPanel();
+    const sel = document.getElementById("district");
+    sel.innerHTML = '<option value="">Loading Districts...</option>';
+    sel.disabled = true;
+    const res = await apiFetch(`/api/districts?reload=${forceReload}`);
+    const data = await res.json();
+    if (data.items?.length) {
+      fillSelect("district", data.items, "-- Select District --");
+      fillSelect("taluk", [], "-- Select District --");
+      fillSelect("village", [], "-- Select Taluk --");
+      if (forceReload) unlockVillage();
+      log(`Loaded ${data.items.length} districts. Ready!`);
+    } else {
+      sel.innerHTML = '<option value="">Click Reload Portal</option>';
+      log(data.message || "Could not load districts.");
+    }
+  }
+
+  async function onDistrictChange() {
+    const dist = document.getElementById("district").value;
+    if (!dist) return;
+    document.getElementById("taluk").innerHTML = '<option value="">Loading Taluks...</option>';
+    document.getElementById("taluk").disabled = true;
+    fillSelect("village", [], "-- Select Taluk --");
+    const res = await apiFetch(`/api/taluks?district=${encodeURIComponent(dist)}`);
+    const data = await res.json();
+    fillSelect("taluk", data.items, "-- Select Taluk --");
+  }
+
+  async function onTalukChange() {
+    const taluk = document.getElementById("taluk").value;
+    if (!taluk) return;
+    document.getElementById("village").innerHTML = '<option value="">Loading Villages...</option>';
+    document.getElementById("village").disabled = true;
+    const res = await apiFetch(`/api/villages?taluk=${encodeURIComponent(taluk)}`);
+    const data = await res.json();
+    fillSelect("village", data.items, "-- Select Village --");
+  }
+
+  async function onVillageSelected() {
+    const distSel = document.getElementById("district");
+    const talukSel = document.getElementById("taluk");
+    const vilSel = document.getElementById("village");
+    if (!vilSel.value) return;
+
+    const payload = {
+      district: distSel.value,
+      district_label: distSel.selectedOptions[0]?.textContent || "",
+      taluk: talukSel.value,
+      taluk_label: talukSel.selectedOptions[0]?.textContent || "",
+      village: vilSel.value,
+      village_label: vilSel.selectedOptions[0]?.textContent || "",
+      land_type: document.getElementById("landType").value
+    };
+
+    const res = await apiFetch("/api/lock-village", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.status === "ok") {
+      otpAlreadyRequested = false;
+      showLockedBanner(payload);
+      log(data.message + " — Enter Survey No or Patta No.");
+      document.getElementById("surveyNo").focus();
+    } else {
+      log(data.message || "Error locking village.");
+    }
+  }
+
+  async function nextChittaSameVillage() {
+    if (!villageLocked) return alert("First select a Village in Section 1.");
+    otpAlreadyRequested = false;
+    hideSecurityPanel();
+    const btn = document.getElementById("btnNextChitta");
+    btn.disabled = true;
+    log("Preparing fresh session in locked Village...");
+    try {
+      const res = await apiFetch("/api/reset-for-next", { method: "POST" });
+      const data = await res.json();
+      document.getElementById("surveyNo").value = "";
+      document.getElementById("pattaNo").value = "";
+      document.getElementById("subdivSelect").innerHTML = '<option value="">-- Load Survey No first --</option>';
+      document.getElementById("customerOtp").value = "";
+      log(data.message || "Ready for next Chitta!");
+      (searchMode === "survey" ? document.getElementById("surveyNo") : document.getElementById("pattaNo")).focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function loadSubdivisions() {
+    const surveyNo = document.getElementById("surveyNo").value.trim();
+    if (!surveyNo) return alert("Enter Survey Number first.");
+    const btn = document.getElementById("btnSubdiv");
+    btn.disabled = true;
+    log(`Loading Sub-Divisions for ${surveyNo}...`);
+    try {
+      const res = await apiFetch(`/api/subdivisions?survey_no=${encodeURIComponent(surveyNo)}`);
+      const data = await res.json();
+      const sel = document.getElementById("subdivSelect");
+      if (data.items?.length) {
+        sel.innerHTML = "";
+        data.items.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.value;
+          opt.textContent = item.label;
+          sel.appendChild(opt);
+        });
+        log(`Loaded ${data.items.length} sub-division(s). Enter Mobile -> Get OTP.`);
+        document.getElementById("customerMobile").focus();
+      } else {
+        sel.innerHTML = '<option value="">No sub-divisions found</option>';
+        log(data.message || "No sub-divisions found.");
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function sendCustomerOtp() {
+    const mobileNo = document.getElementById("customerMobile").value.trim();
+    if (mobileNo.length !== 10) return alert("Enter valid 10-digit Mobile Number.");
+    hideSecurityPanel();
+    document.getElementById("customerOtp").value = "";
+
+    const btn = document.getElementById("btnGetOtp");
+    btn.disabled = true;
+    btn.textContent = otpAlreadyRequested ? "Reloading..." : "Sending...";
+    log(otpAlreadyRequested
+      ? `Reloading fresh session with your details & sending new OTP to ${mobileNo}...`
+      : `Sending OTP to ${mobileNo}...`
+    );
+
+    try {
+      const res = await apiFetch("/api/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          district: document.getElementById("district").value,
+          taluk: document.getElementById("taluk").value,
+          village: document.getElementById("village").value,
+          land_type: document.getElementById("landType").value,
+          search_type: searchMode,
+          survey_no: document.getElementById("surveyNo").value.trim(),
+          subdiv_no: document.getElementById("subdivSelect").value,
+          patta_no: document.getElementById("pattaNo").value.trim(),
+          mobile_no: mobileNo
+        })
+      });
+      const data = await res.json();
+      log(data.message || "OTP sent!");
+      if (data.status === "otp_sent") {
+        otpAlreadyRequested = true;
+        document.getElementById("customerOtp").focus();
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Get OTP";
+    }
+  }
+
+  async function verifyCustomerOtp() {
+    const otp = document.getElementById("customerOtp").value.trim();
+    if (!otp) return alert("Enter OTP.");
+    const btn = document.getElementById("btnVerifyOtp");
+    btn.disabled = true;
+    btn.textContent = "Auto-Solving...";
+    log("Verifying OTP & Auto-Calculating Security Code...");
+    try {
+      const res = await apiFetch("/api/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp, file_tag: currentFileTag(), auto_submit: true })
+      });
+      const data = await res.json();
+      if (data.status === "completed" && data.patta_pdf_base64) {
+        hideSecurityPanel();
+        showResults(data);
+        log(`Done in ${data.elapsed_sec || "2"}s! Captcha Auto-Solved (${data.solved_code}) — Clean A4 PDF ready.`);
+      } else if (data.status === "otp_verified" && data.captcha_image) {
+        showSecurityCaptcha(data.captcha_image);
+        log(data.message);
+      } else {
+        log(data.message || "OTP verification failed.");
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Verify & Fetch PDF";
+    }
+  }
+
+  async function submitChitta() {
+    const captchaCode = document.getElementById("captchaCode").value.trim();
+    if (!captchaCode) return alert("Enter Security Verification answer first.");
+    const btn = document.getElementById("btnSubmitChitta");
+    btn.disabled = true;
+    log("Fetching Clean A4 Patta + FMB PDFs...");
+    try {
+      const res = await apiFetch("/api/submit-chitta", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ captcha_code: captchaCode, file_tag: currentFileTag() })
+      });
+      const data = await res.json();
+      if (data.status === "completed" && data.patta_pdf_base64) {
+        hideSecurityPanel();
+        showResults(data);
+      } else {
+        if (data.captcha_image) showSecurityCaptcha(data.captcha_image);
+        log(data.message || "Submit failed. Check Security Code and retry.");
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function showResults(data) {
+    const tag = currentFileTag();
+    document.getElementById("resultCard").style.display = "block";
+
+    if (data.patta_pdf_base64) {
+      if (pattaBlobUrl) URL.revokeObjectURL(pattaBlobUrl);
+      pattaBlobUrl = b64ToBlobUrl(data.patta_pdf_base64);
+      document.getElementById("pattaFrame").src = pattaBlobUrl;
+      const dl = document.getElementById("dlPatta");
+      dl.href = pattaBlobUrl;
+      dl.download = `Patta_Chitta_${tag}.pdf`;
+    }
+
+    const fmbPanel = document.getElementById("fmbPanel");
+    if (data.fmb_pdf_base64) {
+      if (fmbBlobUrl) URL.revokeObjectURL(fmbBlobUrl);
+      fmbBlobUrl = b64ToBlobUrl(data.fmb_pdf_base64);
+      document.getElementById("fmbFrame").src = fmbBlobUrl;
+      const dlF = document.getElementById("dlFmb");
+      dlF.href = fmbBlobUrl;
+      dlF.download = `FMB_Sketch_${tag}.pdf`;
+      fmbPanel.style.display = "block";
+    } else {
+      fmbPanel.style.display = "none";
+    }
+
+    document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
+  }
+
+  initApp();
+</script>
+</body>
+</html>
