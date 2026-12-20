@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0b132b" />
+  <meta name="theme-color" content="#311068" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -28,27 +28,27 @@
           },
           colors: {
             brand: {
-              50: '#eef4ff',
-              100: '#d9e6ff',
-              200: '#bcd4ff',
-              500: '#2563eb',
-              600: '#1d4ed8',
-              700: '#1e3a8a',
-              800: '#152862',
-              900: '#0b132b',
-              950: '#060a17',
+              50: 'var(--brand-50)',
+              100: 'var(--brand-100)',
+              200: 'var(--brand-200)',
+              500: 'var(--brand-500)',
+              600: 'var(--brand-600)',
+              700: 'var(--brand-700)',
+              800: 'var(--brand-800)',
+              900: 'var(--brand-900)',
+              950: 'var(--brand-950)',
             },
             gold: {
-              300: '#fcd34d',
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
+              300: 'var(--accent-300)',
+              400: 'var(--accent-400)',
+              500: 'var(--accent-500)',
+              600: 'var(--accent-600)',
             }
           },
           boxShadow: {
-            'premium': '0 10px 30px -10px rgba(11, 19, 43, 0.12), 0 4px 12px -4px rgba(11, 19, 43, 0.06)',
-            'gold-glow': '0 8px 24px -6px rgba(245, 158, 11, 0.45)',
-            'blue-glow': '0 8px 24px -6px rgba(29, 78, 216, 0.40)',
+            'premium': '0 14px 36px -12px var(--shadow-soft), 0 4px 14px -4px rgba(15, 23, 42, 0.06)',
+            'gold-glow': '0 10px 26px -6px var(--accent-glow)',
+            'blue-glow': '0 10px 26px -6px var(--brand-glow)',
           }
         }
       }
@@ -56,6 +56,97 @@
   </script>
 
   <style>
+    /* =======================================================
+       THEME 1 (DEFAULT): ROYAL AURORA (VIOLET + TEAL + GOLD)
+    ======================================================== */
+    :root, :root[data-theme="aurora"] {
+      --brand-50: #f3e8ff;
+      --brand-100: #e9d5ff;
+      --brand-200: #d8b4fe;
+      --brand-500: #7c3aed;
+      --brand-600: #6d28d9;
+      --brand-700: #5b21b6;
+      --brand-800: #3b0764;
+      --brand-900: #1e103c;
+      --brand-950: #120829;
+      --accent-300: #fde68a;
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --accent-600: #ea580c;
+      --page-bg: linear-gradient(180deg, #f6f3ff 0%, #eef9ff 50%, #f8fafc 100%);
+      --hero-bg:
+        radial-gradient(ellipse 75% 65% at 88% 12%, rgba(20, 184, 166, 0.42), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 12% 88%, rgba(236, 72, 153, 0.30), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 50% 45%, rgba(124, 58, 237, 0.32), transparent 65%),
+        linear-gradient(135deg, #120829 0%, #261055 48%, #0f4c5c 100%);
+      --nav-bg: linear-gradient(90deg, #150933 0%, #3b1378 50%, #0d4a54 100%);
+      --gold-grad: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #f97316 100%);
+      --gold-grad-hover: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #fb923c 100%);
+      --shadow-soft: rgba(76, 29, 149, 0.16);
+      --brand-glow: rgba(109, 40, 217, 0.42);
+      --accent-glow: rgba(245, 158, 11, 0.48);
+    }
+
+    /* =======================================================
+       THEME 2: EMERALD LUXURY (TEAL + EMERALD + CHAMPAGNE)
+    ======================================================== */
+    :root[data-theme="emerald"] {
+      --brand-50: #ecfdf5;
+      --brand-100: #d1fae5;
+      --brand-200: #a7f3d0;
+      --brand-500: #059669;
+      --brand-600: #047857;
+      --brand-700: #065f46;
+      --brand-800: #064e3b;
+      --brand-900: #042f2e;
+      --brand-950: #022020;
+      --accent-300: #fde68a;
+      --accent-400: #fbbf24;
+      --accent-500: #f59e0b;
+      --accent-600: #d97706;
+      --page-bg: linear-gradient(180deg, #f0fdf9 0%, #f0f9ff 55%, #f8fafc 100%);
+      --hero-bg:
+        radial-gradient(ellipse 75% 60% at 85% 15%, rgba(16, 185, 129, 0.40), transparent 60%),
+        radial-gradient(ellipse 60% 55% at 15% 85%, rgba(251, 191, 36, 0.24), transparent 60%),
+        linear-gradient(135deg, #022020 0%, #064e3b 50%, #0c4a6e 100%);
+      --nav-bg: linear-gradient(90deg, #022020 0%, #065f46 50%, #0f4c5c 100%);
+      --gold-grad: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #d97706 100%);
+      --gold-grad-hover: linear-gradient(135deg, #fef9c3 0%, #fbbf24 50%, #f59e0b 100%);
+      --shadow-soft: rgba(6, 95, 70, 0.16);
+      --brand-glow: rgba(4, 120, 87, 0.42);
+      --accent-glow: rgba(245, 158, 11, 0.46);
+    }
+
+    /* =======================================================
+       THEME 3: SUNSET ROYAL (CRIMSON ROSE + CORAL + AMBER)
+    ======================================================== */
+    :root[data-theme="sunset"] {
+      --brand-50: #fff1f2;
+      --brand-100: #ffe4e6;
+      --brand-200: #fecdd3;
+      --brand-500: #e11d48;
+      --brand-600: #be123c;
+      --brand-700: #9f1239;
+      --brand-800: #6b1031;
+      --brand-900: #3a081d;
+      --brand-950: #220411;
+      --accent-300: #fed7aa;
+      --accent-400: #fb923c;
+      --accent-500: #f97316;
+      --accent-600: #ea580c;
+      --page-bg: linear-gradient(180deg, #fff5f7 0%, #fff7ed 50%, #f8fafc 100%);
+      --hero-bg:
+        radial-gradient(ellipse 75% 60% at 85% 12%, rgba(251, 146, 60, 0.38), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 15% 88%, rgba(225, 29, 72, 0.35), transparent 60%),
+        linear-gradient(135deg, #220411 0%, #580b2a 50%, #7c2d12 100%);
+      --nav-bg: linear-gradient(90deg, #220411 0%, #701036 50%, #7c2d12 100%);
+      --gold-grad: linear-gradient(135deg, #fde047 0%, #fb923c 55%, #ea580c 100%);
+      --gold-grad-hover: linear-gradient(135deg, #fef08a 0%, #fdba74 50%, #f97316 100%);
+      --shadow-soft: rgba(159, 18, 57, 0.16);
+      --brand-glow: rgba(190, 18, 60, 0.42);
+      --accent-glow: rgba(249, 115, 22, 0.46);
+    }
+
     * {
       -webkit-tap-highlight-color: transparent;
     }
@@ -63,52 +154,51 @@
       max-width: 100%;
       overflow-x: hidden;
       font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
-      background-color: #f4f7fb;
+      background: var(--page-bg);
+      background-attachment: fixed;
       color: #0f172a;
     }
 
-    /* Premium Hero Background with subtle mesh light */
+    /* Vibrant Aurora Hero Background */
     .hero-gradient {
-      background:
-        radial-gradient(ellipse 80% 60% at 85% 10%, rgba(37, 99, 235, 0.35), transparent 60%),
-        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(245, 158, 11, 0.18), transparent 60%),
-        linear-gradient(135deg, #060a17 0%, #0b132b 50%, #111f47 100%);
+      background: var(--hero-bg);
     }
 
-    /* Luxury Gold Metallic Button/Accent */
+    /* Luminous Sunset-Gold Button/Accent */
     .gold-gradient {
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      background: var(--gold-grad);
     }
     .gold-gradient:hover {
-      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
+      background: var(--gold-grad-hover);
     }
 
-    /* Executive Navigation Bar */
+    /* Executive Gradient Navigation Bar */
     .tab-bar-gradient {
-      background: linear-gradient(90deg, #070c1c 0%, #10204a 50%, #070c1c 100%);
+      background: var(--nav-bg);
     }
 
     /* Glassmorphism Header & Cards */
     .glass-header {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
     }
     .glass-dark {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(18, 10, 42, 0.52);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
     }
 
-    /* Elevated Card Hover */
+    /* Elevated Attractive Card Hover */
     .card-hover {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .card-hover:hover {
-      transform: translateY(-5px);
-      border-color: rgba(37, 99, 235, 0.35);
-      box-shadow: 0 22px 35px -12px rgba(15, 23, 42, 0.16), 0 8px 16px -6px rgba(37, 99, 235, 0.10);
+      transform: translateY(-6px);
+      border-color: var(--brand-500);
+      box-shadow: 0 24px 40px -14px var(--shadow-soft), 0 8px 18px -6px rgba(15, 23, 42, 0.08);
     }
 
     /* Smooth Live Ticker */
@@ -127,10 +217,10 @@
 
     /* Page & Menu Transitions */
     .page-fade {
-      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .menu-dropdown-anim {
@@ -147,14 +237,14 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #e2e8f0;
+      background: #ede9fe;
     }
     ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
+      background: var(--brand-500);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #1e3a8a;
+      background: var(--brand-700);
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -189,6 +279,11 @@
         <a href="tel:+919843991974" class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold text-slate-300 hover:text-gold-300 transition">
           <span>📞</span><span>+91 98439 91974</span>
         </a>
+        <div class="inline-flex items-center gap-1 rounded-full bg-white/10 px-1.5 py-0.5 border border-white/15" title="Change Website Theme">
+          <button type="button" onclick="setSiteTheme('aurora')" data-theme-btn="aurora" class="w-4 h-4 rounded-full bg-gradient-to-br from-violet-500 to-teal-400 ring-2 ring-white transition hover:scale-110" title="Royal Aurora"></button>
+          <button type="button" onclick="setSiteTheme('emerald')" data-theme-btn="emerald" class="w-4 h-4 rounded-full bg-gradient-to-br from-emerald-500 to-amber-400 opacity-75 hover:opacity-100 transition hover:scale-110" title="Emerald Luxury"></button>
+          <button type="button" onclick="setSiteTheme('sunset')" data-theme-btn="sunset" class="w-4 h-4 rounded-full bg-gradient-to-br from-rose-500 to-orange-400 opacity-75 hover:opacity-100 transition hover:scale-110" title="Sunset Royal"></button>
+        </div>
         <div class="inline-flex rounded-full bg-white/10 p-0.5 border border-white/15">
           <button onclick="setLanguage('ta')" id="btn-lang-ta" class="px-3 py-0.5 rounded-full text-[11px] font-extrabold transition bg-amber-400 text-slate-950 shadow-sm">தமிழ்</button>
           <button onclick="setLanguage('en')" id="btn-lang-en" class="px-3 py-0.5 rounded-full text-[11px] font-extrabold transition text-slate-300 hover:text-white">English</button>
@@ -225,40 +320,40 @@
         <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
           <!-- Bill App Download -->
           <button type="button" onclick="openProtectedTool('https://github.com/VPSCOMPUTER/VPSCOMPUTERS/releases/download/V3.2/Setup_VPS_Cafe_Pro.exe', true)" class="bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-[11px] sm:text-xs px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-gold-400/30 shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
-            <span>⬇</span> <span>Bill App</span>
+            <span>⬇</span> <span data-ta="பில் ஆப்" data-en="Bill App">பில் ஆப்</span>
           </button>
 
           <!-- Customer Auth Area -->
           <div id="auth-guest" class="flex items-center gap-1.5">
             <button onclick="openAuthModal('login')" class="bg-white hover:bg-brand-50 text-brand-800 font-extrabold text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-brand-200 shadow-sm transition whitespace-nowrap">
-              🔐 <span>Login / உள்நுழை</span>
+              🔐 <span data-ta="உள்நுழை" data-en="Login">உள்நுழை</span>
             </button>
             <button onclick="openAuthModal('signup')" class="gold-gradient text-brand-950 font-black text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl shadow-gold-glow transition whitespace-nowrap">
-              📝 <span class="hidden sm:inline ml-0.5">Sign Up / </span><span>பதிவு</span>
+              📝 <span data-ta="பதிவு" data-en="Sign Up">பதிவு</span>
             </button>
           </div>
 
           <div id="auth-user" class="hidden items-center gap-1.5">
             <button onclick="navigateTo('apps')" id="auth-user-name" class="bg-brand-50 hover:bg-brand-100 text-brand-900 font-extrabold text-[11px] sm:text-xs px-3 py-2 sm:py-2.5 rounded-xl border border-brand-200 transition max-w-[115px] sm:max-w-[155px] truncate">👤</button>
-            <button onclick="navigateTo('admin')" id="header-admin-btn" class="hidden gold-gradient text-brand-950 font-black text-[11px] sm:text-xs px-3 py-2 sm:py-2.5 rounded-xl shadow-gold-glow transition items-center gap-1">🛡️ <span>Admin</span></button>
-            <button onclick="vpsLogout()" class="bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 font-extrabold text-[11px] sm:text-xs px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl border border-slate-200 transition">Logout</button>
+            <button onclick="navigateTo('admin')" id="header-admin-btn" class="hidden gold-gradient text-brand-950 font-black text-[11px] sm:text-xs px-3 py-2 sm:py-2.5 rounded-xl shadow-gold-glow transition items-center gap-1">🛡️ <span data-ta="நிர்வாகம்" data-en="Admin">நிர்வாகம்</span></button>
+            <button onclick="vpsLogout()" class="bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 font-extrabold text-[11px] sm:text-xs px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl border border-slate-200 transition" data-ta="வெளியேறு" data-en="Logout">வெளியேறு</button>
           </div>
 
           <!-- Online Apply (Shown when Logged In) -->
           <button id="header-apply-btn" onclick="openApplyModal('income-cert')" class="hidden bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-[11px] sm:text-xs px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl shadow-blue-glow items-center gap-1.5 transition whitespace-nowrap">
-            <span>📤</span> <span class="hidden sm:inline">ஆன்லைன் விண்ணப்பம்</span><span class="sm:hidden">Apply</span>
+            <span>📤</span> <span data-ta="விண்ணப்பம்" data-en="Apply">விண்ணப்பம்</span>
           </button>
 
           <!-- Smart Tools -->
           <button type="button" onclick="navigateTo('tools')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[11px] sm:text-xs px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
-            <span>🧰</span> <span>Smart Tools</span>
+            <span>🧰</span> <span data-ta="டூல்ஸ்" data-en="Smart Tools">டூல்ஸ்</span>
           </button>
 
           <!-- WhatsApp -->
           <a href="https://wa.me/919843991974?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20VPS%20Computers%2C%20%E0%AE%8E%E0%AE%A9%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%20%E0%AE%92%E0%AE%B0%E0%AF%81%20%E0%AE%9A%E0%AF%87%E0%AE%B5%E0%AF%88%20%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AE%A4%E0%AF%81." target="_blank" rel="noopener noreferrer"
              class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] sm:text-xs px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-            <span class="hidden sm:inline">WhatsApp</span>
+            <span class="hidden sm:inline" data-ta="வாட்ஸ்அப்" data-en="WhatsApp">வாட்ஸ்அப்</span>
           </a>
         </div>
       </div>
@@ -281,14 +376,14 @@
 
         <!-- Quick Category Shortcuts (Desktop Only for Premium UX) -->
         <div class="hidden xl:flex items-center gap-1.5 text-xs font-bold text-slate-200 overflow-x-auto no-scrollbar">
-          <button onclick="navigateTo('esevai')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">📜 இ-சேவை</button>
-          <button onclick="navigateTo('tnpsc')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">🏛️ TNPSC / TRB</button>
-          <button onclick="navigateTo('patta')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">🗺️ பட்டா / EC</button>
-          <button onclick="navigateTo('printing')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">💌 பிரிண்டிங்</button>
-          <button onclick="navigateTo('track')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-gold-300 transition whitespace-nowrap">🔍 Track Order</button>
-          <button onclick="navigateTo('printorder')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">🖨️ Online Print</button>
-          <button onclick="navigateTo('slots')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">📅 Slot Booking</button>
-          <button onclick="navigateTo('contact')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap">📍 தொடர்புக்கு</button>
+          <button onclick="navigateTo('esevai')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="📜 இ-சேவை" data-en="📜 e-Sevai">📜 இ-சேவை</button>
+          <button onclick="navigateTo('tnpsc')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="🏛️ அரசுத் தேர்வு" data-en="🏛️ TNPSC / TRB">🏛️ அரசுத் தேர்வு</button>
+          <button onclick="navigateTo('patta')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="🗺️ பட்டா / EC" data-en="🗺️ Patta / EC">🗺️ பட்டா / EC</button>
+          <button onclick="navigateTo('printing')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="💌 பிரிண்டிங்" data-en="💌 Printing">💌 பிரிண்டிங்</button>
+          <button onclick="navigateTo('track')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-gold-300 transition whitespace-nowrap" data-ta="🔍 ஆர்டர் நிலை" data-en="🔍 Track Order">🔍 ஆர்டர் நிலை</button>
+          <button onclick="navigateTo('printorder')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="🖨️ ஆன்லைன் பிரிண்ட்" data-en="🖨️ Online Print">🖨️ ஆன்லைன் பிரிண்ட்</button>
+          <button onclick="navigateTo('slots')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="📅 நேர முன்பதிவு" data-en="📅 Slot Booking">📅 நேர முன்பதிவு</button>
+          <button onclick="navigateTo('contact')" class="px-3 py-1.5 rounded-lg hover:bg-white/10 hover:text-gold-300 transition whitespace-nowrap" data-ta="📍 தொடர்புக்கு" data-en="📍 Contact">📍 தொடர்புக்கு</button>
         </div>
 
         <!-- Active Page Pill + Quick Home -->
@@ -307,7 +402,7 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 max-h-[75vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-3 pb-2.5 border-b border-white/10">
             <span id="ui-menu-drawer-title" class="text-[11px] font-extrabold uppercase tracking-wider text-gold-400">📋 தேவையான சேவைப் பிரிவைத் தேர்ந்தெடுக்கவும்:</span>
-            <button type="button" onclick="closeTabMenu()" class="text-slate-300 hover:text-white text-xs font-bold bg-white/10 hover:bg-white/20 px-3 py-1 rounded-lg transition">✕ மூடுக</button>
+            <button type="button" onclick="closeTabMenu()" class="text-slate-300 hover:text-white text-xs font-bold bg-white/10 hover:bg-white/20 px-3 py-1 rounded-lg transition" data-ta="✕ மூடுக" data-en="✕ Close">✕ மூடுக</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm font-extrabold">
             <button onclick="navigateTo('home')" data-pill="home" class="page-pill w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between gap-2"><span>🏠 முகப்பு</span><span>›</span></button>
@@ -376,10 +471,10 @@
 
                 <div class="grid grid-cols-2 gap-2.5">
                   <button type="button" onclick="toggleTabMenu()" class="bg-white/10 hover:bg-white/20 text-white font-extrabold py-2.5 px-3 rounded-xl border border-white/15 transition text-xs flex items-center justify-center gap-1.5">
-                    <span>📋</span> <span>அனைத்து சேவைகள்</span>
+                    <span>📋</span> <span data-ta="அனைத்து சேவைகள்" data-en="All Services">அனைத்து சேவைகள்</span>
                   </button>
                   <button type="button" onclick="navigateTo('contact')" class="bg-white/10 hover:bg-white/20 text-gold-300 font-extrabold py-2.5 px-3 rounded-xl border border-gold-400/25 transition text-xs flex items-center justify-center gap-1.5">
-                    <span>📍</span> <span>தொடர்புக்கு</span>
+                    <span>📍</span> <span data-ta="தொடர்புக்கு" data-en="Contact Us">தொடர்புக்கு</span>
                   </button>
                 </div>
 
@@ -400,7 +495,7 @@
                   <button type="button" id="home-admin-notif-shortcut" onclick="navigateTo('admin')" class="hidden gold-gradient text-brand-950 text-[10px] font-black px-2.5 py-1 rounded-lg transition items-center gap-1 shadow-sm">
                     <span>➕</span> <span>அறிவிப்பு சேர்க்க (Admin)</span>
                   </button>
-                  <span class="bg-gold-400/20 text-gold-300 border border-gold-400/40 text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">LIVE UPDATES</span>
+                  <span class="bg-gold-400/20 text-gold-300 border border-gold-400/40 text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider" data-ta="நேரலை தகவல்" data-en="LIVE UPDATES">நேரலை தகவல்</span>
                 </div>
               </div>
 
@@ -424,27 +519,27 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <button onclick="navigateTo('esevai')" class="card-hover bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center gap-2.5 text-left">
             <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-lg shrink-0">📜</span>
-            <span class="text-xs font-extrabold text-brand-900 leading-tight">இ-சேவை சான்றுகள்</span>
+            <span class="text-xs font-extrabold text-brand-900 leading-tight" data-ta="இ-சேவை சான்றுகள்" data-en="e-Sevai Certificates">இ-சேவை சான்றுகள்</span>
           </button>
           <button onclick="navigateTo('tnpsc')" class="card-hover bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center gap-2.5 text-left">
             <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg shrink-0">🏛️</span>
-            <span class="text-xs font-extrabold text-brand-900 leading-tight">TNPSC / TRB / RRB</span>
+            <span class="text-xs font-extrabold text-brand-900 leading-tight" data-ta="TNPSC / TRB / RRB" data-en="TNPSC / TRB / RRB">TNPSC / TRB / RRB</span>
           </button>
           <button onclick="navigateTo('patta')" class="card-hover bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center gap-2.5 text-left">
             <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg shrink-0">🗺️</span>
-            <span class="text-xs font-extrabold text-brand-900 leading-tight">பட்டா / சிட்டா / EC</span>
+            <span class="text-xs font-extrabold text-brand-900 leading-tight" data-ta="பட்டா / சிட்டா / EC" data-en="Patta / Chitta / EC">பட்டா / சிட்டா / EC</span>
           </button>
           <button onclick="navigateTo('idcards')" class="card-hover bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center gap-2.5 text-left">
             <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-lg shrink-0">🪪</span>
-            <span class="text-xs font-extrabold text-brand-900 leading-tight">பான் & ஆதார்</span>
+            <span class="text-xs font-extrabold text-brand-900 leading-tight" data-ta="பான் & ஆதார்" data-en="PAN & Aadhaar">பான் & ஆதார்</span>
           </button>
           <button onclick="navigateTo('tickets')" class="card-hover bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center gap-2.5 text-left">
             <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg shrink-0">✈️</span>
-            <span class="text-xs font-extrabold text-brand-900 leading-tight">டிக்கெட் புக்கிங்</span>
+            <span class="text-xs font-extrabold text-brand-900 leading-tight" data-ta="டிக்கெட் புக்கிங்" data-en="Ticket Booking">டிக்கெட் புக்கிங்</span>
           </button>
           <button onclick="navigateTo('printing')" class="card-hover bg-white rounded-2xl p-3.5 border border-slate-200/80 shadow-sm flex items-center gap-2.5 text-left">
             <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg shrink-0">💌</span>
-            <span class="text-xs font-extrabold text-brand-900 leading-tight">அழைப்பிதழ் & பிரிண்ட்</span>
+            <span class="text-xs font-extrabold text-brand-900 leading-tight" data-ta="அழைப்பிதழ் & பிரிண்ட்" data-en="Invitations & Print">அழைப்பிதழ் & பிரிண்ட்</span>
           </button>
         </div>
       </section>
@@ -455,33 +550,33 @@
           <button onclick="navigateTo('track')" class="card-hover text-left bg-gradient-to-br from-brand-900 to-brand-800 text-white rounded-2xl p-4 border border-gold-400/35 shadow-premium flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl gold-gradient text-brand-950 flex items-center justify-center text-xl shrink-0 shadow-gold-glow">🔍</div>
             <div class="min-w-0">
-              <span class="text-[10px] font-black text-gold-300 uppercase tracking-wider block">LIVE STATUS</span>
-              <span class="text-xs sm:text-sm font-black block truncate">ஆர்டர் நிலை அறிய</span>
-              <span class="text-[11px] text-slate-300 block truncate">Phone / Token ID Tracker</span>
+              <span class="text-[10px] font-black text-gold-300 uppercase tracking-wider block" data-ta="நேரலை நிலை" data-en="LIVE STATUS">நேரலை நிலை</span>
+              <span class="text-xs sm:text-sm font-black block truncate" data-ta="ஆர்டர் நிலை அறிய" data-en="Track Order Status">ஆர்டர் நிலை அறிய</span>
+              <span class="text-[11px] text-slate-300 block truncate" data-ta="மொபைல் / டோக்கன் எண்" data-en="Phone / Token ID Tracker">மொபைல் / டோக்கன் எண்</span>
             </div>
           </button>
           <button onclick="navigateTo('printorder')" class="card-hover text-left bg-white rounded-2xl p-4 border border-brand-200 shadow-premium flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-brand-600 text-white flex items-center justify-center text-xl shrink-0 shadow-blue-glow">🖨️</div>
             <div class="min-w-0">
-              <span class="text-[10px] font-black text-brand-600 uppercase tracking-wider block">UPLOAD & PAY</span>
-              <span class="text-xs sm:text-sm font-black text-brand-900 block truncate">Online Print & Xerox</span>
-              <span class="text-[11px] text-slate-500 block truncate">PDF Upload + UPI QR</span>
+              <span class="text-[10px] font-black text-brand-600 uppercase tracking-wider block" data-ta="பதிவேற்று & செலுத்து" data-en="UPLOAD & PAY">பதிவேற்று & செலுத்து</span>
+              <span class="text-xs sm:text-sm font-black text-brand-900 block truncate" data-ta="ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ்" data-en="Online Print & Xerox">ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ்</span>
+              <span class="text-[11px] text-slate-500 block truncate" data-ta="PDF பதிவேற்றம் + UPI QR" data-en="PDF Upload + UPI QR">PDF பதிவேற்றம் + UPI QR</span>
             </div>
           </button>
           <button onclick="navigateTo('slots')" class="card-hover text-left bg-white rounded-2xl p-4 border border-emerald-200 shadow-premium flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 shadow-md">📅</div>
             <div class="min-w-0">
-              <span class="text-[10px] font-black text-emerald-700 uppercase tracking-wider block">NO WAITING</span>
-              <span class="text-xs sm:text-sm font-black text-brand-900 block truncate">e-Sevai Slot Booking</span>
-              <span class="text-[11px] text-slate-500 block truncate">15-Min Appointment</span>
+              <span class="text-[10px] font-black text-emerald-700 uppercase tracking-wider block" data-ta="காத்திருப்பு இல்லை" data-en="NO WAITING">காத்திருப்பு இல்லை</span>
+              <span class="text-xs sm:text-sm font-black text-brand-900 block truncate" data-ta="இ-சேவை நேர முன்பதிவு" data-en="e-Sevai Slot Booking">இ-சேவை நேர முன்பதிவு</span>
+              <span class="text-[11px] text-slate-500 block truncate" data-ta="15 நிமிட முன்பதிவு" data-en="15-Min Appointment">15 நிமிட முன்பதிவு</span>
             </div>
           </button>
           <button onclick="navigateTo('tools')" class="card-hover text-left bg-white rounded-2xl p-4 border border-indigo-200 shadow-premium flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl shrink-0 shadow-md">🧰</div>
             <div class="min-w-0">
-              <span class="text-[10px] font-black text-indigo-700 uppercase tracking-wider block">FREE TOOLS HUB</span>
-              <span class="text-xs sm:text-sm font-black text-brand-900 block truncate">PDF / Photo / Age Calc</span>
-              <span class="text-[11px] text-slate-500 block truncate">Free Student Utilities</span>
+              <span class="text-[10px] font-black text-indigo-700 uppercase tracking-wider block" data-ta="இலவச கருவிகள்" data-en="FREE TOOLS HUB">இலவச கருவிகள்</span>
+              <span class="text-xs sm:text-sm font-black text-brand-900 block truncate" data-ta="PDF / போட்டோ / வயது கணிப்பான்" data-en="PDF / Photo / Age Calc">PDF / போட்டோ / வயது கணிப்பான்</span>
+              <span class="text-[11px] text-slate-500 block truncate" data-ta="மாணவர் இலவச டூல்ஸ்" data-en="Free Student Utilities">மாணவர் இலவச டூல்ஸ்</span>
             </div>
           </button>
         </div>
@@ -492,8 +587,8 @@
         <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-premium">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
             <div class="flex items-center gap-2.5">
-              <span class="bg-brand-900 text-gold-300 text-[11px] font-black px-3.5 py-1 rounded-full tracking-wide">🖼️ PHOTO GALLERY</span>
-              <span class="text-xs font-bold text-slate-500 hidden sm:inline">சேவைகள் & அறிவிப்புப் படங்கள்</span>
+              <span class="bg-brand-900 text-gold-300 text-[11px] font-black px-3.5 py-1 rounded-full tracking-wide" data-ta="🖼️ படத் தொகுப்பு" data-en="🖼️ PHOTO GALLERY">🖼️ படத் தொகுப்பு</span>
+              <span class="text-xs font-bold text-slate-500 hidden sm:inline" data-ta="சேவைகள் & அறிவிப்புப் படங்கள்" data-en="Services & Announcement Photos">சேவைகள் & அறிவிப்புப் படங்கள்</span>
             </div>
             <button type="button" id="home-admin-gallery-shortcut" onclick="navigateTo('admin')" class="hidden bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-blue-glow transition items-center gap-1.5">
               <span>📤</span> <span>படம் Upload செய்ய (Admin)</span>
@@ -512,22 +607,22 @@
           <div class="card-hover bg-white rounded-3xl p-6 border border-slate-200/90 shadow-premium flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center text-2xl shrink-0 shadow-blue-glow">⚡</div>
             <div>
-              <h4 id="feat-1-title" class="font-black text-brand-900 text-sm sm:text-base">விரைவான ஆன்லைன் சேவை</h4>
-              <p id="feat-1-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">அரசு இ-சேவை சான்றிதழ்கள், பட்டா/சிட்டா, TNPSC, TRB, RRB, JEE விண்ணப்பங்களும் மற்றும் டிக்கெட் புக்கிங் அனைத்தும் உடனடியாகச் செய்து தரப்படும்.</p>
+              <h4 id="feat-1-title" class="font-black text-brand-900 text-sm sm:text-base" data-ta="விரைவான ஆன்லைன் சேவை" data-en="Fast Online Services">விரைவான ஆன்லைன் சேவை</h4>
+              <p id="feat-1-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed" data-ta="அரசு இ-சேவை சான்றிதழ்கள், பட்டா/சிட்டா, TNPSC, TRB, RRB, JEE விண்ணப்பங்கள் மற்றும் டிக்கெட் புக்கிங் அனைத்தும் உடனடியாகச் செய்து தரப்படும்." data-en="Govt e-Sevai certificates, Patta/Chitta, TNPSC, TRB, RRB, JEE exam applications, and ticket bookings processed quickly.">அரசு இ-சேவை சான்றிதழ்கள், பட்டா/சிட்டா, TNPSC, TRB, RRB, JEE விண்ணப்பங்கள் மற்றும் டிக்கெட் புக்கிங் அனைத்தும் உடனடியாகச் செய்து தரப்படும்.</p>
             </div>
           </div>
           <div class="card-hover bg-white rounded-3xl p-6 border border-slate-200/90 shadow-premium flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-rose-700 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">🖨️</div>
             <div>
-              <h4 id="feat-2-title" class="font-black text-brand-900 text-sm sm:text-base">ஆஃப்செட் & டிஜிட்டல் பிரிண்டிங்</h4>
-              <p id="feat-2-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">நவீன டிசைன்களில் திருமண அழைப்பிதழ்கள், பில் புக், நோட்டீஸ் மற்றும் விசிட்டிங் கார்டுகள் சிறந்த முறையில் அச்சிட்டுத் தரப்படும்.</p>
+              <h4 id="feat-2-title" class="font-black text-brand-900 text-sm sm:text-base" data-ta="ஆஃப்செட் & டிஜிட்டல் பிரிண்டிங்" data-en="Offset & Digital Printing">ஆஃப்செட் & டிஜிட்டல் பிரிண்டிங்</h4>
+              <p id="feat-2-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed" data-ta="நவீன டிசைன்களில் திருமண அழைப்பிதழ்கள், பில் புக், நோட்டீஸ் மற்றும் விசிட்டிங் கார்டுகள் சிறந்த முறையில் அச்சிட்டுத் தரப்படும்." data-en="Modern wedding invitations, bill books, notices, and visiting cards printed with high quality and fast delivery.">நவீன டிசைன்களில் திருமண அழைப்பிதழ்கள், பில் புக், நோட்டீஸ் மற்றும் விசிட்டிங் கார்டுகள் சிறந்த முறையில் அச்சிட்டுத் தரப்படும்.</p>
             </div>
           </div>
           <div class="card-hover bg-white rounded-3xl p-6 border border-slate-200/90 shadow-premium flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">📍</div>
             <div>
-              <h4 id="feat-3-title" class="font-black text-brand-900 text-sm sm:text-base">வடகரை ஆத்தூர், நாமக்கல்</h4>
-              <p id="feat-3-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed">3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213.</p>
+              <h4 id="feat-3-title" class="font-black text-brand-900 text-sm sm:text-base" data-ta="வடகரை ஆத்தூர், நாமக்கல்" data-en="Vadakaraiattur, Namakkal">வடகரை ஆத்தூர், நாமக்கல்</h4>
+              <p id="feat-3-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed" data-ta="3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213." data-en="3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213.">3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213.</p>
             </div>
           </div>
         </div>
@@ -541,31 +636,31 @@
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                 <div>
-                  <span class="bg-amber-100 text-amber-900 text-[10px] font-black px-3 py-1 rounded-full uppercase">⭐ 4.9 / 5 CUSTOMER TRUST</span>
-                  <h3 class="text-base sm:text-xl font-black text-brand-900 mt-1.5">வாடிக்கையாளர்கள் கருத்துகள் (Local Reviews)</h3>
+                  <span class="bg-amber-100 text-amber-900 text-[10px] font-black px-3 py-1 rounded-full uppercase" data-ta="⭐ 4.9 / 5 வாடிக்கையாளர் நம்பிக்கை" data-en="⭐ 4.9 / 5 CUSTOMER TRUST">⭐ 4.9 / 5 வாடிக்கையாளர் நம்பிக்கை</span>
+                  <h3 class="text-base sm:text-xl font-black text-brand-900 mt-1.5" data-ta="வாடிக்கையாளர்கள் கருத்துகள்" data-en="Customer Reviews">வாடிக்கையாளர்கள் கருத்துகள்</h3>
                 </div>
-                <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl">1,000+ மகிழ்ச்சியான வாடிக்கையாளர்கள்</span>
+                <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-xl" data-ta="1,000+ மகிழ்ச்சியான வாடிக்கையாளர்கள்" data-en="1,000+ Happy Customers">1,000+ மகிழ்ச்சியான வாடிக்கையாளர்கள்</span>
               </div>
               <div class="grid sm:grid-cols-2 gap-3.5">
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
                   <div class="text-amber-500 text-xs">★★★★★</div>
-                  <p class="text-xs text-slate-700 leading-relaxed font-medium">"பட்டா, சிட்டா மற்றும் வில்லங்க சான்று (EC) மிக விரைவாகவும் துல்லியமாகவும் எடுத்துக் கொடுத்தார்கள். சிறந்த சேவை!"</p>
-                  <p class="text-[11px] font-black text-brand-900">— செந்தில் குமார், வடகரை ஆத்தூர்</p>
+                  <p class="text-xs text-slate-700 leading-relaxed font-medium" data-ta="&quot;பட்டா, சிட்டா மற்றும் வில்லங்க சான்று (EC) மிக விரைவாகவும் துல்லியமாகவும் எடுத்துக் கொடுத்தார்கள். சிறந்த சேவை!&quot;" data-en="&quot;Got my Patta, Chitta, and EC very quickly and accurately. Excellent service!&quot;">"பட்டா, சிட்டா மற்றும் வில்லங்க சான்று (EC) மிக விரைவாகவும் துல்லியமாகவும் எடுத்துக் கொடுத்தார்கள். சிறந்த சேவை!"</p>
+                  <p class="text-[11px] font-black text-brand-900" data-ta="— செந்தில் குமார், வடகரை ஆத்தூர்" data-en="— Senthil Kumar, Vadakaraiattur">— செந்தில் குமார், வடகரை ஆத்தூர்</p>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
                   <div class="text-amber-500 text-xs">★★★★★</div>
-                  <p class="text-xs text-slate-700 leading-relaxed font-medium">"திருமண அழைப்பிதழ் டிசைன் மற்றும் ஆஃப்செட் பிரிண்டிங் தரம் அருமையாக இருந்தது. சொன்ன நேரத்தில் டெலிவரி செய்தார்கள்."</p>
-                  <p class="text-[11px] font-black text-brand-900">— பிரியா நடராஜன், பரமத்திவேலூர்</p>
+                  <p class="text-xs text-slate-700 leading-relaxed font-medium" data-ta="&quot;திருமண அழைப்பிதழ் டிசைன் மற்றும் ஆஃப்செட் பிரிண்டிங் தரம் அருமையாக இருந்தது. சொன்ன நேரத்தில் டெலிவரி செய்தார்கள்.&quot;" data-en="&quot;Wedding invitation design and offset printing quality were awesome. Delivered right on time.&quot;">"திருமண அழைப்பிதழ் டிசைன் மற்றும் ஆஃப்செட் பிரிண்டிங் தரம் அருமையாக இருந்தது. சொன்ன நேரத்தில் டெலிவரி செய்தார்கள்."</p>
+                  <p class="text-[11px] font-black text-brand-900" data-ta="— பிரியா நடராஜன், பரமத்திவேலூர்" data-en="— Priya Natarajan, Paramathivelur">— பிரியா நடராஜன், பரமத்திவேலூர்</p>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
                   <div class="text-amber-500 text-xs">★★★★★</div>
-                  <p class="text-xs text-slate-700 leading-relaxed font-medium">"TNPSC மற்றும் JEE விண்ணப்பங்களுக்கு போட்டோ ரீசைஸ் செய்து உடனடியாக அப்ளை பண்ணி கொடுத்தாங்க. ரொம்ப உதவியா இருந்துச்சு."</p>
-                  <p class="text-[11px] font-black text-brand-900">— கார்த்திக், நாமக்கல்</p>
+                  <p class="text-xs text-slate-700 leading-relaxed font-medium" data-ta="&quot;TNPSC மற்றும் JEE விண்ணப்பங்களுக்கு போட்டோ அளவைச் சரிசெய்து உடனடியாக விண்ணப்பித்துக் கொடுத்தார்கள். மிகவும் உதவியாக இருந்தது.&quot;" data-en="&quot;They resized my photos and submitted my TNPSC and JEE applications immediately. Very helpful!&quot;">"TNPSC மற்றும் JEE விண்ணப்பங்களுக்கு போட்டோ அளவைச் சரிசெய்து உடனடியாக விண்ணப்பித்துக் கொடுத்தார்கள். மிகவும் உதவியாக இருந்தது."</p>
+                  <p class="text-[11px] font-black text-brand-900" data-ta="— கார்த்திக், நாமக்கல்" data-en="— Karthik, Namakkal">— கார்த்திக், நாமக்கல்</p>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/70 space-y-1.5">
                   <div class="text-amber-500 text-xs">★★★★★</div>
-                  <p class="text-xs text-slate-700 leading-relaxed font-medium">"புதிய பான் கார்டு & MSME சான்றிதழ் ஒரே நாளில் ஆன்லைன் மூலம் எளிதாகப் பெற்றேன். WhatsApp சப்போர்ட் சூப்பர்!"</p>
-                  <p class="text-[11px] font-black text-brand-900">— முருகேசன், இந்திரா நகர்</p>
+                  <p class="text-xs text-slate-700 leading-relaxed font-medium" data-ta="&quot;புதிய பான் கார்டு மற்றும் MSME சான்றிதழ் ஒரே நாளில் ஆன்லைன் மூலம் எளிதாகப் பெற்றேன். சிறந்த சேவை!&quot;" data-en="&quot;Got my new PAN card and MSME certificate online easily in a single day. Great WhatsApp support!&quot;">"புதிய பான் கார்டு மற்றும் MSME சான்றிதழ் ஒரே நாளில் ஆன்லைன் மூலம் எளிதாகப் பெற்றேன். சிறந்த சேவை!"</p>
+                  <p class="text-[11px] font-black text-brand-900" data-ta="— முருகேசன், இந்திரா நகர்" data-en="— Murugesan, Indra Nagar">— முருகேசன், இந்திரா நகர்</p>
                 </div>
               </div>
             </div>
@@ -575,15 +670,15 @@
           <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-premium flex flex-col justify-between space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <span class="bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-black px-3 py-1 rounded-full uppercase">📍 SHOP LOCATION</span>
-                <h3 class="text-base font-black text-brand-900 mt-1.5">எங்கள் கடை இருப்பிடம் (Google Maps)</h3>
+                <span class="bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-black px-3 py-1 rounded-full uppercase" data-ta="📍 கடை இருப்பிடம்" data-en="📍 SHOP LOCATION">📍 கடை இருப்பிடம்</span>
+                <h3 class="text-base font-black text-brand-900 mt-1.5" data-ta="எங்கள் கடை இருப்பிடம்" data-en="Our Shop Location">எங்கள் கடை இருப்பிடம்</h3>
               </div>
-              <a href="https://maps.google.com/?q=Indra+Nagar+Vadakaraiattur+Paramathivelur+Namakkal+637213" target="_blank" rel="noopener noreferrer" class="bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-[11px] px-3 py-2 rounded-xl shadow-sm transition shrink-0">Directions ↗</a>
+              <a href="https://maps.google.com/?q=Indra+Nagar+Vadakaraiattur+Paramathivelur+Namakkal+637213" target="_blank" rel="noopener noreferrer" class="bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-[11px] px-3 py-2 rounded-xl shadow-sm transition shrink-0" data-ta="வழிகாட்டி ↗" data-en="Directions ↗">வழிகாட்டி ↗</a>
             </div>
             <div class="rounded-2xl overflow-hidden border border-slate-200 h-56 bg-slate-100">
               <iframe title="VPS Computers Location" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Vadakaraiattur,%20Paramathivelur,%20Namakkal,%20Tamil%20Nadu%20637213&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
             </div>
-            <p class="text-xs font-semibold text-slate-600">3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 • 🕘 9:00 AM – 7:00 PM</p>
+            <p class="text-xs font-semibold text-slate-600" data-ta="3/131, இந்திரா நகர், வடகரை ஆத்தூர், பரமத்திவேலூர், நாமக்கல் - 637213 • 🕘 காலை 9:00 – மாலை 7:00" data-en="3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213 • 🕘 9:00 AM – 7:00 PM">3/131, இந்திரா நகர், வடகரை ஆத்தூர், பரமத்திவேலூர், நாமக்கல் - 637213 • 🕘 காலை 9:00 – மாலை 7:00</p>
           </div>
         </div>
       </section>
@@ -596,7 +691,7 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span id="cat-badge" class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/30 px-3 py-1 rounded-full">சேவைப் பட்டியல்</span>
+            <span id="cat-badge" class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/30 px-3 py-1 rounded-full" data-ta="சேவைப் பட்டியல்" data-en="SERVICE CATEGORY">சேவைப் பட்டியல்</span>
             <h2 id="cat-title" class="text-xl sm:text-3xl font-black tracking-tight mt-2">சேவைப் பிரிவு</h2>
             <p id="cat-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1 max-w-3xl"></p>
           </div>
@@ -611,7 +706,7 @@
         <div id="wedding-gallery-section" class="hidden mb-8 bg-white rounded-3xl border border-rose-200/80 p-5 sm:p-6 shadow-premium">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3.5 border-b border-slate-100">
             <div>
-              <span class="bg-rose-100 text-rose-700 text-[11px] font-black px-3 py-1 rounded-full">💌 WEDDING INVITATION GALLERY</span>
+              <span class="bg-rose-100 text-rose-700 text-[11px] font-black px-3 py-1 rounded-full" data-ta="💌 திருமண அழைப்பிதழ் தொகுப்பு" data-en="💌 WEDDING INVITATION GALLERY">💌 திருமண அழைப்பிதழ் தொகுப்பு</span>
               <h3 id="gallery-title" class="text-lg sm:text-2xl font-black text-brand-900 mt-2">திருமண அழைப்பிதழ் மாடல்கள் (Wedding Card Pictures)</h3>
               <p id="gallery-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">பத்திரிகை படத்தைக் கிளிக் செய்து பெரிதாகப் பார்க்கலாம் மற்றும் ஆர்டர் செய்யலாம்.</p>
             </div>
@@ -626,47 +721,47 @@
         <div id="print-price-estimator-section" class="hidden mb-8 bg-white rounded-3xl border border-brand-200 p-5 sm:p-6 shadow-premium">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
             <div>
-              <span class="bg-brand-900 text-gold-300 text-[10px] font-black px-3 py-1 rounded-full uppercase">🧮 INSTANT PRICE ESTIMATOR</span>
-              <h3 class="text-lg sm:text-xl font-black text-brand-900 mt-1.5">உடனடி பிரிண்டிங் கட்டணக் கணிப்பான் (Rate Calculator)</h3>
-              <p class="text-xs text-slate-500 mt-0.5">விசிட்டிங் கார்டு, நோட்டீஸ், திருமணப் பத்திரிகை மற்றும் கலர் பிரிண்ட் தோராயக் கட்டணத்தை உடனே அறியலாம்.</p>
+              <span class="bg-brand-900 text-gold-300 text-[10px] font-black px-3 py-1 rounded-full uppercase" data-ta="🧮 உடனடி கட்டணக் கணிப்பான்" data-en="🧮 INSTANT PRICE ESTIMATOR">🧮 உடனடி கட்டணக் கணிப்பான்</span>
+              <h3 class="text-lg sm:text-xl font-black text-brand-900 mt-1.5" data-ta="உடனடி பிரிண்டிங் கட்டணக் கணிப்பான்" data-en="Instant Printing Price Estimator">உடனடி பிரிண்டிங் கட்டணக் கணிப்பான்</h3>
+              <p class="text-xs text-slate-500 mt-0.5" data-ta="விசிட்டிங் கார்டு, நோட்டீஸ், திருமணப் பத்திரிகை மற்றும் கலர் பிரிண்ட் தோராயக் கட்டணத்தை உடனே அறியலாம்." data-en="Get instant approximate rates for visiting cards, notices, wedding invitations, and color prints.">விசிட்டிங் கார்டு, நோட்டீஸ், திருமணப் பத்திரிகை மற்றும் கலர் பிரிண்ட் தோராயக் கட்டணத்தை உடனே அறியலாம்.</p>
             </div>
-            <button type="button" onclick="navigateTo('printorder')" class="bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-blue-glow transition">🖨️ Online Print Upload →</button>
+            <button type="button" onclick="navigateTo('printorder')" class="bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-blue-glow transition" data-ta="🖨️ ஆன்லைன் பிரிண்ட் பதிவேற்றம் →" data-en="🖨️ Online Print Upload →">🖨️ ஆன்லைன் பிரிண்ட் பதிவேற்றம் →</button>
           </div>
           <div class="grid md:grid-cols-12 gap-4 items-end">
             <div class="md:col-span-4">
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">பிரிண்டிங் வகை (Item Type)</label>
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="பிரிண்டிங் வகை" data-en="Item Type">பிரிண்டிங் வகை</label>
               <select id="est-item" onchange="calcPrintEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50 focus:border-brand-600 focus:outline-none">
-                <option value="vc_std">விசிட்டிங் கார்டு (Standard Single Side)</option>
-                <option value="vc_matte">விசிட்டிங் கார்டு (Matte Lamination / Both Sides)</option>
-                <option value="notice_a5">நோட்டீஸ் / பிட் நோட்டீஸ் (A5 Single Color)</option>
-                <option value="notice_a4_col">நோட்டீஸ் / பிளையர் (A4 Multi-Color Glossy)</option>
-                <option value="wedding_card">திருமண அழைப்பிதழ் (Wedding Cards + Printing)</option>
-                <option value="color_print">A4 கலர் பிரிண்ட் + லேமினேஷன்</option>
+                <option value="vc_std" data-ta="விசிட்டிங் கார்டு (ஒரு பக்கம்)" data-en="Visiting Card (Standard Single Side)">விசிட்டிங் கார்டு (ஒரு பக்கம்)</option>
+                <option value="vc_matte" data-ta="விசிட்டிங் கார்டு (இரு பக்கம் / மேட்)" data-en="Visiting Card (Matte Lamination / Both Sides)">விசிட்டிங் கார்டு (இரு பக்கம் / மேட்)</option>
+                <option value="notice_a5" data-ta="நோட்டீஸ் / துண்டுப் பிரசுரம் (A5)" data-en="Notice / Bit Notice (A5 Single Color)">நோட்டீஸ் / துண்டுப் பிரசுரம் (A5)</option>
+                <option value="notice_a4_col" data-ta="கலர் நோட்டீஸ் / பிளையர் (A4)" data-en="Color Flyer / Notice (A4 Multi-Color Glossy)">கலர் நோட்டீஸ் / பிளையர் (A4)</option>
+                <option value="wedding_card" data-ta="திருமண அழைப்பிதழ் + அச்சிடுதல்" data-en="Wedding Invitations + Printing">திருமண அழைப்பிதழ் + அச்சிடுதல்</option>
+                <option value="color_print" data-ta="A4 கலர் பிரிண்ட் + லேமினேஷன்" data-en="A4 Color Print + Lamination">A4 கலர் பிரிண்ட் + லேமினேஷன்</option>
               </select>
             </div>
             <div class="md:col-span-3">
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">எண்ணிக்கை (Quantity)</label>
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="எண்ணிக்கை" data-en="Quantity">எண்ணிக்கை</label>
               <select id="est-qty" onchange="calcPrintEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50 focus:border-brand-600 focus:outline-none">
-                <option value="100">100 Nos / Copies</option>
-                <option value="250">250 Nos / Copies</option>
-                <option value="500" selected>500 Nos / Copies</option>
-                <option value="1000">1,000 Nos / Copies</option>
-                <option value="2000">2,000 Nos / Copies</option>
+                <option value="100" data-ta="100 எண்ணிக்கை" data-en="100 Nos / Copies">100 எண்ணிக்கை</option>
+                <option value="250" data-ta="250 எண்ணிக்கை" data-en="250 Nos / Copies">250 எண்ணிக்கை</option>
+                <option value="500" selected data-ta="500 எண்ணிக்கை" data-en="500 Nos / Copies">500 எண்ணிக்கை</option>
+                <option value="1000" data-ta="1,000 எண்ணிக்கை" data-en="1,000 Nos / Copies">1,000 எண்ணிக்கை</option>
+                <option value="2000" data-ta="2,000 எண்ணிக்கை" data-en="2,000 Nos / Copies">2,000 எண்ணிக்கை</option>
               </select>
             </div>
             <div class="md:col-span-2">
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">டிசைன் (Design)</label>
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="வடிவமைப்பு" data-en="Design">வடிவமைப்பு</label>
               <select id="est-design" onchange="calcPrintEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50 focus:border-brand-600 focus:outline-none">
-                <option value="0">என்னிடம் Design உள்ளது</option>
-                <option value="150">புதிய Design தேவை (+₹150)</option>
+                <option value="0" data-ta="என்னிடம் உள்ளது" data-en="I have a design">என்னிடம் உள்ளது</option>
+                <option value="150" data-ta="புதிய வடிவமைப்பு (+₹150)" data-en="Need new design (+₹150)">புதிய வடிவமைப்பு (+₹150)</option>
               </select>
             </div>
             <div class="md:col-span-3 flex flex-col sm:flex-row md:flex-col gap-2">
               <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2 text-center">
-                <span class="text-[10px] font-bold text-emerald-700 block">தோராயக் கட்டணம் (Est. Total)</span>
+                <span class="text-[10px] font-bold text-emerald-700 block" data-ta="தோராயக் கட்டணம்" data-en="Estimated Total">தோராயக் கட்டணம்</span>
                 <span id="est-total-val" class="text-xl font-black text-emerald-900">₹750</span>
               </div>
-              <button type="button" onclick="orderEstimateOnWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">💬 WhatsApp-ல் ஆர்டர் செய்</button>
+              <button type="button" onclick="orderEstimateOnWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-sm transition" data-ta="💬 வாட்ஸ்அப்பில் ஆர்டர் செய்" data-en="💬 Order on WhatsApp">💬 வாட்ஸ்அப்பில் ஆர்டர் செய்</button>
             </div>
           </div>
         </div>
@@ -683,11 +778,11 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap justify-between items-center gap-4">
           <div>
-            <span id="contact-badge" class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/30 px-3 py-1 rounded-full">தொடர்புக்கு & ஆன்லைன் விண்ணப்பம்</span>
-            <h2 id="contact-title" class="text-xl sm:text-3xl font-black mt-2">தொடர்புக்கு & ஆவணங்கள் Upload மையம்</h2>
-            <p id="contact-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1">3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213.</p>
+            <span id="contact-badge" class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/30 px-3 py-1 rounded-full" data-ta="தொடர்புக்கு & ஆன்லைன் விண்ணப்பம்" data-en="CONTACT & ONLINE APPLICATION">தொடர்புக்கு & ஆன்லைன் விண்ணப்பம்</span>
+            <h2 id="contact-title" class="text-xl sm:text-3xl font-black mt-2" data-ta="தொடர்புக்கு & ஆவணங்கள் பதிவேற்ற மையம்" data-en="Contact Us & Document Upload Center">தொடர்புக்கு & ஆவணங்கள் பதிவேற்ற மையம்</h2>
+            <p id="contact-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1" data-ta="3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213." data-en="3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213.">3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213.</p>
           </div>
-          <button onclick="navigateTo('home')" id="contact-back-btn" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition">
+          <button onclick="navigateTo('home')" id="contact-back-btn" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition" data-ta="🏠 முகப்புக்குத் திரும்ப" data-en="🏠 Back to Home">
             🏠 முகப்புக்குத் திரும்ப
           </button>
         </div>
@@ -697,24 +792,24 @@
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200/90 shadow-premium space-y-5">
             <div>
-              <span id="contact-card-badge" class="text-[11px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full">முகவரி & தொடர்பு எண்</span>
-              <h3 id="contact-card-title" class="text-xl font-black text-brand-900 mt-3">VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ்</h3>
-              <p id="contact-card-prop" class="text-slate-500 text-xs font-semibold mt-1">அரசு இ-சேவை, டிக்கெட் புக்கிங் & ஆஃப்செட் பிரிண்டிங் மையம்</p>
+              <span id="contact-card-badge" class="text-[11px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full" data-ta="முகவரி & தொடர்பு எண்" data-en="ADDRESS & CONTACT">முகவரி & தொடர்பு எண்</span>
+              <h3 id="contact-card-title" class="text-xl font-black text-brand-900 mt-3" data-ta="VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ்" data-en="VPS Computers & Printers">VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ்</h3>
+              <p id="contact-card-prop" class="text-slate-500 text-xs font-semibold mt-1" data-ta="அரசு இ-சேவை, டிக்கெட் புக்கிங் & ஆஃப்செட் பிரிண்டிங் மையம்" data-en="Govt e-Sevai, Ticket Booking & Offset Printing Center">அரசு இ-சேவை, டிக்கெட் புக்கிங் & ஆஃப்செட் பிரிண்டிங் மையம்</p>
             </div>
 
             <div class="space-y-3.5 text-xs sm:text-sm">
               <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
                 <div class="w-10 h-10 rounded-xl bg-brand-900 text-gold-300 flex items-center justify-center shrink-0 shadow-sm">📍</div>
                 <div>
-                  <p id="contact-addr-lbl" class="font-extrabold text-brand-900">அலுவலக முகவரி:</p>
-                  <p id="contact-addr-val" class="text-slate-600 mt-1 leading-relaxed">3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213.<br><span class="text-xs text-slate-500">(3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213)</span></p>
+                  <p id="contact-addr-lbl" class="font-extrabold text-brand-900" data-ta="அலுவலக முகவரி:" data-en="Office Address:">அலுவலக முகவரி:</p>
+                  <p id="contact-addr-val" class="text-slate-600 mt-1 leading-relaxed" data-ta="3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213." data-en="3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213.">3/131, இந்திரா நகர், வடகரை ஆத்தூர் அஞ்சல், பரமத்திவேலூர் வட்டம், நாமக்கல் - 637213.</p>
                 </div>
               </div>
 
               <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/70">
                 <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">📞</div>
                 <div>
-                  <p id="contact-phone-lbl" class="font-extrabold text-brand-900">செல் & வாட்ஸ்அப் எண்:</p>
+                  <p id="contact-phone-lbl" class="font-extrabold text-brand-900" data-ta="செல் & வாட்ஸ்அப் எண்:" data-en="Mobile & WhatsApp:">செல் & வாட்ஸ்அப் எண்:</p>
                   <a href="tel:+919843991974" class="text-base font-black text-emerald-700 hover:underline block mt-0.5">+91 98439 91974</a>
                 </div>
               </div>
@@ -722,21 +817,21 @@
               <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
                 <div class="w-10 h-10 rounded-xl gold-gradient text-brand-950 flex items-center justify-center shrink-0 shadow-sm">⏰</div>
                 <div>
-                  <p id="contact-hours-lbl" class="font-extrabold text-brand-900">வேலை நேரம்:</p>
-                  <p id="contact-hours-val" class="text-slate-700 mt-0.5 font-bold">காலை 9:00 AM முதல் மாலை 7:00 PM வரை</p>
+                  <p id="contact-hours-lbl" class="font-extrabold text-brand-900" data-ta="வேலை நேரம்:" data-en="Working Hours:">வேலை நேரம்:</p>
+                  <p id="contact-hours-val" class="text-slate-700 mt-0.5 font-bold" data-ta="காலை 9:00 முதல் மாலை 7:00 வரை" data-en="9:00 AM to 7:00 PM (Mon – Sat)">காலை 9:00 முதல் மாலை 7:00 வரை</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-premium">
-            <span class="bg-brand-900 text-gold-300 text-[11px] font-black px-3.5 py-1 rounded-full">📤 SMART ONLINE APPLICATION PORTAL</span>
-            <h3 id="form-title" class="text-lg sm:text-2xl font-black text-brand-900 mt-3 mb-1">ஆன்லைனில் விண்ணப்பிக்க (Website Upload / WhatsApp)</h3>
-            <p id="form-subtitle" class="text-slate-500 text-xs sm:text-sm mb-6">கீழே உங்களுக்குத் தேவையான சேவையைத் தேர்ந்தெடுத்து, வெப்சைட்டிலேயே ஆவணங்களை Upload செய்யலாம் அல்லது நேரடியாக WhatsApp-ல் அனுப்பலாம்.</p>
+            <span class="bg-brand-900 text-gold-300 text-[11px] font-black px-3.5 py-1 rounded-full" data-ta="📤 ஆன்லைன் விண்ணப்ப மையம்" data-en="📤 SMART ONLINE APPLICATION PORTAL">📤 ஆன்லைன் விண்ணப்ப மையம்</span>
+            <h3 id="form-title" class="text-lg sm:text-2xl font-black text-brand-900 mt-3 mb-1" data-ta="ஆன்லைனில் விண்ணப்பிக்க" data-en="Apply Online (Upload / WhatsApp)">ஆன்லைனில் விண்ணப்பிக்க</h3>
+            <p id="form-subtitle" class="text-slate-500 text-xs sm:text-sm mb-6" data-ta="கீழே உங்களுக்குத் தேவையான சேவையைத் தேர்ந்தெடுத்து, இணையதளத்திலேயே ஆவணங்களைப் பதிவேற்றலாம் அல்லது வாட்ஸ்அப்பில் அனுப்பலாம்." data-en="Select your required service below to upload documents directly on our website or send via WhatsApp.">கீழே உங்களுக்குத் தேவையான சேவையைத் தேர்ந்தெடுத்து, இணையதளத்திலேயே ஆவணங்களைப் பதிவேற்றலாம் அல்லது வாட்ஸ்அப்பில் அனுப்பலாம்.</p>
 
             <div class="space-y-4">
               <div>
-                <label id="form-service-lbl" class="block text-xs font-extrabold text-brand-900 mb-1.5">தேவையான சேவையைத் தேர்ந்தெடுக்கவும் *</label>
+                <label id="form-service-lbl" class="block text-xs font-extrabold text-brand-900 mb-1.5" data-ta="தேவையான சேவையைத் தேர்ந்தெடுக்கவும் *" data-en="Select Required Service *">தேவையான சேவையைத் தேர்ந்தெடுக்கவும் *</label>
                 <select id="q-service" onchange="window.isCustomerLoggedIn ? openApplyModal(this.value) : openDocModal(this.value)" class="w-full px-4 py-3.5 rounded-2xl border-2 border-brand-200 text-sm font-bold text-slate-800 bg-brand-50/40 focus:border-brand-600 focus:bg-white focus:outline-none transition"></select>
               </div>
 
@@ -756,11 +851,14 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap justify-between items-center gap-4">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/30 px-3 py-1 rounded-full">CUSTOMER ACCOUNT</span>
-            <h2 class="text-xl sm:text-3xl font-black mt-2">📂 எனது விண்ணப்பங்கள் (My Applications)</h2>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1">நீங்கள் சமர்ப்பித்த விண்ணப்பங்கள் மற்றும் அவற்றின் தற்போதைய நிலை இங்கே தெரியும்.</p>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/30 px-3 py-1 rounded-full" data-ta="வாடிக்கையாளர் கணக்கு" data-en="CUSTOMER ACCOUNT">வாடிக்கையாளர் கணக்கு</span>
+            <h2 class="text-xl sm:text-3xl font-black mt-2" data-ta="📂 எனது விண்ணப்பங்கள்" data-en="📂 My Applications">📂 எனது விண்ணப்பங்கள்</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1" data-ta="நீங்கள் சமர்ப்பித்த விண்ணப்பங்கள் மற்றும் அவற்றின் தற்போதைய நிலை இங்கே தெரியும்." data-en="View your submitted applications and their live status here.">நீங்கள் சமர்ப்பித்த விண்ணப்பங்கள் மற்றும் அவற்றின் தற்போதைய நிலை இங்கே தெரியும்.</p>
           </div>
-          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition">🏠 முகப்புக்குத் திரும்ப</button>
+          <div class="flex items-center gap-2">
+            <button onclick="window.renderMyApplications && window.renderMyApplications()" class="gold-gradient text-brand-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-gold-glow transition" data-ta="🔄 நிலையைப் புதுப்பி" data-en="🔄 Refresh Status">🔄 நிலையைப் புதுப்பி</button>
+            <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl border border-white/20 transition" data-ta="🏠 முகப்புக்குத் திரும்ப" data-en="🏠 Back to Home">🏠 முகப்புக்குத் திரும்ப</button>
+          </div>
         </div>
       </section>
       <section class="py-8 max-w-7xl mx-auto px-3 sm:px-6">
@@ -995,13 +1093,13 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full">🧰 VPS SMART TOOLS &amp; SOFTWARE</span>
-            <h2 class="text-xl sm:text-3xl font-black tracking-tight mt-2">ஸ்மார்ட் டூல்ஸ் &amp; பில்லிங் மென்பொருள் (Tools &amp; Apps)</h2>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1">அனைத்து டூல்ஸ் விவரங்களையும் இங்கே பார்க்கலாம். பயன்படுத்த அல்லது டவுன்லோட் செய்ய <strong>Login</strong> செய்திருக்க வேண்டும்.</p>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full" data-ta="🧰 ஸ்மார்ட் கருவிகள் & மென்பொருள்" data-en="🧰 VPS SMART TOOLS & SOFTWARE">🧰 ஸ்மார்ட் கருவிகள் & மென்பொருள்</span>
+            <h2 class="text-xl sm:text-3xl font-black tracking-tight mt-2" data-ta="ஸ்மார்ட் கருவிகள் & பில்லிங் மென்பொருள்" data-en="Smart Tools & Billing Software">ஸ்மார்ட் கருவிகள் & பில்லிங் மென்பொருள்</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1" data-ta="கீழே உள்ள இலவச கருவிகளை நேரடியாகப் பயன்படுத்தலாம். சிறப்பு மென்பொருட்களைப் பதிவிறக்க உள்நுழையவும்." data-en="Use our free utility tools below directly. Please login to download or open premium apps.">கீழே உள்ள இலவச கருவிகளை நேரடியாகப் பயன்படுத்தலாம். சிறப்பு மென்பொருட்களைப் பதிவிறக்க உள்நுழையவும்.</p>
           </div>
           <div class="flex items-center gap-2">
-            <span id="tools-auth-status-badge" class="text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-gold-400/15 text-gold-300 border border-gold-400/40">🔒 பயன்படுத்த Login தேவை</span>
-            <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">🏠 முகப்புக்குத் திரும்ப</button>
+            <span id="tools-auth-status-badge" class="text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-gold-400/15 text-gold-300 border border-gold-400/40">🔒 பயன்படுத்த உள்நுழைவு தேவை</span>
+            <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition" data-ta="🏠 முகப்புக்குத் திரும்ப" data-en="🏠 Back to Home">🏠 முகப்புக்குத் திரும்ப</button>
           </div>
         </div>
       </section>
@@ -1090,9 +1188,9 @@
         <div class="mt-10 pt-8 border-t border-slate-200 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-3 py-1 rounded-full uppercase">✨ 100% FREE • NO LOGIN NEEDED</span>
-              <h3 class="text-lg sm:text-2xl font-black text-brand-900 mt-1.5">மாணவர்கள் & வாடிக்கையாளர்களுக்கான இலவச டூல்ஸ் (Free Tools Hub)</h3>
-              <p class="text-xs sm:text-sm text-slate-500">உங்கள் மொபைல் / கம்ப்யூட்டரிலேயே பாதுகாப்பாக இயங்கும். உங்கள் கோப்புகள் எங்கும் சேமிக்கப்படாது.</p>
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-3 py-1 rounded-full uppercase" data-ta="✨ 100% இலவசம் • உள்நுழைவு தேவையில்லை" data-en="✨ 100% FREE • NO LOGIN NEEDED">✨ 100% இலவசம் • உள்நுழைவு தேவையில்லை</span>
+              <h3 class="text-lg sm:text-2xl font-black text-brand-900 mt-1.5" data-ta="மாணவர்கள் & வாடிக்கையாளர்களுக்கான இலவச கருவிகள்" data-en="Free Student & Customer Utility Tools">மாணவர்கள் & வாடிக்கையாளர்களுக்கான இலவச கருவிகள்</h3>
+              <p class="text-xs sm:text-sm text-slate-500" data-ta="உங்கள் மொபைல் / கம்ப்யூட்டரிலேயே பாதுகாப்பாக இயங்கும். உங்கள் கோப்புகள் எங்கும் சேமிக்கப்படாது." data-en="Runs safely inside your browser. Your files are never uploaded to any server.">உங்கள் மொபைல் / கம்ப்யூட்டரிலேயே பாதுகாப்பாக இயங்கும். உங்கள் கோப்புகள் எங்கும் சேமிக்கப்படாது.</p>
             </div>
           </div>
 
@@ -1102,29 +1200,29 @@
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-brand-900 text-gold-300 flex items-center justify-center text-xl shrink-0">🖼️</div>
                 <div>
-                  <h4 class="font-black text-brand-900 text-sm sm:text-base">Smart Image Compressor (Under 50KB / 100KB)</h4>
-                  <p class="text-xs text-slate-500">TNPSC, PAN, e-Sevai Upload-க்கு போட்டோ சைஸ் குறைக்க</p>
+                  <h4 class="font-black text-brand-900 text-sm sm:text-base" data-ta="புகைப்பட அளவு சுருக்கி (50KB / 100KB)" data-en="Smart Image Compressor (Under 50KB / 100KB)">புகைப்பட அளவு சுருக்கி (50KB / 100KB)</h4>
+                  <p class="text-xs text-slate-500" data-ta="TNPSC, பான், இ-சேவை பதிவேற்றத்திற்குப் பட அளவைக் குறைக்க" data-en="Reduce photo size for TNPSC, PAN, and e-Sevai uploads">TNPSC, பான், இ-சேவை பதிவேற்றத்திற்குப் பட அளவைக் குறைக்க</p>
                 </div>
               </div>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">படம் தேர்ந்தெடுக்கவும் (JPG/PNG)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="படத்தைத் தேர்ந்தெடுக்கவும்" data-en="Select Image (JPG/PNG)">படத்தைத் தேர்ந்தெடுக்கவும்</label>
                   <input type="file" id="ft-comp-file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-brand-50 file:text-brand-700 file:font-bold" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">இலக்கு அளவு (Target Max KB)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="இலக்கு அளவு (KB)" data-en="Target Max Size (KB)">இலக்கு அளவு (KB)</label>
                   <select id="ft-comp-kb" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                    <option value="20">20 KB (Signature)</option>
-                    <option value="50">50 KB (PAN / TNPSC Photo)</option>
-                    <option value="100" selected>100 KB (e-Sevai / JEE)</option>
-                    <option value="200">200 KB (Document Scan)</option>
+                    <option value="20" data-ta="20 KB (கையொப்பம்)" data-en="20 KB (Signature)">20 KB (கையொப்பம்)</option>
+                    <option value="50" data-ta="50 KB (பான் / TNPSC படம்)" data-en="50 KB (PAN / TNPSC Photo)">50 KB (பான் / TNPSC படம்)</option>
+                    <option value="100" selected data-ta="100 KB (இ-சேவை / JEE)" data-en="100 KB (e-Sevai / JEE)">100 KB (இ-சேவை / JEE)</option>
+                    <option value="200" data-ta="200 KB (ஆவணப் படம்)" data-en="200 KB (Document Scan)">200 KB (ஆவணப் படம்)</option>
                   </select>
                 </div>
               </div>
-              <button type="button" onclick="runFreeImageCompressor()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs py-3 rounded-xl shadow-blue-glow transition">⚡ Compress Image Now</button>
+              <button type="button" onclick="runFreeImageCompressor()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs py-3 rounded-xl shadow-blue-glow transition" data-ta="⚡ பட அளவைக் குறை" data-en="⚡ Compress Image Now">⚡ பட அளவைக் குறை</button>
               <div id="ft-comp-result" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs font-bold text-emerald-900" id="ft-comp-info"></div>
-                <a id="ft-comp-dl" download="compressed-vps.jpg" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl transition">⬇ Download JPG</a>
+                <a id="ft-comp-dl" download="compressed-vps.jpg" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl transition" data-ta="⬇ பதிவிறக்கம் (JPG)" data-en="⬇ Download JPG">⬇ பதிவிறக்கம் (JPG)</a>
               </div>
             </div>
 
@@ -1133,30 +1231,30 @@
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shrink-0">🪪</div>
                 <div>
-                  <h4 class="font-black text-brand-900 text-sm sm:text-base">A4 Passport Photo Sheet Maker</h4>
-                  <p class="text-xs text-slate-500">ஒரு போட்டோவை A4 ஷீட்டில் 8 / 12 / 16 காப்பிகளாக மாற்ற</p>
+                  <h4 class="font-black text-brand-900 text-sm sm:text-base" data-ta="A4 பாஸ்போர்ட் போட்டோ ஷீட் தயாரிப்பான்" data-en="A4 Passport Photo Sheet Maker">A4 பாஸ்போர்ட் போட்டோ ஷீட் தயாரிப்பான்</h4>
+                  <p class="text-xs text-slate-500" data-ta="ஒரு போட்டோவை A4 ஷீட்டில் 8 / 12 / 16 காப்பிகளாக மாற்ற" data-en="Arrange 8, 12, or 16 passport photos on a printable A4 sheet">ஒரு போட்டோவை A4 ஷீட்டில் 8 / 12 / 16 காப்பிகளாக மாற்ற</p>
                 </div>
               </div>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Passport Photo தேர்ந்தெடுக்கவும்</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="பாஸ்போர்ட் போட்டோவைத் தேர்ந்தெடுக்கவும்" data-en="Select Passport Photo">பாஸ்போர்ட் போட்டோவைத் தேர்ந்தெடுக்கவும்</label>
                   <input type="file" id="ft-pp-file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-bold" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">எத்தனை காப்பிகள்? (Copies)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="எத்தனை காப்பிகள்?" data-en="Number of Copies">எத்தனை காப்பிகள்?</label>
                   <select id="ft-pp-count" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                    <option value="8">8 Photos (4×2 Row)</option>
-                    <option value="12" selected>12 Photos (4×3 Grid)</option>
-                    <option value="16">16 Photos (4×4 Grid)</option>
+                    <option value="8" data-ta="8 போட்டோக்கள் (4×2)" data-en="8 Photos (4×2 Row)">8 போட்டோக்கள் (4×2)</option>
+                    <option value="12" selected data-ta="12 போட்டோக்கள் (4×3)" data-en="12 Photos (4×3 Grid)">12 போட்டோக்கள் (4×3)</option>
+                    <option value="16" data-ta="16 போட்டோக்கள் (4×4)" data-en="16 Photos (4×4 Grid)">16 போட்டோக்கள் (4×4)</option>
                   </select>
                 </div>
               </div>
-              <button type="button" onclick="generatePassportSheet()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-3 rounded-xl shadow-sm transition">🖨️ Generate A4 Photo Sheet</button>
+              <button type="button" onclick="generatePassportSheet()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-3 rounded-xl shadow-sm transition" data-ta="🖨️ A4 ஷீட் உருவாக்கு" data-en="🖨️ Generate A4 Photo Sheet">🖨️ A4 ஷீட் உருவாக்கு</button>
               <div id="ft-pp-result" class="hidden space-y-2.5">
                 <canvas id="ft-pp-canvas" class="w-full max-h-48 object-contain rounded-xl border border-slate-300 bg-white"></canvas>
                 <div class="flex gap-2">
-                  <a id="ft-pp-dl" download="VPS-A4-Passport-Sheet.png" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl transition">⬇ Download A4 PNG</a>
-                  <button type="button" onclick="navigateTo('printorder')" class="flex-1 bg-brand-900 text-gold-300 font-extrabold text-xs py-2.5 rounded-xl transition">🖨️ Order Print</button>
+                  <a id="ft-pp-dl" download="VPS-A4-Passport-Sheet.png" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl transition" data-ta="⬇ A4 படம் பதிவிறக்கம்" data-en="⬇ Download A4 PNG">⬇ A4 படம் பதிவிறக்கம்</a>
+                  <button type="button" onclick="navigateTo('printorder')" class="flex-1 bg-brand-900 text-gold-300 font-extrabold text-xs py-2.5 rounded-xl transition" data-ta="🖨️ பிரிண்ட் ஆர்டர்" data-en="🖨️ Order Print">🖨️ பிரிண்ட் ஆர்டர்</button>
                 </div>
               </div>
             </div>
@@ -1166,21 +1264,21 @@
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl gold-gradient text-brand-950 flex items-center justify-center text-xl shrink-0">🎂</div>
                 <div>
-                  <h4 class="font-black text-brand-900 text-sm sm:text-base">TNPSC / RRB / JEE Age & Eligibility Calculator</h4>
-                  <p class="text-xs text-slate-500">அரசுத் தேர்வுகளுக்கான துல்லியமான வயது கணக்கீடு</p>
+                  <h4 class="font-black text-brand-900 text-sm sm:text-base" data-ta="TNPSC / RRB / JEE வயது கணிப்பான்" data-en="TNPSC / RRB / JEE Age Calculator">TNPSC / RRB / JEE வயது கணிப்பான்</h4>
+                  <p class="text-xs text-slate-500" data-ta="அரசுத் தேர்வுகளுக்கான துல்லியமான வயது கணக்கீடு" data-en="Calculate exact age and eligibility for government exams">அரசுத் தேர்வுகளுக்கான துல்லியமான வயது கணக்கீடு</p>
                 </div>
               </div>
               <div class="grid sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">பிறந்த தேதி (Date of Birth)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="பிறந்த தேதி" data-en="Date of Birth">பிறந்த தேதி</label>
                   <input type="date" id="ft-age-dob" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">கணக்கிடும் தேதி (As on Date)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="கணக்கிடும் தேதி" data-en="As on Date">கணக்கிடும் தேதி</label>
                   <input type="date" id="ft-age-asof" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50" />
                 </div>
               </div>
-              <button type="button" onclick="calculateExamAge()" class="w-full gold-gradient text-brand-950 font-black text-xs py-3 rounded-xl shadow-gold-glow transition">🧮 Calculate Exact Age</button>
+              <button type="button" onclick="calculateExamAge()" class="w-full gold-gradient text-brand-950 font-black text-xs py-3 rounded-xl shadow-gold-glow transition" data-ta="🧮 வயதைக் கணக்கிடு" data-en="🧮 Calculate Exact Age">🧮 வயதைக் கணக்கிடு</button>
               <div id="ft-age-result" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs space-y-1"></div>
             </div>
 
@@ -1189,20 +1287,20 @@
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl shrink-0">📑</div>
                 <div>
-                  <h4 class="font-black text-brand-900 text-sm sm:text-base">PDF Merger & Page Extractor (Browser Tool)</h4>
-                  <p class="text-xs text-slate-500">பல PDF-களை ஒன்றாக இணைக்க அல்லது குறிப்பிட்ட பக்கங்களைப் பிரிக்க</p>
+                  <h4 class="font-black text-brand-900 text-sm sm:text-base" data-ta="PDF இணைப்பான் & பிரிப்பான்" data-en="PDF Merger & Page Splitter">PDF இணைப்பான் & பிரிப்பான்</h4>
+                  <p class="text-xs text-slate-500" data-ta="பல PDF-களை ஒன்றாக இணைக்க அல்லது குறிப்பிட்ட பக்கங்களைப் பிரிக்க" data-en="Merge multiple PDFs into one or extract specific pages">பல PDF-களை ஒன்றாக இணைக்க அல்லது குறிப்பிட்ட பக்கங்களைப் பிரிக்க</p>
                 </div>
               </div>
               <div class="space-y-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-700 mb-1">PDF கோப்புகளைத் தேர்ந்தெடுக்கவும் (1 or More PDFs)</label>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1" data-ta="PDF கோப்புகளைத் தேர்ந்தெடுக்கவும்" data-en="Select PDF File(s)">PDF கோப்புகளைத் தேர்ந்தெடுக்கவும்</label>
                   <input type="file" id="ft-pdf-files" accept=".pdf,application/pdf" multiple class="w-full text-xs border border-slate-300 rounded-xl p-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-rose-50 file:text-rose-700 file:font-bold" />
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="mergeSelectedPdfs()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-sm transition">🔗 Merge All PDFs</button>
+                  <button type="button" onclick="mergeSelectedPdfs()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-sm transition" data-ta="🔗 PDF இணை" data-en="🔗 Merge All PDFs">🔗 PDF இணை</button>
                   <div class="flex gap-1.5">
-                    <input type="text" id="ft-pdf-range" placeholder="Pages e.g. 1-2" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-                    <button type="button" onclick="splitFirstPdf()" class="bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-xs px-3 rounded-xl transition shrink-0">✂️ Split</button>
+                    <input type="text" id="ft-pdf-range" data-ta-ph="பக்கங்கள் உதா: 1-2" data-en-ph="Pages e.g. 1-2" placeholder="பக்கங்கள் உதா: 1-2" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+                    <button type="button" onclick="splitFirstPdf()" class="bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-xs px-3 rounded-xl transition shrink-0" data-ta="✂️ பிரி" data-en="✂️ Split">✂️ பிரி</button>
                   </div>
                 </div>
                 <div id="ft-pdf-status" class="hidden text-xs font-bold text-center p-2.5 rounded-xl"></div>
@@ -1220,21 +1318,21 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full">🔍 LIVE STATUS TRACKER</span>
-            <h2 class="text-xl sm:text-3xl font-black mt-2">ஆர்டர் & விண்ணப்ப நிலை அறிய (Track Order)</h2>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1">உங்கள் Request / Token ID அல்லது 10 இலக்க மொபைல் எண்ணை உள்ளிட்டு தற்போதைய நிலையை உடனே பார்க்கலாம்.</p>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full" data-ta="🔍 நேரலை நிலை அறிதல்" data-en="🔍 LIVE STATUS TRACKER">🔍 நேரலை நிலை அறிதல்</span>
+            <h2 class="text-xl sm:text-3xl font-black mt-2" data-ta="ஆர்டர் & விண்ணப்ப நிலை அறிய" data-en="Track Order & Application Status">ஆர்டர் & விண்ணப்ப நிலை அறிய</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1" data-ta="உங்கள் டோக்கன் எண் அல்லது 10 இலக்க மொபைல் எண்ணை உள்ளிட்டு தற்போதைய நிலையை உடனே பார்க்கலாம்." data-en="Enter your Token / Request ID or 10-digit mobile number to check real-time status.">உங்கள் டோக்கன் எண் அல்லது 10 இலக்க மொபைல் எண்ணை உள்ளிட்டு தற்போதைய நிலையை உடனே பார்க்கலாம்.</p>
           </div>
-          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">🏠 முகப்புக்குத் திரும்ப</button>
+          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition" data-ta="🏠 முகப்புக்குத் திரும்ப" data-en="🏠 Back to Home">🏠 முகப்புக்குத் திரும்ப</button>
         </div>
       </section>
 
       <section class="py-8 max-w-4xl mx-auto px-3 sm:px-6 space-y-6">
         <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-premium space-y-4">
           <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" id="track-query-input" onkeydown="if(event.key==='Enter') runPublicOrderTracker()" placeholder="🔍 Request ID (உதா: VPS-123456) அல்லது 10 இலக்க மொபைல் எண்..." class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-brand-200 text-sm font-bold focus:border-brand-600 focus:outline-none" />
-            <button type="button" id="track-search-btn" onclick="runPublicOrderTracker()" class="bg-brand-600 hover:bg-brand-700 text-white font-black text-sm px-7 py-3.5 rounded-2xl shadow-blue-glow transition shrink-0">🔍 நிலை அறிய (Track)</button>
+            <input type="text" id="track-query-input" onkeydown="if(event.key==='Enter') runPublicOrderTracker()" data-ta-ph="🔍 டோக்கன் எண் (உதா: VPS-123456) அல்லது 10 இலக்க மொபைல் எண்..." data-en-ph="🔍 Enter Request/Token ID (e.g. VPS-123456) or 10-digit Mobile..." placeholder="🔍 டோக்கன் எண் (உதா: VPS-123456) அல்லது 10 இலக்க மொபைல் எண்..." class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-brand-200 text-sm font-bold focus:border-brand-600 focus:outline-none" />
+            <button type="button" id="track-search-btn" onclick="runPublicOrderTracker()" class="bg-brand-600 hover:bg-brand-700 text-white font-black text-sm px-7 py-3.5 rounded-2xl shadow-blue-glow transition shrink-0" data-ta="🔍 நிலை அறிய" data-en="🔍 Track Status">🔍 நிலை அறிய</button>
           </div>
-          <p class="text-[11px] text-slate-500 font-semibold">💡 Login செய்யாமலேயே உங்கள் PAN, பட்டா, இ-சேவை, Online Print அல்லது Slot Booking நிலையைப் பார்க்கலாம்.</p>
+          <p class="text-[11px] text-slate-500 font-semibold" data-ta="💡 உள்நுழையாமலேயே உங்கள் பான், பட்டா, இ-சேவை, ஆன்லைன் பிரிண்ட் அல்லது நேர முன்பதிவு நிலையைப் பார்க்கலாம்." data-en="💡 Check your PAN, Patta, e-Sevai, Online Print, or Slot Booking status without logging in.">💡 உள்நுழையாமலேயே உங்கள் பான், பட்டா, இ-சேவை, ஆன்லைன் பிரிண்ட் அல்லது நேர முன்பதிவு நிலையைப் பார்க்கலாம்.</p>
         </div>
 
         <div id="track-results-container" class="space-y-4"></div>
@@ -1248,11 +1346,11 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full">🖨️ ONLINE PRINT & XEROX</span>
-            <h2 class="text-xl sm:text-3xl font-black mt-2">வீட்டிலிருந்தே Print / Xerox ஆர்டர் செய்யுங்கள்</h2>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1">PDF / போட்டோ Upload செய்து, UPI மூலம் கட்டணம் செலுத்தி, கடையில் காத்திருக்காமல் உடனே பெற்றுக்கொள்ளலாம்!</p>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full" data-ta="🖨️ ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ்" data-en="🖨️ ONLINE PRINT & XEROX">🖨️ ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ்</span>
+            <h2 class="text-xl sm:text-3xl font-black mt-2" data-ta="வீட்டிலிருந்தே பிரிண்ட் & ஜெராக்ஸ் ஆர்டர் செய்யுங்கள்" data-en="Order Print & Xerox Online from Home">வீட்டிலிருந்தே பிரிண்ட் & ஜெராக்ஸ் ஆர்டர் செய்யுங்கள்</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1" data-ta="PDF / படத்தைப் பதிவேற்றி, UPI மூலம் கட்டணம் செலுத்தி, கடையில் காத்திருக்காமல் உடனே பெற்றுக்கொள்ளலாம்!" data-en="Upload your PDF or image, pay via UPI QR, and pick up your prints without waiting!">PDF / படத்தைப் பதிவேற்றி, UPI மூலம் கட்டணம் செலுத்தி, கடையில் காத்திருக்காமல் உடனே பெற்றுக்கொள்ளலாம்!</p>
           </div>
-          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">🏠 முகப்புக்குத் திரும்ப</button>
+          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition" data-ta="🏠 முகப்புக்குத் திரும்ப" data-en="🏠 Back to Home">🏠 முகப்புக்குத் திரும்ப</button>
         </div>
       </section>
 
@@ -1260,83 +1358,83 @@
         <div class="grid lg:grid-cols-12 gap-6 items-start">
           <!-- Left Form (7 cols) -->
           <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-premium space-y-4">
-            <h3 class="text-base sm:text-lg font-black text-brand-900 border-b border-slate-100 pb-3">📂 பிரிண்ட் விவரங்கள் (Print Details)</h3>
+            <h3 class="text-base sm:text-lg font-black text-brand-900 border-b border-slate-100 pb-3" data-ta="📂 பிரிண்ட் விவரங்கள்" data-en="📂 Print Details">📂 பிரிண்ட் விவரங்கள்</h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">உங்கள் பெயர் *</label>
-                <input type="text" id="po-name" placeholder="பெயர்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="உங்கள் பெயர் *" data-en="Your Name *">உங்கள் பெயர் *</label>
+                <input type="text" id="po-name" data-ta-ph="உங்கள் பெயர்" data-en-ph="Enter your name" placeholder="உங்கள் பெயர்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">மொபைல் எண் (WhatsApp) *</label>
-                <input type="tel" id="po-phone" maxlength="10" placeholder="10 இலக்க எண்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="மொபைல் எண் *" data-en="Mobile Number (WhatsApp) *">மொபைல் எண் *</label>
+                <input type="tel" id="po-phone" maxlength="10" data-ta-ph="10 இலக்க மொபைல் எண்" data-en-ph="10-digit mobile number" placeholder="10 இலக்க மொபைல் எண்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">PDF / Image கோப்பை Upload செய்யவும் *</label>
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="PDF / படக் கோப்பைப் பதிவேற்றவும் *" data-en="Upload PDF / Image File *">PDF / படக் கோப்பைப் பதிவேற்றவும் *</label>
               <input type="file" id="po-file" accept=".pdf,image/*" onchange="updatePrintOrderCalc()" class="w-full text-xs text-slate-700 border-2 border-dashed border-brand-300 bg-brand-50/30 rounded-2xl p-3 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-brand-600 file:text-white file:font-extrabold" />
             </div>
 
             <div class="grid sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">பிரிண்ட் வகை</label>
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="பிரிண்ட் வகை" data-en="Print Type">பிரிண்ட் வகை</label>
                 <select id="po-color" onchange="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                  <option value="2">B&W (₹2 / page)</option>
-                  <option value="10">Colour (₹10 / page)</option>
+                  <option value="2" data-ta="கருப்பு & வெள்ளை (₹2 / பக்கம்)" data-en="B&W (₹2 / page)">கருப்பு & வெள்ளை (₹2 / பக்கம்)</option>
+                  <option value="10" data-ta="கலர் பிரிண்ட் (₹10 / பக்கம்)" data-en="Colour (₹10 / page)">கலர் பிரிண்ட் (₹10 / பக்கம்)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">மொத்த பக்கங்கள் (Pages)</label>
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="மொத்த பக்கங்கள்" data-en="Total Pages">மொத்த பக்கங்கள்</label>
                 <input type="number" id="po-pages" min="1" value="1" oninput="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">காப்பிகள் (Copies)</label>
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="காப்பிகள்" data-en="Copies">காப்பிகள்</label>
                 <input type="number" id="po-copies" min="1" value="1" oninput="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">பக்க அமைப்பு (Sides)</label>
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="பக்க அமைப்பு" data-en="Print Sides">பக்க அமைப்பு</label>
                 <select id="po-sides" onchange="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                  <option value="Single Side">Single Side (ஒரு பக்கம்)</option>
-                  <option value="Double Side">Double Side (இரு பக்கம்)</option>
+                  <option value="Single Side" data-ta="ஒரு பக்கம்" data-en="Single Side">ஒரு பக்கம்</option>
+                  <option value="Double Side" data-ta="இரு பக்கம்" data-en="Double Side">இரு பக்கம்</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-brand-900 mb-1">கூடுதல் சேவை (Finishing)</label>
+                <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="கூடுதல் சேவை" data-en="Finishing Option">கூடுதல் சேவை</label>
                 <select id="po-finish" onchange="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                  <option value="0">ஏதுமில்லை (None - ₹0)</option>
-                  <option value="20">Lamination (+₹20)</option>
-                  <option value="35">Spiral Binding (+₹35)</option>
-                  <option value="55">Lamination + Spiral (+₹55)</option>
+                  <option value="0" data-ta="ஏதுமில்லை (₹0)" data-en="None (₹0)">ஏதுமில்லை (₹0)</option>
+                  <option value="20" data-ta="லேமினேஷன் (+₹20)" data-en="Lamination (+₹20)">லேமினேஷன் (+₹20)</option>
+                  <option value="35" data-ta="ஸ்பைரல் பைண்டிங் (+₹35)" data-en="Spiral Binding (+₹35)">ஸ்பைரல் பைண்டிங் (+₹35)</option>
+                  <option value="55" data-ta="லேமினேஷன் + ஸ்பைரல் (+₹55)" data-en="Lamination + Spiral (+₹55)">லேமினேஷன் + ஸ்பைரல் (+₹55)</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">UPI UTR எண் (பணம் செலுத்தியிருந்தால்) / குறிப்பு</label>
-              <input type="text" id="po-utr" placeholder="UTR எண் அல்லது 'கடையில் செலுத்துகிறேன்'" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:border-brand-600 focus:outline-none" />
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="UPI UTR எண் / குறிப்பு" data-en="UPI UTR Reference / Note">UPI UTR எண் / குறிப்பு</label>
+              <input type="text" id="po-utr" data-ta-ph="UTR எண் அல்லது 'கடையில் செலுத்துகிறேன்'" data-en-ph="UTR number or 'Pay at shop'" placeholder="UTR எண் அல்லது 'கடையில் செலுத்துகிறேன்'" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:border-brand-600 focus:outline-none" />
             </div>
 
-            <button type="button" id="po-submit-btn" onclick="submitOnlinePrintOrder()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-black py-3.5 px-5 rounded-2xl shadow-blue-glow transition text-sm">🚀 Print ஆர்டர் சமர்ப்பி (Submit Print Order)</button>
+            <button type="button" id="po-submit-btn" onclick="submitOnlinePrintOrder()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-black py-3.5 px-5 rounded-2xl shadow-blue-glow transition text-sm" data-ta="🚀 பிரிண்ட் ஆர்டர் சமர்ப்பி" data-en="🚀 Submit Print Order">🚀 பிரிண்ட் ஆர்டர் சமர்ப்பி</button>
             <div id="po-status-box" class="hidden p-4 rounded-2xl text-xs font-bold text-center"></div>
           </div>
 
           <!-- Right Dynamic UPI QR Summary (5 cols) -->
           <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-gold-400/70 p-5 sm:p-6 shadow-premium space-y-4 text-center">
-            <span class="gold-gradient text-brand-950 text-[10px] font-black px-3 py-1 rounded-full uppercase">💳 INSTANT UPI PAYMENT</span>
+            <span class="gold-gradient text-brand-950 text-[10px] font-black px-3 py-1 rounded-full uppercase" data-ta="💳 உடனடி UPI கட்டணம்" data-en="💳 INSTANT UPI PAYMENT">💳 உடனடி UPI கட்டணம்</span>
             <div>
-              <p class="text-xs font-bold text-slate-500">மொத்த கட்டணம் (Estimated Total)</p>
+              <p class="text-xs font-bold text-slate-500" data-ta="மொத்த கட்டணம்" data-en="Estimated Total">மொத்த கட்டணம்</p>
               <p id="po-total-display" class="text-4xl font-black text-brand-900 mt-1">₹2</p>
-              <p id="po-breakdown" class="text-[11px] font-semibold text-slate-500 mt-1">1 page × 1 copy × ₹2 + ₹0 finishing</p>
+              <p id="po-breakdown" class="text-[11px] font-semibold text-slate-500 mt-1">1 பக்கம் × 1 காப்பி × ₹2 + ₹0</p>
             </div>
             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 inline-block">
               <img id="po-dynamic-qr" src="" alt="Dynamic UPI QR" class="w-44 h-44 mx-auto rounded-xl bg-white p-1 border border-slate-200 shadow-sm" />
               <p class="text-xs font-black text-brand-900 mt-2">VPS COMPUTERS</p>
               <p class="text-[11px] font-bold text-emerald-700">UPI ID: vpscomputers@ybl</p>
             </div>
-            <p class="text-[11px] text-slate-500 leading-relaxed">GPay / PhonePe / Paytm மூலம் இந்த QR Code-ஐ ஸ்கேன் செய்தால் சரியான தொகை தானாக வரும். கடைக்கு வந்து நேரில் பணம் செலுத்தவும் விருப்பம் உள்ளது.</p>
+            <p class="text-[11px] text-slate-500 leading-relaxed" data-ta="GPay / PhonePe / Paytm மூலம் இந்த QR குறியீட்டை ஸ்கேன் செய்தால் சரியான தொகை தானாக வரும். கடைக்கு வந்து நேரில் செலுத்தவும் விருப்பம் உள்ளது." data-en="Scan this QR code with GPay, PhonePe, or Paytm for exact amount payment. You can also pay at the shop.">GPay / PhonePe / Paytm மூலம் இந்த QR குறியீட்டை ஸ்கேன் செய்தால் சரியான தொகை தானாக வரும். கடைக்கு வந்து நேரில் செலுத்தவும் விருப்பம் உள்ளது.</p>
           </div>
         </div>
       </section>
@@ -1349,11 +1447,11 @@
       <section class="hero-gradient text-white py-7 border-b border-gold-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full">📅 15-MIN APPOINTMENT</span>
-            <h2 class="text-xl sm:text-3xl font-black mt-2">இ-சேவை நேர முன்பதிவு (e-Sevai Slot Booking)</h2>
-            <p class="text-slate-300 text-xs sm:text-sm mt-1">கூட்ட நெரிசலில் காத்திருக்காமல், உங்களுக்கு வசதியான 15 நிமிட நேரத்தை முன்பதிவு செய்து நேரடியாக வரலாம்.</p>
+            <span class="text-[11px] font-black uppercase tracking-wider text-gold-300 bg-gold-400/15 border border-gold-400/35 px-3 py-1 rounded-full" data-ta="📅 15 நிமிட முன்பதிவு" data-en="📅 15-MIN APPOINTMENT">📅 15 நிமிட முன்பதிவு</span>
+            <h2 class="text-xl sm:text-3xl font-black mt-2" data-ta="இ-சேவை நேர முன்பதிவு" data-en="e-Sevai Time Slot Booking">இ-சேவை நேர முன்பதிவு</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1" data-ta="கூட்ட நெரிசலில் காத்திருக்காமல், உங்களுக்கு வசதியான 15 நிமிட நேரத்தை முன்பதிவு செய்து நேரடியாக வரலாம்." data-en="Skip the queue by booking a convenient 15-minute appointment slot at our shop.">கூட்ட நெரிசலில் காத்திருக்காமல், உங்களுக்கு வசதியான 15 நிமிட நேரத்தை முன்பதிவு செய்து நேரடியாக வரலாம்.</p>
           </div>
-          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">🏠 முகப்புக்குத் திரும்ப</button>
+          <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-gold-400 hover:text-brand-950 text-white border border-white/20 font-extrabold text-xs px-4 py-2.5 rounded-xl transition" data-ta="🏠 முகப்புக்குத் திரும்ப" data-en="🏠 Back to Home">🏠 முகப்புக்குத் திரும்ப</button>
         </div>
       </section>
 
@@ -1361,19 +1459,19 @@
         <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-premium space-y-5">
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">தேவையான சேவை (Select Service) *</label>
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="தேவையான சேவை *" data-en="Select Service *">தேவையான சேவை *</label>
               <select id="slot-service" onchange="updateSlotChecklist()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50">
-                <option value="pan">புதிய பான் கார்டு / திருத்தம் (PAN Card)</option>
-                <option value="patta">பட்டா / சிட்டா / FMB / EC (Land Records)</option>
-                <option value="esevai">வருமானம் / சாதி / OBC / இருப்பிட சான்றிதழ்</option>
-                <option value="msme">MSME Udyam / FSSAI / Passport</option>
-                <option value="ration">TNPDS ஸ்மார்ட் ரேஷன் கார்டு சேவை</option>
-                <option value="exam">TNPSC / TRB / RRB / JEE / TNEA விண்ணப்பம்</option>
-                <option value="printing">திருமண அழைப்பிதழ் / ஆஃப்செட் பிரிண்டிங் ஆலோசனை</option>
+                <option value="pan" data-ta="புதிய பான் கார்டு / திருத்தம்" data-en="New PAN Card / Correction">புதிய பான் கார்டு / திருத்தம்</option>
+                <option value="patta" data-ta="பட்டா / சிட்டா / FMB / EC" data-en="Patta / Chitta / FMB / EC (Land Records)">பட்டா / சிட்டா / FMB / EC</option>
+                <option value="esevai" data-ta="வருமானம் / சாதி / OBC / இருப்பிட சான்றிதழ்" data-en="Income / Community / OBC / Nativity Certificate">வருமானம் / சாதி / OBC / இருப்பிட சான்றிதழ்</option>
+                <option value="msme" data-ta="MSME / FSSAI / பாஸ்போர்ட்" data-en="MSME Udyam / FSSAI / Passport">MSME / FSSAI / பாஸ்போர்ட்</option>
+                <option value="ration" data-ta="TNPDS ஸ்மார்ட் ரேஷன் கார்டு சேவை" data-en="TNPDS Smart Ration Card Service">TNPDS ஸ்மார்ட் ரேஷன் கார்டு சேவை</option>
+                <option value="exam" data-ta="TNPSC / TRB / RRB / JEE / TNEA விண்ணப்பம்" data-en="TNPSC / TRB / RRB / JEE / TNEA Application">TNPSC / TRB / RRB / JEE / TNEA விண்ணப்பம்</option>
+                <option value="printing" data-ta="திருமண அழைப்பிதழ் / ஆஃப்செட் பிரிண்டிங்" data-en="Wedding Invitation / Offset Printing Consultation">திருமண அழைப்பிதழ் / ஆஃப்செட் பிரிண்டிங்</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">தேதி (Preferred Date) *</label>
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="தேதி *" data-en="Preferred Date *">தேதி *</label>
               <input type="date" id="slot-date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50" />
             </div>
           </div>
@@ -1381,22 +1479,22 @@
           <div id="slot-checklist-box" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950 font-semibold"></div>
 
           <div>
-            <label class="block text-xs font-extrabold text-brand-900 mb-2">15 நிமிட நேரத்தைத் தேர்ந்தெடுக்கவும் (Choose Time Slot) *</label>
+            <label class="block text-xs font-extrabold text-brand-900 mb-2" data-ta="15 நிமிட நேரத்தைத் தேர்ந்தெடுக்கவும் *" data-en="Choose a 15-Minute Time Slot *">15 நிமிட நேரத்தைத் தேர்ந்தெடுக்கவும் *</label>
             <div id="slot-time-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2"></div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
             <div>
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">உங்கள் பெயர் *</label>
-              <input type="text" id="slot-name" placeholder="பெயர்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="உங்கள் பெயர் *" data-en="Your Name *">உங்கள் பெயர் *</label>
+              <input type="text" id="slot-name" data-ta-ph="உங்கள் பெயர்" data-en-ph="Enter your name" placeholder="உங்கள் பெயர்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-extrabold text-brand-900 mb-1">மொபைல் எண் *</label>
-              <input type="tel" id="slot-phone" maxlength="10" placeholder="10 இலக்க மொபைல் எண்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+              <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="மொபைல் எண் *" data-en="Mobile Number *">மொபைல் எண் *</label>
+              <input type="tel" id="slot-phone" maxlength="10" data-ta-ph="10 இலக்க மொபைல் எண்" data-en-ph="10-digit mobile number" placeholder="10 இலக்க மொபைல் எண்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
             </div>
           </div>
 
-          <button type="button" id="slot-submit-btn" onclick="submitSlotBooking()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 px-5 rounded-2xl shadow-lg transition text-sm">✅ Slot முன்பதிவு செய் (Confirm Appointment)</button>
+          <button type="button" id="slot-submit-btn" onclick="submitSlotBooking()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3.5 px-5 rounded-2xl shadow-lg transition text-sm" data-ta="✅ நேரத்தை முன்பதிவு செய்" data-en="✅ Confirm Appointment Slot">✅ நேரத்தை முன்பதிவு செய்</button>
           <div id="slot-status-box" class="hidden p-4 rounded-2xl text-xs font-bold text-center"></div>
         </div>
       </section>
@@ -1410,24 +1508,25 @@
         <img id="footer-logo-img" src="logo.png" alt="VPS Logo" class="w-10 h-10 rounded-xl object-contain bg-white p-0.5 ring-2 ring-gold-400/50 shrink-0" onerror="handleFooterLogoError(this)" />
         <div id="footer-fallback-logo" style="display: none;" class="w-10 h-10 rounded-xl gold-gradient text-brand-950 font-black items-center justify-center shrink-0">VPS</div>
         <div>
-          <span id="footer-shop-name" class="text-white font-black block text-sm tracking-tight">VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ்</span>
-          <span id="footer-shop-loc" class="text-[11px] text-slate-400 block mt-0.5">3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213</span>
+          <span id="footer-shop-name" class="text-white font-black block text-sm tracking-tight" data-ta="VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ்" data-en="VPS Computers & Printers">VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ்</span>
+          <span id="footer-shop-loc" class="text-[11px] text-slate-400 block mt-0.5" data-ta="3/131, இந்திரா நகர், வடகரை ஆத்தூர், பரமத்திவேலூர், நாமக்கல் - 637213" data-en="3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk, Namakkal - 637213">3/131, இந்திரா நகர், வடகரை ஆத்தூர், பரமத்திவேலூர், நாமக்கல் - 637213</span>
         </div>
       </div>
 
       <div class="flex flex-wrap justify-center lg:justify-end gap-x-2.5 gap-y-1.5 font-bold text-slate-300">
-        <button onclick="navigateTo('home')" class="hover:text-gold-300 transition">முகப்பு</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('esevai')" class="hover:text-gold-300 transition">இ-சேவை</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('tnpsc')" class="hover:text-gold-300 transition">TNPSC/TRB/RRB/JEE</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('sabarimala')" class="hover:text-gold-300 transition">சபரிமலை Q</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('astro')" class="hover:text-gold-300 transition">ஜோதிடம் (Astro)</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('ttd')" class="hover:text-gold-300 transition">திருப்பதி TTD</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('idcards')" class="hover:text-gold-300 transition">பான் கார்டு</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('tickets')" class="hover:text-gold-300 transition">டிக்கெட்</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('msme')" class="hover:text-gold-300 transition">MSME</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('printing')" class="hover:text-gold-300 transition">திருமண அழைப்பிதழ்</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('tools')" class="text-gold-300 hover:text-gold-400 font-extrabold transition">🧰 Smart Tools</button> <span class="text-slate-600">•</span>
-        <button onclick="navigateTo('contact')" class="hover:text-gold-300 transition">தொடர்புக்கு</button>
+        <button onclick="navigateTo('home')" class="hover:text-gold-300 transition" data-ta="முகப்பு" data-en="Home">முகப்பு</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('esevai')" class="hover:text-gold-300 transition" data-ta="இ-சேவை" data-en="e-Sevai">இ-சேவை</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('tnpsc')" class="hover:text-gold-300 transition" data-ta="TNPSC/TRB/RRB/JEE" data-en="TNPSC/TRB/RRB/JEE">TNPSC/TRB/RRB/JEE</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('sabarimala')" class="hover:text-gold-300 transition" data-ta="சபரிமலை" data-en="Sabarimala">சபரிமலை</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('astro')" class="hover:text-gold-300 transition" data-ta="ஜோதிடம்" data-en="Astrology">ஜோதிடம்</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('ttd')" class="hover:text-gold-300 transition" data-ta="திருப்பதி TTD" data-en="Tirupati TTD">திருப்பதி TTD</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('idcards')" class="hover:text-gold-300 transition" data-ta="பான் கார்டு" data-en="PAN Card">பான் கார்டு</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('tickets')" class="hover:text-gold-300 transition" data-ta="டிக்கெட்" data-en="Tickets">டிக்கெட்</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('msme')" class="hover:text-gold-300 transition" data-ta="MSME" data-en="MSME">MSME</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('printing')" class="hover:text-gold-300 transition" data-ta="திருமண அழைப்பிதழ்" data-en="Wedding Cards">திருமண அழைப்பிதழ்</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('track')" class="hover:text-gold-300 transition" data-ta="ஆர்டர் நிலை" data-en="Track Order">ஆர்டர் நிலை</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('tools')" class="text-gold-300 hover:text-gold-400 font-extrabold transition" data-ta="🧰 கருவிகள்" data-en="🧰 Smart Tools">🧰 கருவிகள்</button> <span class="text-slate-600">•</span>
+        <button onclick="navigateTo('contact')" class="hover:text-gold-300 transition" data-ta="தொடர்புக்கு" data-en="Contact">தொடர்புக்கு</button>
       </div>
     </div>
   </footer>
@@ -1437,19 +1536,19 @@
     <div class="grid grid-cols-4 gap-1.5 text-[10px] font-extrabold text-center">
       <button type="button" onclick="navigateTo('home')" class="flex flex-col items-center justify-center py-1 rounded-xl text-slate-200 hover:bg-white/10 transition">
         <span class="text-base leading-none mb-0.5">🏠</span>
-        <span>முகப்பு</span>
+        <span data-ta="முகப்பு" data-en="Home">முகப்பு</span>
       </button>
       <button type="button" onclick="toggleTabMenu()" class="flex flex-col items-center justify-center py-1 rounded-xl text-gold-300 hover:bg-white/10 transition">
         <span class="text-base leading-none mb-0.5">📋</span>
-        <span>சேவைகள்</span>
+        <span data-ta="சேவைகள்" data-en="Services">சேவைகள்</span>
       </button>
       <a href="tel:+919843991974" class="flex flex-col items-center justify-center py-1 rounded-xl text-sky-300 hover:bg-white/10 transition">
         <span class="text-base leading-none mb-0.5">📞</span>
-        <span>Call</span>
+        <span data-ta="அழைப்பு" data-en="Call">அழைப்பு</span>
       </a>
       <a href="https://wa.me/919843991974?text=%E0%AE%B5%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D%20VPS%20Computers%2C%20%E0%AE%8E%E0%AE%A9%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%20%E0%AE%92%E0%AE%B0%E0%AF%81%20%E0%AE%9A%E0%AF%87%E0%AE%B5%E0%AF%88%20%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AF%88%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%81%E0%AE%95%E0%AE%BF%E0%AE%B1%E0%AE%A4%E0%AF%81." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center py-1 rounded-xl bg-emerald-600/90 text-white shadow-sm">
         <span class="text-base leading-none mb-0.5">💬</span>
-        <span>WhatsApp</span>
+        <span data-ta="வாட்ஸ்அப்" data-en="WhatsApp">வாட்ஸ்அப்</span>
       </a>
     </div>
   </nav>
@@ -1465,9 +1564,9 @@
         <div class="flex items-center gap-3">
           <div id="modal-icon" class="w-12 h-12 rounded-2xl bg-brand-900 text-gold-300 flex items-center justify-center text-2xl shrink-0 shadow-sm">📄</div>
           <div>
-            <span id="modal-badge" class="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-full">தேவையான ஆவணங்கள்</span>
+            <span id="modal-badge" class="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-full" data-ta="தேவையான ஆவணங்கள்" data-en="REQUIRED DOCUMENTS">தேவையான ஆவணங்கள்</span>
             <h3 id="modal-title-ta" class="text-base sm:text-lg font-black text-brand-900 mt-1"></h3>
-            <p id="modal-title-en" class="text-xs font-semibold text-slate-500"></p>
+            <p id="modal-title-en" class="hidden text-xs font-semibold text-slate-500"></p>
           </div>
         </div>
         <button onclick="closeDocModal()" class="text-slate-400 hover:text-brand-900 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition font-bold">✕</button>
@@ -1475,20 +1574,20 @@
 
       <div class="py-4 overflow-y-auto space-y-3.5 flex-1">
         <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70 leading-relaxed"></p>
-        <h4 id="modal-list-heading" class="text-xs font-black uppercase tracking-wider text-brand-800">கொண்டு வர வேண்டிய சான்றுகள் (Checklist):</h4>
+        <h4 id="modal-list-heading" class="text-xs font-black uppercase tracking-wider text-brand-800" data-ta="கொண்டு வர வேண்டிய சான்றுகள்:" data-en="Required Documents Checklist:">கொண்டு வர வேண்டிய சான்றுகள்:</h4>
         <ul id="modal-doc-list" class="space-y-2 text-xs sm:text-sm text-slate-800 font-semibold"></ul>
         <div class="bg-amber-50 border border-amber-200/90 rounded-2xl p-3 text-xs text-amber-950 flex items-center justify-between">
-          <span class="font-extrabold">⏱️ கால அளவு:</span>
+          <span class="font-extrabold" data-ta="⏱️ கால அளவு:" data-en="⏱️ Processing Time:">⏱️ கால அளவு:</span>
           <span id="modal-time" class="font-black bg-amber-200/80 px-2.5 py-0.5 rounded-lg text-brand-950"></span>
         </div>
       </div>
 
       <div class="pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-        <button onclick="copyDocList()" id="copy-doc-btn" class="text-xs font-extrabold text-brand-900 bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-xl transition">
-          📋 நகலெடு (Copy)
+        <button onclick="copyDocList()" id="copy-doc-btn" class="text-xs font-extrabold text-brand-900 bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-xl transition" data-ta="📋 நகலெடு" data-en="📋 Copy List">
+          📋 நகலெடு
         </button>
-        <button id="modal-apply-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition">
-          📤 இப்போதே விண்ணப்பிக்க (Upload / WhatsApp)
+        <button id="modal-apply-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition" data-ta="📤 இப்போதே விண்ணப்பிக்க" data-en="📤 Apply Now">
+          📤 இப்போதே விண்ணப்பிக்க
         </button>
       </div>
     </div>
@@ -1680,7 +1779,7 @@
       </div>
       <div class="p-4 flex justify-between items-center gap-3 bg-white">
         <span id="img-modal-code" class="text-xs font-extrabold text-slate-600"></span>
-        <button id="img-modal-order-btn" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow transition">
+        <button id="img-modal-order-btn" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow transition" data-ta="💬 இந்த மாடல் ஆர்டர் செய்ய" data-en="💬 Order This Model">
           💬 இந்த மாடல் ஆர்டர் செய்ய
         </button>
       </div>
@@ -1696,42 +1795,42 @@
 
       <div class="flex justify-between items-start border-b border-slate-100 pb-3.5 mb-4 pt-1">
         <div>
-          <span class="text-[10px] font-black text-gold-300 uppercase bg-brand-900 px-3 py-0.5 rounded-full">CUSTOMER ACCOUNT</span>
-          <h3 id="auth-title" class="text-lg font-black text-brand-900 mt-1.5">Login / உள்நுழை</h3>
+          <span class="text-[10px] font-black text-gold-300 uppercase bg-brand-900 px-3 py-0.5 rounded-full" data-ta="வாடிக்கையாளர் கணக்கு" data-en="CUSTOMER ACCOUNT">வாடிக்கையாளர் கணக்கு</span>
+          <h3 id="auth-title" class="text-lg font-black text-brand-900 mt-1.5" data-ta="உள்நுழை" data-en="Login">உள்நுழை</h3>
         </div>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-brand-900 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition font-bold">✕</button>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5 mb-4">
-        <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl font-extrabold text-xs border-2 border-brand-600 bg-brand-50 text-brand-800">Login / உள்நுழை</button>
-        <button id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2.5 rounded-xl font-extrabold text-xs border-2 border-slate-200 bg-slate-50 text-slate-600">Sign Up / பதிவு</button>
+        <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl font-extrabold text-xs border-2 border-brand-600 bg-brand-50 text-brand-800" data-ta="உள்நுழை" data-en="Login">உள்நுழை</button>
+        <button id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2.5 rounded-xl font-extrabold text-xs border-2 border-slate-200 bg-slate-50 text-slate-600" data-ta="பதிவு செய்" data-en="Sign Up">பதிவு செய்</button>
       </div>
 
       <div class="space-y-3.5">
         <div id="auth-name-wrap" class="hidden">
-          <label class="block text-xs font-extrabold text-brand-900 mb-1">உங்கள் பெயர் (Name) *</label>
-          <input type="text" id="auth-name" maxlength="100" placeholder="உங்கள் பெயரை உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+          <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="உங்கள் பெயர் *" data-en="Your Name *">உங்கள் பெயர் *</label>
+          <input type="text" id="auth-name" maxlength="100" data-ta-ph="உங்கள் பெயரை உள்ளிடவும்" data-en-ph="Enter your full name" placeholder="உங்கள் பெயரை உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold text-brand-900 mb-1">📱 மொபைல் எண் அல்லது மின்னஞ்சல் (Mobile Number / Email) *</label>
-          <input type="text" id="auth-email" autocomplete="username" placeholder="10 இலக்க மொபைல் எண் (அ) Email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+          <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="📱 மொபைல் எண் அல்லது மின்னஞ்சல் *" data-en="📱 Mobile Number or Email *">📱 மொபைல் எண் அல்லது மின்னஞ்சல் *</label>
+          <input type="text" id="auth-email" autocomplete="username" data-ta-ph="10 இலக்க மொபைல் எண் அல்லது மின்னஞ்சல்" data-en-ph="10-digit mobile number or email" placeholder="10 இலக்க மொபைல் எண் அல்லது மின்னஞ்சல்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-extrabold text-brand-900 mb-1">🔑 கடவுச்சொல் (Password - குறைந்தது 6 எழுத்துகள்) *</label>
-          <input type="password" id="auth-password" autocomplete="current-password" placeholder="கடவுச்சொல் (Password)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+          <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="🔑 கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்) *" data-en="🔑 Password (min. 6 characters) *">🔑 கடவுச்சொல் (குறைந்தது 6 எழுத்துகள்) *</label>
+          <input type="password" id="auth-password" autocomplete="current-password" data-ta-ph="கடவுச்சொல்" data-en-ph="Enter password" placeholder="கடவுச்சொல்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
         </div>
 
         <div id="auth-error" class="hidden p-3 rounded-xl text-xs font-bold bg-red-100 text-red-800 border border-red-300"></div>
 
-        <button id="auth-submit-btn" onclick="vpsAuthSubmit()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-black py-3 px-4 rounded-xl shadow-blue-glow transition text-sm">Login / உள்நுழை</button>
+        <button id="auth-submit-btn" onclick="vpsAuthSubmit()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-black py-3 px-4 rounded-xl shadow-blue-glow transition text-sm" data-ta="உள்நுழை" data-en="Login">உள்நுழை</button>
 
-        <div class="flex items-center gap-3 text-[11px] text-slate-400 font-bold"><div class="flex-1 h-px bg-slate-200"></div>அல்லது / OR<div class="flex-1 h-px bg-slate-200"></div></div>
+        <div class="flex items-center gap-3 text-[11px] text-slate-400 font-bold"><div class="flex-1 h-px bg-slate-200"></div><span data-ta="அல்லது" data-en="OR">அல்லது</span><div class="flex-1 h-px bg-slate-200"></div></div>
 
         <button onclick="vpsGoogleLogin()" class="w-full bg-white hover:bg-slate-50 text-brand-900 font-extrabold py-3 px-4 rounded-xl border-2 border-slate-200 hover:border-brand-300 transition text-sm flex items-center justify-center gap-2 shadow-sm">
-          <span class="font-black text-blue-600 text-base">G</span> <span>Google மூலம் உள்நுழை</span>
+          <span class="font-black text-blue-600 text-base">G</span> <span data-ta="கூகுள் மூலம் உள்நுழை" data-en="Continue with Google">கூகுள் மூலம் உள்நுழை</span>
         </button>
 
-        <button id="auth-forgot" onclick="vpsForgotPassword()" class="w-full text-xs font-bold text-brand-700 hover:underline">கடவுச்சொல் மறந்துவிட்டதா? (Forgot password)</button>
+        <button id="auth-forgot" onclick="vpsForgotPassword()" class="w-full text-xs font-bold text-brand-700 hover:underline" data-ta="கடவுச்சொல் மறந்துவிட்டதா?" data-en="Forgot password?">கடவுச்சொல் மறந்துவிட்டதா?</button>
       </div>
     </div>
   </div>
@@ -1754,7 +1853,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, collectionGroup, query, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, collectionGroup, query, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAxlRBzVua_2PMi5LKMNRTyzBBMkpnZGpc",
@@ -1859,8 +1958,9 @@
       const signup = mode === 'signup';
       $('auth-name-wrap').classList.toggle('hidden', !signup);
       $('auth-forgot').classList.toggle('hidden', signup);
-      $('auth-title').textContent = signup ? 'Sign Up / பதிவு செய்ய' : 'Login / உள்நுழை';
-      $('auth-submit-btn').textContent = signup ? 'Account உருவாக்கு / Create Account' : 'Login / உள்நுழை';
+      const isTa = L() === 'ta';
+      $('auth-title').textContent = signup ? (isTa ? 'புதிய கணக்குப் பதிவு' : 'Create Account') : (isTa ? 'உள்நுழை' : 'Login');
+      $('auth-submit-btn').textContent = signup ? (isTa ? 'கணக்கு உருவாக்கு' : 'Create Account') : (isTa ? 'உள்நுழை' : 'Login');
       $('auth-password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
       $('auth-tab-login').className = 'py-2.5 rounded-xl font-extrabold text-xs border-2 ' + (signup ? 'border-slate-200 bg-slate-50 text-slate-600' : 'border-brand-600 bg-brand-50 text-brand-800');
       $('auth-tab-signup').className = 'py-2.5 rounded-xl font-extrabold text-xs border-2 ' + (signup ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-slate-200 bg-slate-50 text-slate-600');
@@ -2005,8 +2105,9 @@
         if (a.reqId) rec.reqId = String(a.reqId).slice(0, 50);
         if (a.docs && a.docs.length) rec.docs = a.docs.slice(0, 20).map(d => String(d).slice(0, 100));
         const userDocRef = await addDoc(collection(db, 'users', currentUser.uid, 'applications'), rec);
+        const mirrorKey = rec.reqId || userDocRef.id;
         try {
-          await setDoc(doc(db, 'all_applications', userDocRef.id), { ...rec, userAppId: userDocRef.id });
+          await setDoc(doc(db, 'all_applications', mirrorKey), { ...rec, userAppId: userDocRef.id }, { merge: true });
         } catch (eMirror) {}
       } catch (e) { console.warn('application save skipped', e); }
     };
@@ -2027,8 +2128,39 @@
           box.innerHTML = '<div class="col-span-full bg-white p-6 rounded-3xl border border-slate-200 shadow-premium text-center text-sm font-bold text-slate-600">' + (ta ? 'இன்னும் விண்ணப்பங்கள் இல்லை.' : 'No applications yet.') + '</div>';
           return;
         }
-        box.innerHTML = snap.docs.map(d => {
-          const a = d.data();
+        let pubStatusMap = {};
+        try {
+          const pubSnap = await getDoc(doc(db, 'site_public', 'order_statuses'));
+          if (pubSnap.exists()) pubStatusMap = pubSnap.data() || {};
+        } catch (ePubM) {}
+        let localOv = {};
+        try { localOv = JSON.parse(localStorage.getItem('vps_status_overrides_v1') || '{}'); } catch (eOv) {}
+
+        const enrichedDocs = await Promise.all(snap.docs.map(async (d) => {
+          const a = { ...d.data() };
+          const rid = String(a.reqId || d.id || '').trim();
+          if (rid && pubStatusMap[rid]) {
+            if (pubStatusMap[rid].status) a.status = pubStatusMap[rid].status;
+            if (pubStatusMap[rid].adminNote != null && pubStatusMap[rid].adminNote !== '') a.adminNote = pubStatusMap[rid].adminNote;
+          }
+          if (db && rid) {
+            try {
+              const allD = await getDoc(doc(db, 'all_applications', rid));
+              if (allD.exists()) {
+                const ad = allD.data();
+                if (ad.status && (ad.status !== 'submitted' || !a.status)) a.status = ad.status;
+                if (ad.adminNote) a.adminNote = ad.adminNote;
+              }
+            } catch (eAllM) {}
+          }
+          if (rid && localOv[rid]) {
+            a.status = localOv[rid].status || a.status;
+            if (localOv[rid].adminNote) a.adminNote = localOv[rid].adminNote;
+          }
+          return a;
+        }));
+
+        box.innerHTML = enrichedDocs.map(a => {
           const title = ta ? (a.serviceTa || a.serviceEn) : (a.serviceEn || a.serviceTa);
           const when = a.createdAt && a.createdAt.toDate ? a.createdAt.toDate().toLocaleString('en-IN') : '';
           const sid = String(a.serviceId || '').replace(/[^A-Za-z0-9_-]/g, '');
@@ -2400,28 +2532,104 @@
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ சேமிக்கப்படுகிறது...'; }
 
       let updated = false;
-      const updatePayload = { status: newStatus, adminNote: newNote, updatedAt: serverTimestamp() };
+      const cached = allAdminAppsCache.find(x => x.id === appId) || {};
+      const cleanReqId = String(reqId || cached.reqId || appId || '').trim();
+      const targetDocId = firestoreId || cached.firestoreId || appId;
+      const nowMs = Date.now();
+      const updatePayload = {
+        status: newStatus,
+        adminNote: newNote,
+        updatedAt: serverTimestamp(),
+        updatedAtMs: nowMs
+      };
+      const richMirrorPayload = {
+        ...updatePayload,
+        reqId: cleanReqId,
+        name: cached.name || '',
+        phone: cached.phone || '',
+        serviceTa: cached.serviceTa || cached.serviceEn || 'Online Service',
+        serviceEn: cached.serviceEn || cached.serviceTa || 'Online Service',
+        details: cached.details || cached.utr || cached.notes || ''
+      };
 
-      if (typeof GOOGLE_SCRIPT_URL === 'string' && GOOGLE_SCRIPT_URL.startsWith('http') && reqId) {
+      // 1. Update Google Sheet (with no-cors fallback)
+      if (typeof GOOGLE_SCRIPT_URL === 'string' && GOOGLE_SCRIPT_URL.startsWith('http') && cleanReqId) {
         try {
           const sheetRes = await fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'updateStatus', reqId: reqId, status: newStatus, adminNote: newNote })
+            body: JSON.stringify({ action: 'updateStatus', reqId: cleanReqId, status: newStatus, adminNote: newNote })
           });
           if (sheetRes.ok) updated = true;
-        } catch (eSheetUpd) {}
+        } catch (eSheetUpd) {
+          try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'updateStatus', reqId: cleanReqId, status: newStatus, adminNote: newNote })
+            });
+            updated = true;
+          } catch (eSheetNoCors) {}
+        }
       }
 
-      const targetDocId = firestoreId || appId;
+      // 2. Update customer's private users/{uid}/applications doc
       if (db && uid) {
         try { await updateDoc(doc(db, 'users', uid, 'applications', targetDocId), updatePayload); updated = true; } catch (eUserDoc) {}
-      }
-      if (db) {
-        try { await setDoc(doc(db, 'all_applications', reqId || targetDocId), { ...updatePayload, reqId: reqId || targetDocId }, { merge: true }); updated = true; } catch (eAllDoc) {}
+        if (cleanReqId && cleanReqId !== targetDocId) {
+          try { await setDoc(doc(db, 'users', uid, 'applications', cleanReqId), updatePayload, { merge: true }); updated = true; } catch (eUserReq) {}
+        }
       }
 
-      const cached = allAdminAppsCache.find(x => x.id === appId);
+      // 3. Update all_applications under BOTH reqId and firestoreId
+      if (db) {
+        if (cleanReqId) {
+          try { await setDoc(doc(db, 'all_applications', cleanReqId), richMirrorPayload, { merge: true }); updated = true; } catch (eAllReq) {}
+        }
+        if (targetDocId && targetDocId !== cleanReqId) {
+          try { await setDoc(doc(db, 'all_applications', targetDocId), richMirrorPayload, { merge: true }); updated = true; } catch (eAllId) {}
+        }
+        // 4. Mirror into public readable site_public/order_statuses so Customer Track Order ALWAYS sees updates!
+        if (cleanReqId) {
+          try {
+            await setDoc(doc(db, 'site_public', 'order_statuses'), {
+              [cleanReqId]: {
+                reqId: cleanReqId,
+                name: cached.name || '',
+                phone: cached.phone || '',
+                serviceTa: cached.serviceTa || cached.serviceEn || 'Online Service',
+                details: cached.details || cached.utr || cached.notes || '',
+                status: newStatus,
+                adminNote: newNote,
+                updatedAtMs: nowMs
+              }
+            }, { merge: true });
+            updated = true;
+          } catch (ePubStatus) {}
+        }
+      }
+
+      // 5. Immediately update localStorage cache & overrides
+      try {
+        const ov = JSON.parse(localStorage.getItem('vps_status_overrides_v1') || '{}');
+        if (cleanReqId) {
+          ov[cleanReqId] = { status: newStatus, adminNote: newNote, updatedAtMs: nowMs };
+          localStorage.setItem('vps_status_overrides_v1', JSON.stringify(ov));
+        }
+        const pubList = JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]');
+        let changedLocal = false;
+        pubList.forEach(item => {
+          if (item.reqId && cleanReqId && String(item.reqId).toLowerCase() === cleanReqId.toLowerCase()) {
+            item.status = newStatus;
+            item.adminNote = newNote;
+            item.updatedAtMs = nowMs;
+            changedLocal = true;
+          }
+        });
+        if (changedLocal) localStorage.setItem('vps_public_orders_v1', JSON.stringify(pubList));
+      } catch (eLocUpd) {}
+
       if (cached) { cached.status = newStatus; cached.adminNote = newNote; }
       updateAdminStats(allAdminAppsCache);
 
@@ -2438,7 +2646,7 @@
         msgEl.classList.remove('hidden');
         if (updated) {
           msgEl.className = 'text-[11px] font-extrabold text-center py-1.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 block';
-          msgEl.textContent = '✅ விண்ணப்ப நிலை (Status) வெற்றிகரமாக மாற்றப்பட்டது!';
+          msgEl.textContent = '✅ Status மாற்றப்பட்டது! Customer Portal & Track Order-ல் உடனே Update ஆகும்.';
         } else {
           msgEl.className = 'text-[11px] font-extrabold text-center py-1.5 rounded-lg bg-red-100 text-red-800 border border-red-300 block';
           msgEl.textContent = '❌ மாற்ற முடியவில்லை. Google Apps Script / Firestore அனுமதியைச் சரிபார்க்கவும்.';
@@ -2825,112 +3033,232 @@
       renderAdminGalleryList();
     };
 
-    // PUBLIC ORDER TRACKER & PUBLIC PRINT/SLOT SAVER (Connected to real Firestore)
+    // PUBLIC ORDER TRACKER & PUBLIC PRINT/SLOT SAVER (LIVE CLOUD-FIRST SYNC)
     window.vpsTrackOrder = async function (rawQuery) {
       const qStr = String(rawQuery || '').trim();
       const qLower = qStr.toLowerCase();
+      const qUpper = qStr.toUpperCase();
       const qDigits = qStr.replace(/[^0-9]/g, '');
-      const results = [];
-      const seen = new Set();
+      const mergedMap = new Map();
 
-      const addRes = (item) => {
-        const key = String(item.reqId || item.id || Math.random());
-        if (seen.has(key)) return;
-        seen.add(key);
-        results.push(item);
+      const statusRank = (st) => {
+        const k = normalizeStatusKey(st);
+        if (k === 'completed') return 4;
+        if (k === 'rejected') return 3;
+        if (k === 'processing') return 2;
+        return 1;
       };
 
-      // 1. Check local cached orders (instant fallback for public users)
-      try {
-        const localOrders = JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]');
-        localOrders.forEach(o => {
-          const rid = String(o.reqId || '').toLowerCase();
-          const ph = String(o.phone || '').replace(/[^0-9]/g, '');
-          if ((rid && rid.includes(qLower)) || (qDigits.length >= 6 && ph.includes(qDigits))) {
-            addRes(o);
-          }
-        });
-      } catch (e) {}
+      const mergeResult = (item, priority) => {
+        const key = String(item.reqId || item.id || '').trim().toUpperCase();
+        if (!key) return;
+        const normStatus = normalizeStatusKey(item.status);
+        const existing = mergedMap.get(key);
+        if (!existing) {
+          mergedMap.set(key, { ...item, reqId: item.reqId || key, status: normStatus, _prio: priority, _ts: item.updatedAtMs || 0 });
+          return;
+        }
+        // Prefer cloud over stale local, higher timestamp, or more advanced status
+        const pickNewStatus =
+          (priority > existing._prio && (normStatus !== 'submitted' || existing.status === 'submitted')) ||
+          ((item.updatedAtMs || 0) > (existing._ts || 0)) ||
+          (statusRank(normStatus) > statusRank(existing.status) && priority >= existing._prio);
 
-      // 2. Check Firestore all_applications (works if rules allow read or user is logged in)
+        if (pickNewStatus) {
+          existing.status = normStatus;
+          if (item.updatedAtMs) existing._ts = item.updatedAtMs;
+        }
+        if (item.adminNote && (!existing.adminNote || priority >= existing._prio)) existing.adminNote = item.adminNote;
+        if (!existing.name && item.name) existing.name = item.name;
+        if (!existing.phone && item.phone) existing.phone = item.phone;
+        if ((!existing.serviceTa || existing.serviceTa === 'Online Service') && item.serviceTa) existing.serviceTa = item.serviceTa;
+        if (!existing.details && item.details) existing.details = item.details;
+        if (!existing.when && item.when) existing.when = item.when;
+        existing._prio = Math.max(existing._prio, priority);
+      };
+
+      const matchesQuery = (rid, phone) => {
+        const rLow = String(rid || '').toLowerCase();
+        const pDig = String(phone || '').replace(/[^0-9]/g, '');
+        return (rLow && (rLow === qLower || rLow.includes(qLower))) || (qDigits.length >= 6 && pDig.includes(qDigits));
+      };
+
+      // SOURCE 1 (HIGHEST PRIORITY): Firestore site_public/order_statuses (Publicly readable status mirror!)
       if (db) {
+        try {
+          const pubSnap = await getDoc(doc(db, 'site_public', 'order_statuses'));
+          if (pubSnap.exists()) {
+            const mapData = pubSnap.data() || {};
+            Object.keys(mapData).forEach(k => {
+              const d = mapData[k];
+              if (d && typeof d === 'object' && matchesQuery(d.reqId || k, d.phone)) {
+                mergeResult({
+                  reqId: d.reqId || k,
+                  name: d.name || '',
+                  phone: d.phone || '',
+                  serviceTa: d.serviceTa || 'Online Service',
+                  status: d.status || 'submitted',
+                  adminNote: d.adminNote || '',
+                  details: d.details || '',
+                  updatedAtMs: d.updatedAtMs || 0,
+                  when: d.updatedAtMs ? new Date(d.updatedAtMs).toLocaleString('en-IN') : ''
+                }, 4);
+              }
+            });
+          }
+        } catch (ePubTrack) {}
+      }
+
+      // SOURCE 2: Direct Firestore lookup by exact Token ID + all_applications collection
+      if (db) {
+        try {
+          const exactSnap = await getDoc(doc(db, 'all_applications', qUpper));
+          if (exactSnap.exists()) {
+            const d = exactSnap.data();
+            mergeResult({
+              reqId: d.reqId || exactSnap.id,
+              name: d.name || '',
+              phone: d.phone || '',
+              serviceTa: d.serviceTa || d.serviceEn || 'Online Service',
+              status: d.status || 'submitted',
+              adminNote: d.adminNote || '',
+              details: d.details || d.notes || '',
+              updatedAtMs: d.updatedAtMs || 0,
+              when: d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleString('en-IN') : ''
+            }, 4);
+          }
+        } catch (eExact) {}
+
         try {
           const snap = await getDocs(query(collection(db, 'all_applications'), orderBy('createdAt', 'desc'), limit(200)));
           snap.forEach(docSnap => {
             const d = docSnap.data();
-            const rid = String(d.reqId || docSnap.id || '').toLowerCase();
-            const ph = String(d.phone || '').replace(/[^0-9]/g, '');
-            if ((rid && rid.includes(qLower)) || (qDigits.length >= 6 && ph.includes(qDigits))) {
-              addRes({
+            if (matchesQuery(d.reqId || docSnap.id, d.phone)) {
+              mergeResult({
                 reqId: d.reqId || docSnap.id,
                 name: d.name || '',
                 phone: d.phone || '',
                 serviceTa: d.serviceTa || d.serviceEn || 'Online Service',
-                status: normalizeStatusKey(d.status),
+                status: d.status || 'submitted',
                 adminNote: d.adminNote || '',
                 details: d.details || d.notes || '',
+                updatedAtMs: d.updatedAtMs || 0,
                 when: d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleString('en-IN') : ''
-              });
+              }, 3);
             }
           });
         } catch (eFsTrack) {}
       }
 
-      // 3. Check current user's own applications if logged in
+      // SOURCE 3: Live Google Sheet (works even if Firestore rules restrict public reads!)
+      if (typeof GOOGLE_SCRIPT_URL === 'string' && GOOGLE_SCRIPT_URL.startsWith('http')) {
+        try {
+          const gsRes = await fetch(GOOGLE_SCRIPT_URL + (GOOGLE_SCRIPT_URL.includes('?') ? '&' : '?') + 'action=getApplications&t=' + Date.now());
+          if (gsRes.ok) {
+            const gsJson = await gsRes.json();
+            const rows = Array.isArray(gsJson) ? gsJson : (gsJson.data || gsJson.applications || gsJson.rows || []);
+            if (Array.isArray(rows)) {
+              rows.forEach((r, idx) => {
+                const parsed = parseSheetRowToApp(r, idx);
+                if (parsed && matchesQuery(parsed.reqId, parsed.phone)) {
+                  mergeResult({
+                    reqId: parsed.reqId,
+                    name: parsed.name,
+                    phone: parsed.phone,
+                    serviceTa: parsed.serviceTa,
+                    status: parsed.status,
+                    adminNote: parsed.adminNote,
+                    details: parsed.utr || parsed.details || '',
+                    when: parsed.rawDateStr || ''
+                  }, 3);
+                }
+              });
+            }
+          }
+        } catch (eGsTrack) {}
+      }
+
+      // SOURCE 4: Current logged-in user's own applications
       if (db && currentUser) {
         try {
           const uSnap = await getDocs(query(collection(db, 'users', currentUser.uid, 'applications'), orderBy('createdAt', 'desc'), limit(50)));
           uSnap.forEach(docSnap => {
             const d = docSnap.data();
-            const rid = String(d.reqId || docSnap.id || '').toLowerCase();
-            const ph = String(d.phone || '').replace(/[^0-9]/g, '');
-            if ((rid && rid.includes(qLower)) || (qDigits.length >= 6 && ph.includes(qDigits))) {
-              addRes({
+            if (matchesQuery(d.reqId || docSnap.id, d.phone)) {
+              mergeResult({
                 reqId: d.reqId || docSnap.id,
                 name: d.name || '',
                 phone: d.phone || '',
                 serviceTa: d.serviceTa || d.serviceEn || 'Online Service',
-                status: normalizeStatusKey(d.status),
+                status: d.status || 'submitted',
                 adminNote: d.adminNote || '',
                 details: d.details || d.notes || '',
+                updatedAtMs: d.updatedAtMs || 0,
                 when: d.createdAt && d.createdAt.toDate ? d.createdAt.toDate().toLocaleString('en-IN') : ''
-              });
+              }, 3);
             }
           });
         } catch (eUTrack) {}
       }
 
-      return results;
+      // SOURCE 5 (LOWEST PRIORITY FALLBACK): Local cached orders + local admin overrides
+      try {
+        const localOrders = JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]');
+        localOrders.forEach(o => {
+          if (matchesQuery(o.reqId, o.phone)) {
+            mergeResult(o, 1);
+          }
+        });
+        const ov = JSON.parse(localStorage.getItem('vps_status_overrides_v1') || '{}');
+        mergedMap.forEach((val, key) => {
+          const matchOv = ov[val.reqId] || ov[key];
+          if (matchOv && (matchOv.updatedAtMs || 0) >= (val._ts || 0)) {
+            val.status = normalizeStatusKey(matchOv.status);
+            if (matchOv.adminNote) val.adminNote = matchOv.adminNote;
+          }
+        });
+      } catch (eLocTrack) {}
+
+      return Array.from(mergedMap.values());
     };
 
     window.vpsSavePublicOrder = async function (orderObj) {
+      const nowMs = Date.now();
       try {
         const list = JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]');
-        list.unshift({ ...orderObj, when: new Date().toLocaleString('en-IN') });
+        list.unshift({ ...orderObj, updatedAtMs: nowMs, when: new Date().toLocaleString('en-IN') });
         localStorage.setItem('vps_public_orders_v1', JSON.stringify(list.slice(0, 50)));
       } catch (e) {}
 
+      const rec = {
+        uid: currentUser ? currentUser.uid : 'public',
+        userEmail: currentUser ? String(currentUser.email || '') : 'public-web',
+        serviceId: orderObj.type || 'public-order',
+        serviceTa: orderObj.serviceTa || '',
+        serviceEn: orderObj.serviceTa || '',
+        name: orderObj.name || '',
+        phone: orderObj.phone || '',
+        method: 'web',
+        status: 'submitted',
+        adminNote: '',
+        reqId: orderObj.reqId,
+        utr: orderObj.utr || '',
+        details: orderObj.details || '',
+        notes: orderObj.notes || '',
+        updatedAtMs: nowMs,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+
       if (db) {
         try {
-          await setDoc(doc(db, 'all_applications', orderObj.reqId), {
-            uid: currentUser ? currentUser.uid : 'public',
-            userEmail: currentUser ? String(currentUser.email || '') : 'public-web',
-            serviceId: orderObj.type || 'public-order',
-            serviceTa: orderObj.serviceTa || '',
-            serviceEn: orderObj.serviceTa || '',
-            name: orderObj.name || '',
-            phone: orderObj.phone || '',
-            method: 'web',
-            status: 'submitted',
-            adminNote: '',
-            reqId: orderObj.reqId,
-            utr: orderObj.utr || '',
-            details: orderObj.details || '',
-            notes: orderObj.notes || '',
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
+          await setDoc(doc(db, 'all_applications', orderObj.reqId), rec, { merge: true });
         } catch (ePubFs) {}
+        if (currentUser) {
+          try {
+            await setDoc(doc(db, 'users', currentUser.uid, 'applications', orderObj.reqId), rec, { merge: true });
+          } catch (eUserPubFs) {}
+        }
       }
     };
 
@@ -3115,27 +3443,27 @@
         pillTnpds: '🍚 TNPDS ரேஷன் கார்டு',
         pillTnpsc: '🏛️ TNPSC / TRB / RRB / JEE',
         pillTtd: '🛕 திருப்பதி TTD',
-        pillSabarimala: '🙏 சபரிமலை Q',
-        pillAstro: '🪐 ஜோதிடம் (Astro)',
+        pillSabarimala: '🙏 சபரிமலை தரிசனம்',
+        pillAstro: '🪐 ஜோதிடம் & ஜாதகம்',
         pillIdcards: '🪪 பான் & அடையாள அட்டை',
         pillTickets: '✈️ பஸ் / ரயில் / விமான டிக்கெட்',
         pillMsme: '🏢 MSME & பாஸ்போர்ட்',
         pillPatta: '🗺️ பட்டா / சிட்டா & EC',
         pillPrinting: '💌 திருமண அழைப்பிதழ் & பிரிண்டிங்',
-        pillTools: '🧰 Smart Tools & Bill App',
-        pillContact: '📍 தொடர்புக்கு & Upload',
+        pillTools: '🧰 ஸ்மார்ட் கருவிகள் & பில் ஆப்',
+        pillContact: '📍 தொடர்புக்கு & பதிவேற்றம்',
         heroBadge: 'அரசு இ-சேவை, டிக்கெட் புக்கிங் & ஆஃப்செட் பிரிண்டிங் மையம்',
         heroTitle: 'அனைத்து ஆன்லைன் சேவைகளும் <span class="text-gold-400 underline decoration-gold-400/40 underline-offset-4">ஒரே இடத்தில்!</span>',
-        heroDesc: 'உங்களுக்குத் தேவையான சேவைப் பட்டியலைப் பார்க்க மேலே உள்ள ☰ சேவைகள் பட்டியல் (Menu) ஐகானைக் கிளிக் செய்யவும். வீட்டில் இருந்தபடியே ஆவணங்களை Upload செய்தோ அல்லது WhatsApp மூலமாகவோ விண்ணப்பிக்கலாம்!',
+        heroDesc: 'உங்களுக்குத் தேவையான சேவைப் பட்டியலைப் பார்க்க மேலே உள்ள ☰ சேவைகள் பட்டியல் ஐகானைக் கிளிக் செய்யவும். வீட்டில் இருந்தபடியே ஆவணங்களைப் பதிவேற்றியோ அல்லது வாட்ஸ்அப் மூலமாகவோ விண்ணப்பிக்கலாம்!',
         boxCallLbl: '📞 செல் / வாட்ஸ்அப்:',
         boxTimeLbl: '🕘 வேலை நேரம்:',
-        boxTimeVal: 'காலை 9:00 AM – மாலை 7:00 PM',
-        boxApplyBtn: '📤 ஆவணங்களை Upload செய்து விண்ணப்பிக்க',
-        notifBoxTitle: '🔔 நேரலை அறிவிப்புகள் & Flash Card (Live Notifications)',
+        boxTimeVal: 'காலை 9:00 – மாலை 7:00',
+        boxApplyBtn: '📤 ஆவணங்களைப் பதிவேற்றி விண்ணப்பிக்க',
+        notifBoxTitle: '🔔 நேரலை அறிவிப்புகள் & முக்கியத் தகவல்கள்',
         backHomeBtn: '🏠 முகப்புக்குத் திரும்ப',
         docsBtn: '📋 தேவையான ஆவணங்கள்',
         applyBtn: 'விண்ணப்பிக்க →',
-        galleryTitle: 'திருமண அழைப்பிதழ் மாடல்கள் (Wedding Card Pictures)',
+        galleryTitle: 'திருமண அழைப்பிதழ் மாடல்கள்',
         gallerySubtitle: 'பத்திரிகை படத்தைக் கிளிக் செய்து பெரிதாகப் பார்க்கலாம் மற்றும் ஆர்டர் செய்யலாம்.'
       },
       en: {
@@ -3147,8 +3475,8 @@
         pillTnpds: '🍚 TNPDS Ration Card',
         pillTnpsc: '🏛️ TNPSC / TRB / RRB / JEE',
         pillTtd: '🛕 Tirupati TTD',
-        pillSabarimala: '🙏 Sabarimala Q',
-        pillAstro: '🪐 Astro (Jathagam)',
+        pillSabarimala: '🙏 Sabarimala Darshan',
+        pillAstro: '🪐 Astrology & Horoscope',
         pillIdcards: '🪪 PAN & ID Cards',
         pillTickets: '✈️ Bus / Train / Flight Tickets',
         pillMsme: '🏢 MSME & Passport',
@@ -3158,16 +3486,16 @@
         pillContact: '📍 Contact & Upload',
         heroBadge: 'Authorized Govt e-Sevai, Ticket Booking & Offset Printing Center',
         heroTitle: 'All Online & Printing Services <span class="text-gold-400 underline decoration-gold-400/40 underline-offset-4">in One Place!</span>',
-        heroDesc: 'Tap the ☰ Services Menu icon above to choose any service category, view required documents, and apply online or via WhatsApp.',
+        heroDesc: 'Tap the ☰ Services Menu above to choose any service category, view required documents, and apply online or via WhatsApp.',
         boxCallLbl: '📞 Mobile / WhatsApp:',
         boxTimeLbl: '🕘 Working Hours:',
         boxTimeVal: '9:00 AM – 7:00 PM',
         boxApplyBtn: '📤 Upload Documents & Apply Online',
-        notifBoxTitle: '🔔 Live Notifications & Flash Cards',
+        notifBoxTitle: '🔔 Live Notifications & Flash Updates',
         backHomeBtn: '🏠 Back to Home',
         docsBtn: '📋 Required Documents',
         applyBtn: 'Apply Now →',
-        galleryTitle: 'Wedding Invitation Card Models (Picture Gallery)',
+        galleryTitle: 'Wedding Invitation Card Models',
         gallerySubtitle: 'Click on any invitation model to view full picture and order via WhatsApp.'
       }
     };
@@ -3288,7 +3616,9 @@
       if (parts.length > 0) {
         tickerEl.innerHTML = parts.join(' &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ');
       } else {
-        tickerEl.innerHTML = '★ VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ், வடகரை ஆத்தூர் - அரசு இ-சேவை, ஆன்லைன் விண்ணப்பங்களும், டிக்கெட் புக்கிங் & ஆஃப்செட் பிரிண்டிங் மையம் ★';
+        tickerEl.innerHTML = currentLang === 'ta'
+          ? '★ VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ், வடகரை ஆத்தூர் - அரசு இ-சேவை, ஆன்லைன் விண்ணப்பங்கள், டிக்கெட் புக்கிங் & ஆஃப்செட் பிரிண்டிங் மையம் ★'
+          : '★ VPS Computers & Printers, Vadakaraiattur — Authorized Govt e-Sevai, Online Applications, Ticket Booking & Offset Printing Center ★';
       }
     }
 
@@ -3341,8 +3671,8 @@
         container.innerHTML = `
           <div class="bg-white p-6 rounded-2xl border border-dashed border-slate-300 text-center space-y-2">
             <div class="text-2xl">🔔</div>
-            <p class="text-xs sm:text-sm font-extrabold text-brand-900">தற்போது புதிய அறிவிப்புகள் எதுவும் இல்லை.</p>
-            ${isAdmin ? `<button type="button" onclick="navigateTo('admin')" class="mt-2 inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-blue-glow transition">➕ Admin Panel-ல் அறிவிப்பு சேர்க்க</button>` : `<p class="text-[11px] text-slate-500">புதிய அறிவிப்புகள் விரைவில் இங்கே பதிவேற்றப்படும்.</p>`}
+            <p class="text-xs sm:text-sm font-extrabold text-brand-900">${currentLang === 'ta' ? 'தற்போது புதிய அறிவிப்புகள் எதுவும் இல்லை.' : 'No new notifications right now.'}</p>
+            ${isAdmin ? `<button type="button" onclick="navigateTo('admin')" class="mt-2 inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-blue-glow transition">${currentLang === 'ta' ? '➕ நிர்வாகப் பக்கத்தில் அறிவிப்பு சேர்க்க' : '➕ Add Notification in Admin Panel'}</button>` : `<p class="text-[11px] text-slate-500">${currentLang === 'ta' ? 'புதிய அறிவிப்புகள் விரைவில் இங்கே பதிவேற்றப்படும்.' : 'New government & exam updates will be posted here soon.'}</p>`}
           </div>
         `;
         updateTopLiveTicker();
@@ -3394,8 +3724,8 @@
         grid.innerHTML = `
           <div class="col-span-full bg-slate-50 p-7 rounded-2xl border border-dashed border-slate-300 text-center space-y-2">
             <div class="text-2xl">🖼️</div>
-            <p class="text-xs sm:text-sm font-extrabold text-brand-900">தற்போது Gallery-ல் படங்கள் எதுவும் சேர்க்கப்படவில்லை.</p>
-            ${isAdmin ? `<button type="button" onclick="navigateTo('admin')" class="mt-2 inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow transition">📤 Admin Panel-ல் படம் Upload செய்ய</button>` : `<p class="text-[11px] text-slate-500">எங்கள் சேவைகள் மற்றும் அறிவிப்புப் படங்கள் இங்கே பதிவேற்றப்படும்.</p>`}
+            <p class="text-xs sm:text-sm font-extrabold text-brand-900">${currentLang === 'ta' ? 'தற்போது படத் தொகுப்பில் படங்கள் எதுவும் இல்லை.' : 'No photos in the gallery yet.'}</p>
+            ${isAdmin ? `<button type="button" onclick="navigateTo('admin')" class="mt-2 inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow transition">${currentLang === 'ta' ? '📤 நிர்வாகப் பக்கத்தில் படம் பதிவேற்ற' : '📤 Upload Photo in Admin Panel'}</button>` : `<p class="text-[11px] text-slate-500">${currentLang === 'ta' ? 'எங்கள் சேவைகள் மற்றும் அறிவிப்புப் படங்கள் இங்கே பதிவேற்றப்படும்.' : 'Service showcase and update photos will appear here.'}</p>`}
           </div>
         `;
         return;
@@ -3405,7 +3735,7 @@
         <div onclick="openHomeGalleryModal(${idx})" class="card-hover bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between group cursor-pointer">
           <div class="relative h-44 sm:h-52 bg-slate-200 overflow-hidden">
             <img src="${item.imgData}" alt="${item.caption || 'Gallery Image'}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute bottom-2.5 right-2.5 bg-brand-950/85 text-gold-300 backdrop-blur-sm text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow">🔍 பெரிதாகப் பார்க்க</span>
+            <span class="absolute bottom-2.5 right-2.5 bg-brand-950/85 text-gold-300 backdrop-blur-sm text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow">${currentLang === 'ta' ? '🔍 பெரிதாகப் பார்க்க' : '🔍 View Full'}</span>
           </div>
           <div class="p-3.5">
             <h4 class="font-extrabold text-xs sm:text-sm text-brand-900 leading-snug truncate">${item.caption || 'VPS Computers & Printers'}</h4>
@@ -3446,7 +3776,7 @@
             <div onclick="openImageModal(${idx})" class="relative h-44 sm:h-52 bg-slate-200 overflow-hidden cursor-pointer">
               <img src="${card.img}" onerror="this.onerror=null; this.src='${card.fallback}';" alt="${title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               <span class="absolute top-2.5 left-2.5 bg-brand-950/85 text-gold-300 text-[10px] font-black px-2.5 py-0.5 rounded-lg border border-gold-400/30">${card.id}</span>
-              <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-brand-900 text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow">🔍 பெரிதாகப் பார்க்க</span>
+              <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-brand-900 text-[10px] font-extrabold px-2.5 py-1 rounded-lg shadow">${currentLang === 'ta' ? '🔍 பெரிதாகப் பார்க்க' : '🔍 View Full'}</span>
             </div>
             <div class="p-3.5">
               <h4 class="font-extrabold text-xs sm:text-sm text-brand-900 leading-snug">${title}</h4>
@@ -3527,7 +3857,6 @@
               </span>
             </div>
             <h3 class="text-base sm:text-lg font-black text-brand-900 leading-snug">${mainTitle}</h3>
-            <p class="text-xs font-bold text-brand-600 mt-0.5">${subTitle}</p>
             <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${desc}</p>
 
             <div class="mt-3.5 pt-3 border-t border-slate-100">
@@ -3574,18 +3903,32 @@
       setPillLabel('msme', t.pillMsme);
       setPillLabel('patta', t.pillPatta);
       setPillLabel('printing', t.pillPrinting);
-      setPillLabel('track', lang === 'ta' ? '🔍 ஆர்டர் நிலை அறிய (Track Order)' : '🔍 Track Order Status');
-      setPillLabel('printorder', lang === 'ta' ? '🖨️ ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ் Upload' : '🖨️ Online Print & Xerox Upload');
-      setPillLabel('slots', lang === 'ta' ? '📅 இ-சேவை Slot முன்பதிவு (15-Min)' : '📅 e-Sevai 15-Min Slot Booking');
+      document.documentElement.lang = lang;
+      document.title = lang === 'ta'
+        ? 'VPS கம்ப்யூட்டர்ஸ் & பிரிண்டர்ஸ் - வடகரை ஆத்தூர்'
+        : 'VPS Computers & Printers - Vadakaraiattur';
+
+      setPillLabel('track', lang === 'ta' ? '🔍 ஆர்டர் நிலை அறிய' : '🔍 Track Order Status');
+      setPillLabel('printorder', lang === 'ta' ? '🖨️ ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ்' : '🖨️ Online Print & Xerox Upload');
+      setPillLabel('slots', lang === 'ta' ? '📅 இ-சேவை நேர முன்பதிவு' : '📅 e-Sevai 15-Min Slot Booking');
       setPillLabel('tools', t.pillTools);
       setPillLabel('contact', t.pillContact);
       setPillLabel('apps', lang === 'ta' ? '📂 எனது விண்ணப்பங்கள்' : '📂 My Applications');
-      setPillLabel('admin', '🛡️ Admin Panel');
+      setPillLabel('admin', lang === 'ta' ? '🛡️ நிர்வாகப் பக்கம்' : '🛡️ Admin Panel');
 
       const menuBtnLbl = document.getElementById('ui-menu-btn-label');
-      if (menuBtnLbl) menuBtnLbl.textContent = lang === 'ta' ? 'சேவைகள் பட்டியல் (Menu)' : 'Services Menu';
+      if (menuBtnLbl) menuBtnLbl.textContent = lang === 'ta' ? 'சேவைகள் பட்டியல்' : 'Services Menu';
       const menuDrawerTitle = document.getElementById('ui-menu-drawer-title');
       if (menuDrawerTitle) menuDrawerTitle.textContent = lang === 'ta' ? '📋 தேவையான சேவைப் பிரிவைத் தேர்ந்தெடுக்கவும்:' : '📋 Select a Service Category:';
+
+      // Universal pure-language DOM switcher
+      document.querySelectorAll('[data-ta][data-en]').forEach(el => {
+        el.textContent = lang === 'ta' ? el.getAttribute('data-ta') : el.getAttribute('data-en');
+      });
+      document.querySelectorAll('[data-ta-ph][data-en-ph]').forEach(el => {
+        el.placeholder = lang === 'ta' ? el.getAttribute('data-ta-ph') : el.getAttribute('data-en-ph');
+      });
+
       updateActiveTabIndicator(currentPage);
 
       document.getElementById('home-hero-badge').textContent = t.heroBadge;
@@ -3601,6 +3944,19 @@
       document.getElementById('gallery-title').textContent = t.galleryTitle;
       document.getElementById('gallery-subtitle').textContent = t.gallerySubtitle;
 
+      const contactBtnTxt = document.getElementById('contact-portal-btn-txt');
+      if (contactBtnTxt) {
+        if (window.isCustomerLoggedIn) {
+          contactBtnTxt.textContent = lang === 'ta' ? '📤 தேவையான ஆவணங்கள் பார்த்து ஆன்லைனில் விண்ணப்பிக்க' : '📤 View Required Documents & Apply Online';
+        } else {
+          contactBtnTxt.textContent = lang === 'ta' ? '📋 தேவையான ஆவணங்கள் பட்டியல் பார்க்க' : '📋 View Required Documents List';
+        }
+      }
+
+      if (typeof updateLiveShopStatus === 'function') updateLiveShopStatus();
+      if (typeof window.updateToolsLockUI === 'function') window.updateToolsLockUI();
+      if (typeof updateSlotChecklist === 'function') updateSlotChecklist();
+      if (typeof updatePrintOrderCalc === 'function') updatePrintOrderCalc();
       renderNotifications();
       if (typeof renderFlashCards === 'function') renderFlashCards();
       if (typeof renderHomeGallery === 'function') renderHomeGallery();
@@ -3608,6 +3964,9 @@
       populateServiceSelect();
       if (pageConfig[currentPage]) {
         renderCategoryPage(currentPage);
+      }
+      if (currentPage === 'apps' && typeof window.renderMyApplications === 'function') {
+        window.renderMyApplications();
       }
     }
 
@@ -4173,10 +4532,10 @@
       const badge = document.getElementById('tools-auth-status-badge');
       if (badge) {
         if (loggedIn) {
-          badge.textContent = currentLang === 'ta' ? '🔓 Login செய்யப்பட்டது — பயன்படுத்தலாம்' : '🔓 Logged In — Ready to Use';
+          badge.textContent = currentLang === 'ta' ? '🔓 உள்நுழைவு வெற்றிகரம் — பயன்படுத்தலாம்' : '🔓 Logged In — Ready to Use';
           badge.className = 'text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
         } else {
-          badge.textContent = currentLang === 'ta' ? '🔒 பயன்படுத்த Login தேவை' : '🔒 Login Required to Use';
+          badge.textContent = currentLang === 'ta' ? '🔒 பயன்படுத்த உள்நுழைவு தேவை' : '🔒 Login Required to Use';
           badge.className = 'text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-gold-400/15 text-gold-300 border border-gold-400/40';
         }
       }
@@ -4188,6 +4547,26 @@
     // =========================================================================
     // 6. NEW FEATURES JS: LIVE IST STATUS, TRACKER, PRINT ORDER, SLOTS, ESTIMATOR & FREE TOOLS
     // =========================================================================
+
+    // 0. Theme Switcher (Royal Aurora / Emerald Luxury / Sunset Royal)
+    function setSiteTheme(themeName) {
+      const valid = ['aurora', 'emerald', 'sunset'];
+      const chosen = valid.includes(themeName) ? themeName : 'aurora';
+      document.documentElement.setAttribute('data-theme', chosen);
+      try { localStorage.setItem('vps_site_theme_v2', chosen); } catch (e) {}
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === chosen;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-white', active);
+        btn.classList.toggle('opacity-100', active);
+        btn.classList.toggle('opacity-70', !active);
+      });
+    }
+    (function initSavedTheme() {
+      let saved = 'aurora';
+      try { saved = localStorage.getItem('vps_site_theme_v2') || 'aurora'; } catch (e) {}
+      setSiteTheme(saved);
+    })();
 
     // A. Live Shop Open/Closed Badge (IST 9:00 AM - 7:00 PM, Mon-Sat)
     function updateLiveShopStatus() {
@@ -4203,7 +4582,7 @@
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>${currentLang === 'ta' ? 'இப்போது திறந்துள்ளது' : 'Open Now'}</span>`;
       } else {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/35 whitespace-nowrap';
-        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span>${currentLang === 'ta' ? 'மூடப்பட்டுள்ளது (9 AM - 7 PM)' : 'Closed (9 AM - 7 PM)'}</span>`;
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span><span>${currentLang === 'ta' ? 'மூடப்பட்டுள்ளது (காலை 9 – மாலை 7)' : 'Closed (9 AM – 7 PM)'}</span>`;
       }
     }
     setInterval(updateLiveShopStatus, 60000);
@@ -4232,7 +4611,9 @@
       const stepIndex = (st) => st === 'completed' ? 3 : (st === 'processing' ? 2 : (st === 'rejected' ? 0 : 1));
       box.innerHTML = list.map(o => {
         const idx = stepIndex(o.status);
-        const steps = ['சமர்ப்பிக்கப்பட்டது', 'ஆய்வில் உள்ளது', 'தயார் / முடிந்தது'];
+        const steps = currentLang === 'ta'
+        ? ['சமர்ப்பிக்கப்பட்டது', 'ஆய்வில் உள்ளது', 'தயார் / முடிந்தது']
+        : ['Submitted', 'In Progress', 'Ready / Completed'];
         const waMsg = `வணக்கம் VPS Computers, எனது ஆர்டர் நிலை: ${o.reqId} (${o.serviceTa})`;
         return `<div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-premium space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -4252,7 +4633,9 @@
           </div>
           ${o.details ? `<p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><strong>விவரம்:</strong> ${o.details}</p>` : ''}
           ${o.adminNote ? `<p class="text-xs text-amber-950 bg-amber-50 border border-amber-200 p-3 rounded-xl"><strong>📢 அலுவலகக் குறிப்பு:</strong> ${o.adminNote}</p>` : ''}
-          <div class="flex justify-end">
+          ${o.status === 'rejected' ? '<p class="text-xs font-extrabold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">❌ இந்த விண்ணப்பம் Hold / நிராகரிக்கப்பட்டுள்ளது. விவரங்களுக்கு எங்களைத் தொடர்பு கொள்ளவும்.</p>' : ''}
+          <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
+            <button type="button" onclick="runPublicOrderTracker()" class="bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-extrabold text-xs px-4 py-2 rounded-xl transition">🔄 Refresh Live Status</button>
             <a href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(waMsg)}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl">💬 WhatsApp-ல் கேட்க</a>
           </div>
         </div>`;
@@ -4271,7 +4654,9 @@
       const brkEl = document.getElementById('po-breakdown');
       const qrEl = document.getElementById('po-dynamic-qr');
       if (totEl) totEl.textContent = '₹' + total;
-      if (brkEl) brkEl.textContent = `${pages} page(s) × ${copies} copy × ₹${rate} + ₹${finish} finishing`;
+      if (brkEl) brkEl.textContent = currentLang === 'ta'
+        ? `${pages} பக்கம் × ${copies} காப்பி × ₹${rate} + ₹${finish} கூடுதல்`
+        : `${pages} page(s) × ${copies} copy × ₹${rate} + ₹${finish} finishing`;
       if (qrEl) {
         const upiUrl = `upi://pay?pa=${SHOP_UPI_ID}&pn=VPS%20COMPUTERS&am=${total}&cu=INR&tn=PrintOrder`;
         qrEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
@@ -4335,21 +4720,30 @@
     }
 
     // D. e-Sevai 15-Minute Slot Booking
-    const slotChecklists = {
+    const slotChecklistsTa = {
       pan: '📋 கொண்டு வர வேண்டியவை: ஆதார் அட்டை, 2 பாஸ்போர்ட் போட்டோ, பிறந்த தேதி சான்று.',
       patta: '📋 கொண்டு வர வேண்டியவை: பழைய பட்டா / கிரையப் பத்திரம், கிராமம் & சர்வே எண், ஆதார்.',
-      esevai: '📋 கொண்டு வர வேண்டியவை: ஆதார், ஸ்மார்ட் ரேஷன் கார்டு, போட்டோ, TC / பிறப்பு சான்று.',
+      esevai: '📋 கொண்டு வர வேண்டியவை: ஆதார், ஸ்மார்ட் ரேஷன் கார்டு, போட்டோ, பள்ளி மாற்றுச் சான்று / பிறப்பு சான்று.',
       msme: '📋 கொண்டு வர வேண்டியவை: ஆதார், பான் கார்டு, வங்கி பாஸ்புக், கடை முகவரி.',
-      ration: '📋 கொண்டு வர வேண்டியவை: ஸ்மார்ட் கார்டு, குடும்ப உறுப்பினர்கள் ஆதார், பிறப்பு/திருமண சான்று.',
-      exam: '📋 கொண்டு வர வேண்டியவை: 10th/12th/Degree மார்க்ஷீட், சாதி சான்றிதழ், ஆதார், போட்டோ & கையொப்பம்.',
-      printing: '📋 கொண்டு வர வேண்டியவை: அச்சடிக்க வேண்டிய விவரம் (Matter) மற்றும் போட்டோ/லோகோ.'
+      ration: '📋 கொண்டு வர வேண்டியவை: ஸ்மார்ட் கார்டு, குடும்ப உறுப்பினர்கள் ஆதார், பிறப்பு / திருமண சான்று.',
+      exam: '📋 கொண்டு வர வேண்டியவை: 10 / 12 / பட்டப்படிப்பு மதிப்பெண் பட்டியல், சாதி சான்றிதழ், ஆதார், போட்டோ & கையொப்பம்.',
+      printing: '📋 கொண்டு வர வேண்டியவை: அச்சடிக்க வேண்டிய விவரம் மற்றும் போட்டோ / லோகோ.'
+    };
+    const slotChecklistsEn = {
+      pan: '📋 Documents to bring: Aadhaar Card, 2 Passport Photos, Date of Birth Proof.',
+      patta: '📋 Documents to bring: Old Patta / Sale Deed, Village & Survey Number, Aadhaar Card.',
+      esevai: '📋 Documents to bring: Aadhaar, Smart Ration Card, Photo, TC or Birth Certificate.',
+      msme: '📋 Documents to bring: Aadhaar, PAN Card, Bank Passbook, Shop Address details.',
+      ration: '📋 Documents to bring: Smart Ration Card, Family Members Aadhaar, Birth / Marriage Certificate.',
+      exam: '📋 Documents to bring: 10th/12th/Degree Marksheets, Community Certificate, Aadhaar, Photo & Signature.',
+      printing: '📋 Documents to bring: Print matter/content and any photos or logos.'
     };
     let selectedSlotTime = '';
 
     function updateSlotChecklist() {
       const key = document.getElementById('slot-service')?.value || 'pan';
       const box = document.getElementById('slot-checklist-box');
-      if (box) box.textContent = slotChecklists[key] || '';
+      if (box) box.textContent = (currentLang === 'ta' ? slotChecklistsTa[key] : slotChecklistsEn[key]) || '';
     }
 
     function initSlotBookingPage() {
@@ -4507,8 +4901,12 @@
       if (d < 0) { m--; d += new Date(asof.getFullYear(), asof.getMonth(), 0).getDate(); }
       if (m < 0) { y--; m += 12; }
       const box = document.getElementById('ft-age-result');
-      const tnpscNote = y >= 18 ? '✅ TNPSC Group IV / II வயது வரம்புக்கு (18+) தகுதி உள்ளது (பிரிவு வாரியாக அதிகபட்ச வயதைச் சரிபார்க்கவும்).' : '⚠️ 18 வயது பூர்த்தியாகவில்லை.';
-      box.innerHTML = `<p class="font-black text-brand-900 text-sm">🎂 துல்லியமான வயது: ${y} வருடம், ${m} மாதம், ${d} நாட்கள்</p><p class="text-slate-700 font-semibold">${tnpscNote}</p>`;
+      const tnpscNote = currentLang === 'ta'
+        ? (y >= 18 ? '✅ அரசுத் தேர்வுக்கான குறைந்தபட்ச வயது வரம்புக்கு (18+) தகுதி உள்ளது.' : '⚠️ 18 வயது பூர்த்தியாகவில்லை.')
+        : (y >= 18 ? '✅ Eligible for minimum age (18+) for TNPSC / Govt exams (check category upper limit).' : '⚠️ Below 18 years minimum age.');
+      box.innerHTML = currentLang === 'ta'
+        ? `<p class="font-black text-brand-900 text-sm">🎂 துல்லியமான வயது: ${y} வருடம், ${m} மாதம், ${d} நாட்கள்</p><p class="text-slate-700 font-semibold">${tnpscNote}</p>`
+        : `<p class="font-black text-brand-900 text-sm">🎂 Exact Age: ${y} Years, ${m} Months, ${d} Days</p><p class="text-slate-700 font-semibold">${tnpscNote}</p>`;
       box.classList.remove('hidden');
     }
 
