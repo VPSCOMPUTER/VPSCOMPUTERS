@@ -12,6 +12,31 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VPS Computers" />
+  <meta name="description" content="VPS Computers & Printers, Vadakaraiattur, Namakkal — Authorized Govt e-Sevai Center, Patta/Chitta/EC, PAN Card, TNPSC/TRB/RRB/JEE Applications, Online Print & Xerox, Wedding Invitations & Offset Printing." />
+  <meta name="keywords" content="VPS Computers, Vadakaraiattur, Paramathivelur, Namakkal, e-Sevai, Patta Chitta, PAN Card, Online Print, Wedding Invitation, Offset Printing, TNPSC, Smart Tools" />
+  <meta property="og:title" content="VPS Computers & Printers — e-Sevai & Offset Printing Center" />
+  <meta property="og:description" content="Online e-Sevai, Print & Xerox Upload, 15-Min Slot Booking, Live Order Tracking & Free Student Tools in Vadakaraiattur, Namakkal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vpscomputers.com/" />
+  <meta property="og:image" content="https://vpscomputers.com/logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "VPS Computers and Printers",
+    "url": "https://vpscomputers.com",
+    "telephone": "+91-9843991974",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3/131, Indra Nagar, Vadakaraiattur Po, Paramathivelur Tk",
+      "addressLocality": "Namakkal",
+      "addressRegion": "TN",
+      "postalCode": "637213",
+      "addressCountry": "IN"
+    },
+    "openingHours": "Mo-Sa 09:00-19:00"
+  }
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
@@ -318,6 +343,11 @@
 
         <!-- Action Buttons Cluster -->
         <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+          <!-- PWA Mobile App Install Button -->
+          <button type="button" id="pwa-install-btn" onclick="triggerPwaInstall()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] sm:text-xs px-3 py-2 sm:py-2.5 rounded-xl shadow-sm items-center gap-1.5 transition whitespace-nowrap">
+            <span>📲</span> <span data-ta="ஆப் நிறுவு" data-en="Install App">ஆப் நிறுவு</span>
+          </button>
+
           <!-- Bill App Download -->
           <button type="button" onclick="openProtectedTool('https://github.com/VPSCOMPUTER/VPSCOMPUTERS/releases/download/V3.2/Setup_VPS_Cafe_Pro.exe', true)" class="bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-[11px] sm:text-xs px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-gold-400/30 shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <span>⬇</span> <span data-ta="பில் ஆப்" data-en="Bill App">பில் ஆப்</span>
@@ -1038,6 +1068,116 @@
             </div>
             <span id="adm-gallery-status" class="text-xs font-bold text-emerald-700 block"></span>
             <div id="adm-gallery-list" class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
+          </div>
+
+          <!-- =======================================================
+               4. REPORTS, ANALYTICS & AUTOMATIC BACKUP SUITE
+          ======================================================== -->
+          <div class="grid lg:grid-cols-12 gap-5">
+            <!-- Reports & Analytics (7 cols) -->
+            <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-3xl border border-brand-200 shadow-premium space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-0.5 rounded-full">📊 REPORTS & ANALYTICS</span>
+                  <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1">வணிக அறிக்கைகள் & தளப் பகுப்பாய்வு</h3>
+                </div>
+                <button type="button" onclick="exportAdminAppsCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow-sm transition">📥 Export Excel / CSV</button>
+              </div>
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                  <span class="text-[10px] font-bold text-slate-500 block">இன்றைய ஆர்டர்கள்</span>
+                  <span id="adm-rep-today" class="text-xl font-black text-brand-900">0</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                  <span class="text-[10px] font-bold text-slate-500 block">தளப் பார்வைகள் (Views)</span>
+                  <span id="adm-rep-views" class="text-xl font-black text-indigo-700">0</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                  <span class="text-[10px] font-bold text-slate-500 block">மொத்த வாடிக்கையாளர்கள்</span>
+                  <span id="adm-rep-crm-count" class="text-xl font-black text-emerald-700">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Automatic Backup & Restore (5 cols) -->
+            <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl border border-amber-200 shadow-premium space-y-3 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 px-3 py-0.5 rounded-full">💾 AUTOMATIC BACKUP</span>
+                <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1">தானியங்கி காப்புப்பிரதி & மீட்டெடுப்பு</h3>
+                <p id="adm-backup-last" class="text-[11px] font-semibold text-slate-500 mt-1">கடைசி Auto-Backup: தயாராகிறது...</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <button type="button" onclick="downloadFullSystemBackup()" class="bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">⬇ Full Backup (.json)</button>
+                <label class="cursor-pointer text-center bg-slate-100 hover:bg-slate-200 text-brand-900 font-extrabold text-xs py-2.5 px-3 rounded-xl border border-slate-300 transition">
+                  ⬆ Restore JSON
+                  <input type="file" accept=".json" onchange="restoreFullSystemBackup(this)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- =======================================================
+               5. PRINTING DESIGN APPROVAL PROOF UPLOADER
+          ======================================================== -->
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-rose-200 shadow-premium space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-[10px] font-black uppercase tracking-wider text-rose-700 bg-rose-50 px-3 py-0.5 rounded-full">🎨 DESIGN APPROVAL (PRINTING)</span>
+              <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1">வாடிக்கையாளர் வடிவமைப்பு ஒப்புதல் (Send Design Proof)</h3>
+              <p class="text-xs text-slate-500">திருமண அழைப்பிதழ் / விசிட்டிங் கார்டு / பிரிண்ட் மாதிரிப் படத்தை Token ID-க்கு பதிவேற்றினால், வாடிக்கையாளர் Track Order பக்கத்தில் பார்த்து Approve / Edit செய்யலாம்.</p>
+            </div>
+            <div class="grid sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Token / Request ID *</label>
+                <input type="text" id="adm-proof-token" placeholder="உதா: PRT-123456" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold uppercase" />
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">மாதிரிப் படம் (Design Proof Image) *</label>
+                <input type="file" id="adm-proof-file" accept="image/*" class="w-full text-xs border border-slate-300 rounded-xl p-1.5" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">குறிப்பு (Note)</label>
+                <input type="text" id="adm-proof-note" placeholder="உதா: எழுத்துப் பிழை சரிபார்க்கவும்" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs" />
+              </div>
+              <div class="sm:col-span-2">
+                <button type="button" onclick="window.vpsUploadDesignProof && window.vpsUploadDesignProof()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">📤 Send Proof</button>
+              </div>
+            </div>
+            <div id="adm-proof-status" class="text-xs font-bold text-emerald-700"></div>
+          </div>
+
+          <!-- =======================================================
+               6. CUSTOMER CRM & STAFF MANAGEMENT
+          ======================================================== -->
+          <div class="grid lg:grid-cols-12 gap-5">
+            <!-- Customer CRM (7 cols) -->
+            <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-premium space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-0.5 rounded-full">👥 CUSTOMER CRM</span>
+                  <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1">வாடிக்கையாளர் பட்டியல் (Customer Directory)</h3>
+                </div>
+                <input type="text" id="adm-crm-search" oninput="renderAdminCrm()" placeholder="🔍 பெயர் / எண் தேடு..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold" />
+              </div>
+              <div id="adm-crm-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Staff Management (5 cols) -->
+            <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-premium space-y-4">
+              <div class="border-b border-slate-100 pb-3">
+                <span class="text-[10px] font-black uppercase tracking-wider text-indigo-800 bg-indigo-100 px-3 py-0.5 rounded-full">🧑‍💻 STAFF MANAGEMENT</span>
+                <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1">பணியாளர்கள் மேலாண்மை</h3>
+              </div>
+              <div class="grid grid-cols-12 gap-2">
+                <input type="text" id="adm-staff-name" placeholder="பெயர்" class="col-span-5 px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+                <select id="adm-staff-role" class="col-span-4 px-2 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+                  <option value="Operator">Operator</option>
+                  <option value="Designer">Designer</option>
+                  <option value="Cashier">Cashier</option>
+                </select>
+                <button type="button" onclick="addAdminStaff()" class="col-span-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl">➕ Add</button>
+              </div>
+              <div id="adm-staff-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+            </div>
           </div>
 
           <!-- Summary Counters -->
@@ -2424,6 +2564,8 @@
       if ($('adm-stat-processing')) $('adm-stat-processing').textContent = processing;
       if ($('adm-stat-completed')) $('adm-stat-completed').textContent = completed;
       if ($('adm-stat-rejected')) $('adm-stat-rejected').textContent = rejected;
+      window._vpsAdminAppsRef = list;
+      if (typeof window.refreshAdminEnterpriseWidgets === 'function') window.refreshAdminEnterpriseWidgets(list);
     }
 
     window.filterAdminApps = function () {
@@ -3027,6 +3169,34 @@
       await syncCmsStateToCloud();
     };
 
+    window.vpsUploadDesignProof = async function () {
+      if (!isUserAdminEmail(currentUser)) return;
+      const tok = ($('adm-proof-token')?.value || '').trim().toUpperCase();
+      const fileEl = $('adm-proof-file');
+      const note = ($('adm-proof-note')?.value || '').trim();
+      const stEl = $('adm-proof-status');
+      if (!tok || !fileEl || !fileEl.files || !fileEl.files.length) {
+        alert('தயவுசெய்து Token ID மற்றும் Design Proof படத்தைத் தேர்ந்தெடுக்கவும்!');
+        return;
+      }
+      try {
+        const imgData = await compressImageFile(fileEl.files[0], 800, 0.78);
+        const proofObj = { imgData, note, approved: 'pending', updatedAtMs: Date.now() };
+        const map = JSON.parse(localStorage.getItem('vps_design_proofs_v1') || '{}');
+        map[tok] = proofObj;
+        localStorage.setItem('vps_design_proofs_v1', JSON.stringify(map));
+        if (db) {
+          try {
+            await setDoc(doc(db, 'site_public', 'order_statuses'), { [tok]: { reqId: tok, designProof: proofObj, updatedAtMs: Date.now() } }, { merge: true });
+          } catch (ePf) {}
+        }
+        if (stEl) stEl.textContent = `✅ ${tok} ஆர்டருக்கான Design Proof வெற்றிகரமாக அனுப்பப்பட்டது!`;
+        fileEl.value = '';
+      } catch (e) {
+        alert('Proof Upload பிழை.');
+      }
+    };
+
     window.refreshAdminManualLists = function () {
       renderAdminCustomNotifs();
       renderAdminFlashList();
@@ -3100,6 +3270,7 @@
                   status: d.status || 'submitted',
                   adminNote: d.adminNote || '',
                   details: d.details || '',
+                  designProof: d.designProof || null,
                   updatedAtMs: d.updatedAtMs || 0,
                   when: d.updatedAtMs ? new Date(d.updatedAtMs).toLocaleString('en-IN') : ''
                 }, 4);
@@ -4608,13 +4779,22 @@
         return;
       }
 
-      const stepIndex = (st) => st === 'completed' ? 3 : (st === 'processing' ? 2 : (st === 'rejected' ? 0 : 1));
+      const stepIndex = (st, isPrint) => {
+        if (st === 'completed') return isPrint ? 4 : 3;
+        if (st === 'processing') return isPrint ? 3 : 2;
+        if (st === 'rejected') return 0;
+        return 1;
+      };
+      const proofsMap = JSON.parse(localStorage.getItem('vps_design_proofs_v1') || '{}');
       box.innerHTML = list.map(o => {
-        const idx = stepIndex(o.status);
-        const steps = currentLang === 'ta'
-        ? ['சமர்ப்பிக்கப்பட்டது', 'ஆய்வில் உள்ளது', 'தயார் / முடிந்தது']
-        : ['Submitted', 'In Progress', 'Ready / Completed'];
+        const isPrint = String(o.reqId || '').toUpperCase().startsWith('PRT-') || String(o.serviceTa || '').toLowerCase().includes('print');
+        const idx = stepIndex(o.status, isPrint);
+        const steps = isPrint
+          ? (currentLang === 'ta' ? ['ஆர்டர் பெறப்பட்டது', 'வடிவமைப்பு / Proof', 'அச்சிடப்படுகிறது', 'தயார் (Pickup)'] : ['Received', 'Design Proof', 'Printing', 'Ready for Pickup'])
+          : (currentLang === 'ta' ? ['சமர்ப்பிக்கப்பட்டது', 'ஆய்வில் உள்ளது', 'தயார் / முடிந்தது'] : ['Submitted', 'In Progress', 'Ready / Completed']);
+        const proof = o.designProof || proofsMap[String(o.reqId || '').toUpperCase()] || null;
         const waMsg = `வணக்கம் VPS Computers, எனது ஆர்டர் நிலை: ${o.reqId} (${o.serviceTa})`;
+        const rcptJson = JSON.stringify({ reqId: o.reqId, name: o.name || '-', phone: o.phone || '-', service: o.serviceTa, details: o.details || '-', amount: o.utr || '-', utr: o.utr || '-' }).replace(/'/g, '&#39;');
         return `<div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-premium space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
@@ -4623,7 +4803,7 @@
             </div>
             <span class="text-xs font-bold text-slate-500">${o.when || ''}</span>
           </div>
-          <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-extrabold">
+          <div class="grid ${isPrint ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-2 text-center text-[11px] font-extrabold">
             ${steps.map((lbl, i) => `
               <div class="p-2.5 rounded-xl border ${idx >= i + 1 ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-400'}">
                 <span class="block text-base mb-0.5">${idx >= i + 1 ? '✅' : '⏳'}</span>
@@ -4631,12 +4811,29 @@
               </div>
             `).join('')}
           </div>
-          ${o.details ? `<p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><strong>விவரம்:</strong> ${o.details}</p>` : ''}
-          ${o.adminNote ? `<p class="text-xs text-amber-950 bg-amber-50 border border-amber-200 p-3 rounded-xl"><strong>📢 அலுவலகக் குறிப்பு:</strong> ${o.adminNote}</p>` : ''}
-          ${o.status === 'rejected' ? '<p class="text-xs font-extrabold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">❌ இந்த விண்ணப்பம் Hold / நிராகரிக்கப்பட்டுள்ளது. விவரங்களுக்கு எங்களைத் தொடர்பு கொள்ளவும்.</p>' : ''}
+          ${proof && proof.imgData ? `
+            <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-rose-900">🎨 ${currentLang === 'ta' ? 'வடிவமைப்பு மாதிரி (Design Proof Approval)' : 'Design Proof for Your Approval'}</span>
+                <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${proof.approved === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${proof.approved === 'approved' ? '✅ Approved' : '⏳ Pending Approval'}</span>
+              </div>
+              <img src="${proof.imgData}" alt="Design Proof" class="w-full max-h-60 object-contain rounded-xl border border-slate-200 bg-white p-1" />
+              ${proof.note ? `<p class="text-xs text-slate-700 font-semibold">${proof.note}</p>` : ''}
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="respondDesignProof('${o.reqId}', 'approved')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl">✅ ${currentLang === 'ta' ? 'வடிவமைப்பை உறுதி செய்' : 'Approve Design'}</button>
+                <button type="button" onclick="respondDesignProof('${o.reqId}', 'changes')" class="flex-1 bg-amber-500 hover:bg-amber-600 text-brand-950 font-extrabold text-xs py-2.5 rounded-xl">✏️ ${currentLang === 'ta' ? 'மாற்றம் தேவை' : 'Request Changes'}</button>
+              </div>
+            </div>
+          ` : ''}
+          ${o.details ? `<p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><strong>${currentLang === 'ta' ? 'விவரம்:' : 'Details:'}</strong> ${o.details}</p>` : ''}
+          ${o.adminNote ? `<p class="text-xs text-amber-950 bg-amber-50 border border-amber-200 p-3 rounded-xl"><strong>📢 ${currentLang === 'ta' ? 'அலுவலகக் குறிப்பு:' : 'Shop Remark:'}</strong> ${o.adminNote}</p>` : ''}
+          ${o.status === 'rejected' ? '<p class="text-xs font-extrabold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">❌ Hold / Rejected. Please contact shop.</p>' : ''}
           <div class="flex flex-wrap justify-between items-center gap-2 pt-1">
-            <button type="button" onclick="runPublicOrderTracker()" class="bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-extrabold text-xs px-4 py-2 rounded-xl transition">🔄 Refresh Live Status</button>
-            <a href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(waMsg)}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl">💬 WhatsApp-ல் கேட்க</a>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="runPublicOrderTracker()" class="bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">🔄 Refresh</button>
+              <button type="button" onclick='printVpsReceipt(${rcptJson})' class="bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">🧾 ${currentLang === 'ta' ? 'ரசீது' : 'Receipt'}</button>
+            </div>
+            <a href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(waMsg)}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl">💬 WhatsApp</a>
           </div>
         </div>`;
       }).join('');
@@ -4709,8 +4906,12 @@
         }
         const waText = `வணக்கம் VPS Computers, Online Print Order!\n🆔 Token: ${tokenId}\n👤 Name: ${name}\n📞 Phone: ${phone}\n🖨️ ${details}\n💳 Payment: ${utr}`;
         statusBox.className = 'p-4 rounded-2xl text-xs font-extrabold text-center bg-emerald-100 text-emerald-900 border border-emerald-300 space-y-2 block';
+        const rcptPayload = JSON.stringify({ reqId: tokenId, name, phone, service: 'Online Print & Xerox Order', details, amount: '₹' + total, utr }).replace(/'/g, '&#39;');
         statusBox.innerHTML = `<div>✅ Print ஆர்டர் பதிவானது! Token ID: <span class="text-base text-brand-700">${tokenId}</span></div>
-          <a href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(waText)}" target="_blank" class="inline-block bg-emerald-600 text-white px-4 py-2 rounded-xl mt-1">💬 WhatsApp Confirmation அனுப்பவும்</a>`;
+          <div class="flex flex-wrap justify-center gap-2 mt-2">
+            <button type="button" onclick='printVpsReceipt(${rcptPayload})' class="bg-brand-900 text-gold-300 px-4 py-2 rounded-xl">🧾 ரசீது அச்சிடு (Print Receipt)</button>
+            <a href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(waText)}" target="_blank" class="bg-emerald-600 text-white px-4 py-2 rounded-xl">💬 WhatsApp Confirmation</a>
+          </div>`;
         btn.textContent = '✔ ஆர்டர் சமர்ப்பிக்கப்பட்டது';
       } catch (e) {
         alert('Upload செய்வதில் பிழை. மீண்டும் முயற்சிக்கவும்.');
@@ -4969,6 +5170,232 @@
     updateLiveShopStatus();
     if (document.getElementById('ft-age-asof')) {
       document.getElementById('ft-age-asof').value = new Date().toISOString().split('T')[0];
+    }
+
+    // =========================================================================
+    // 7. ENTERPRISE SUITE JS: RECEIPTS, DESIGN APPROVAL, CRM, STAFF, REPORTS, BACKUP & PWA
+    // =========================================================================
+
+    // 1. Printable Payment & Order Receipt
+    function printVpsReceipt(data) {
+      const d = data || {};
+      const w = window.open('', '_blank', 'width=480,height=650');
+      if (!w) { alert('Popup blocked! Please allow popups to print receipt.'); return; }
+      w.document.write(`<!DOCTYPE html><html><head><title>Receipt - ${d.reqId || 'VPS'}</title>
+        <style>body{font-family:sans-serif;padding:24px;color:#0f172a;max-width:420px;margin:auto}
+        .box{border:2px dashed #4c1d95;border-radius:16px;padding:20px}
+        h2{margin:0;color:#1e103c;font-size:18px} p{margin:4px 0;font-size:12px}
+        hr{border:none;border-top:1px dashed #cbd5e1;margin:12px 0}
+        .row{display:flex;justify-content:space-between;font-size:13px;margin:6px 0}
+        .btn{margin-top:16px;width:100%;padding:10px;background:#6d28d9;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+        @media print{.btn{display:none}}</style></head><body>
+        <div class="box">
+          <h2>VPS COMPUTERS & PRINTERS</h2>
+          <p>3/131, Indra Nagar, Vadakaraiattur, Namakkal - 637213</p>
+          <p>Phone / WhatsApp: +91 98439 91974 | vpscomputers.com</p>
+          <hr/>
+          <div class="row"><span>Token / Req ID:</span><strong>${d.reqId || '-'}</strong></div>
+          <div class="row"><span>Date:</span><strong>${new Date().toLocaleString('en-IN')}</strong></div>
+          <div class="row"><span>Customer:</span><strong>${d.name || '-'}</strong></div>
+          <div class="row"><span>Mobile:</span><strong>${d.phone || '-'}</strong></div>
+          <div class="row"><span>Service:</span><strong>${d.service || '-'}</strong></div>
+          <hr/>
+          <p><strong>Details:</strong> ${d.details || '-'}</p>
+          <div class="row"><span>Payment / UTR:</span><strong>${d.utr || d.amount || 'Pay at Shop'}</strong></div>
+          <hr/>
+          <p style="text-align:center;color:#64748b">Thank you for choosing VPS Computers & Printers!</p>
+        </div>
+        <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      </body></html>`);
+      w.document.close();
+    }
+
+    // 2. Customer Design Proof Approval Response
+    function respondDesignProof(reqId, decision) {
+      const tok = String(reqId || '').toUpperCase();
+      const map = JSON.parse(localStorage.getItem('vps_design_proofs_v1') || '{}');
+      if (map[tok]) {
+        map[tok].approved = decision;
+        localStorage.setItem('vps_design_proofs_v1', JSON.stringify(map));
+      }
+      const msg = decision === 'approved'
+        ? `வணக்கம் VPS Computers, எனது பிரிண்டிங் ஆர்டர் (${tok}) வடிவமைப்பு (Design Proof) சரியாக உள்ளது. ✅ APPROVED! அச்சிடலாம்.`
+        : `வணக்கம் VPS Computers, எனது பிரிண்டிங் ஆர்டர் (${tok}) வடிவமைப்பில் சிறிய மாற்றம் தேவை. ✏️ Changes needed: `;
+      window.open(`https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+      runPublicOrderTracker();
+    }
+
+    // 3. Built-in Analytics Counter
+    (function trackSiteVisit() {
+      try {
+        const v = Number(localStorage.getItem('vps_site_views_v1') || 0) + 1;
+        localStorage.setItem('vps_site_views_v1', String(v));
+      } catch (e) {}
+    })();
+
+    // 4. Admin Enterprise Widgets (Reports, CRM, Staff, Auto-Backup)
+    window.refreshAdminEnterpriseWidgets = function(appsList) {
+      const list = appsList || window._vpsAdminAppsRef || [];
+      const todayStr = new Date().toLocaleDateString('en-IN');
+      const todayCount = list.filter(a => {
+        const d = a.createdAt && a.createdAt.toDate ? a.createdAt.toDate().toLocaleDateString('en-IN') : '';
+        return d === todayStr;
+      }).length;
+
+      const repToday = document.getElementById('adm-rep-today');
+      const repViews = document.getElementById('adm-rep-views');
+      if (repToday) repToday.textContent = todayCount;
+      if (repViews) repViews.textContent = localStorage.getItem('vps_site_views_v1') || '1';
+
+      renderAdminCrm();
+      renderAdminStaff();
+      runDailyAutoBackup(list);
+    };
+
+    function exportAdminAppsCsv() {
+      const list = window._vpsAdminAppsRef || [];
+      if (!list.length) { alert('Export செய்ய விண்ணப்பங்கள் இல்லை.'); return; }
+      const headers = ['Request ID', 'Name', 'Phone', 'Service', 'Status', 'Payment/UTR', 'Admin Note'];
+      const rows = list.map(a => [a.reqId || a.id, a.name, a.phone, a.serviceTa || a.serviceEn, a.status, a.utr || a.details, a.adminNote].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `VPS-Report-${new Date().toISOString().split('T')[0]}.csv`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAdminCrm() {
+      const box = document.getElementById('adm-crm-list');
+      const countEl = document.getElementById('adm-rep-crm-count');
+      if (!box) return;
+      const list = window._vpsAdminAppsRef || [];
+      const q = (document.getElementById('adm-crm-search')?.value || '').trim().toLowerCase();
+      const crmMap = new Map();
+      list.forEach(a => {
+        const phone = String(a.phone || '').replace(/[^0-9]/g, '');
+        const key = phone || String(a.name || '').toLowerCase();
+        if (!key) return;
+        if (!crmMap.has(key)) crmMap.set(key, { name: a.name || 'Customer', phone, count: 0, lastService: a.serviceTa || '' });
+        crmMap.get(key).count++;
+      });
+      const customers = Array.from(crmMap.values()).filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q));
+      if (countEl) countEl.textContent = crmMap.size;
+      if (!customers.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400 font-semibold">வாடிக்கையாளர் பதிவுகள் இல்லை.</p>';
+        return;
+      }
+      box.innerHTML = customers.map(c => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
+          <div class="min-w-0">
+            <p class="font-black text-brand-900 truncate">${c.name} <span class="text-[10px] font-bold bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full ml-1">${c.count} Orders</span></p>
+            <p class="text-[11px] text-slate-500 truncate">${c.phone || '-'} • ${c.lastService}</p>
+          </div>
+          ${c.phone ? `<a href="https://wa.me/91${c.phone.slice(-10)}" target="_blank" class="bg-emerald-600 text-white font-extrabold text-[10px] px-2.5 py-1.5 rounded-lg shrink-0">💬 WA</a>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderAdminStaff() {
+      const box = document.getElementById('adm-staff-list');
+      if (!box) return;
+      const staff = JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]');
+      if (!staff.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400 font-semibold">பணியாளர்கள் சேர்க்கப்படவில்லை.</p>';
+        return;
+      }
+      box.innerHTML = staff.map((s, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+          <div><span class="font-black text-brand-900">${s.name}</span> <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full ml-1">${s.role}</span></div>
+          <button type="button" onclick="removeAdminStaff(${idx})" class="text-red-600 font-extrabold text-[10px] bg-red-50 px-2 py-1 rounded-lg">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addAdminStaff() {
+      const name = (document.getElementById('adm-staff-name')?.value || '').trim();
+      const role = document.getElementById('adm-staff-role')?.value || 'Operator';
+      if (!name) return;
+      const staff = JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]');
+      staff.push({ name, role, active: true });
+      localStorage.setItem('vps_staff_list_v1', JSON.stringify(staff));
+      document.getElementById('adm-staff-name').value = '';
+      renderAdminStaff();
+    }
+
+    function removeAdminStaff(idx) {
+      const staff = JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]');
+      staff.splice(idx, 1);
+      localStorage.setItem('vps_staff_list_v1', JSON.stringify(staff));
+      renderAdminStaff();
+    }
+
+    // 5. Automatic Daily Backup & Manual Full Backup / Restore
+    function runDailyAutoBackup(appsList) {
+      try {
+        const snap = {
+          backedUpAt: new Date().toLocaleString('en-IN'),
+          notifications: window.manualLiveNotifs || [],
+          flashCards: window.manualFlashCards || [],
+          staff: JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]'),
+          publicOrders: JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]'),
+          appsCount: (appsList || []).length
+        };
+        localStorage.setItem('vps_auto_backup_v1', JSON.stringify(snap));
+        const lbl = document.getElementById('adm-backup-last');
+        if (lbl) lbl.textContent = '✅ கடைசி Auto-Backup: ' + snap.backedUpAt;
+      } catch (e) {}
+    }
+
+    function downloadFullSystemBackup() {
+      const payload = {
+        backedUpAt: new Date().toISOString(),
+        notifications: window.manualLiveNotifs || [],
+        flashCards: window.manualFlashCards || [],
+        gallery: window.manualGalleryImages || [],
+        staff: JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]'),
+        publicOrders: JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]'),
+        applications: window._vpsAdminAppsRef || []
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `VPS-Full-Backup-${new Date().toISOString().split('T')[0]}.json`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreFullSystemBackup(inputEl) {
+      if (!inputEl || !inputEl.files || !inputEl.files.length) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.staff)) localStorage.setItem('vps_staff_list_v1', JSON.stringify(data.staff));
+          if (Array.isArray(data.publicOrders)) localStorage.setItem('vps_public_orders_v1', JSON.stringify(data.publicOrders));
+          if (Array.isArray(data.notifications)) localStorage.setItem('vps_manual_notifs_v1', JSON.stringify(data.notifications));
+          if (Array.isArray(data.flashCards)) localStorage.setItem('vps_manual_flash_v1', JSON.stringify(data.flashCards));
+          alert('✅ Backup வெற்றிகரமாக மீட்டெடுக்கப்பட்டது! பக்கம் புதுப்பிக்கப்படும்.');
+          location.reload();
+        } catch (err) {
+          alert('❌ தவறான Backup JSON கோப்பு.');
+        }
+      };
+      reader.readAsText(inputEl.files[0]);
+    }
+
+    // 6. PWA Mobile App Install Prompt
+    let deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) { btn.classList.remove('hidden'); btn.classList.add('flex'); }
+    });
+    async function triggerPwaInstall() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      await deferredPwaPrompt.userChoice;
+      deferredPwaPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
     }
 
     // Initialize Default Language & View
