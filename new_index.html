@@ -782,8 +782,8 @@
             <div class="md:col-span-2">
               <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="வடிவமைப்பு" data-en="Design">வடிவமைப்பு</label>
               <select id="est-design" onchange="calcPrintEstimate()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50 focus:border-brand-600 focus:outline-none">
-                <option value="0" data-ta="என்னிடம் உள்ளது" data-en="I have a design">என்னிடம் உள்ளது</option>
-                <option value="150" data-ta="புதிய வடிவமைப்பு (+₹150)" data-en="Need new design (+₹150)">புதிய வடிவமைப்பு (+₹150)</option>
+                <option value="own" data-ta="என்னிடம் உள்ளது" data-en="I have a design">என்னிடம் உள்ளது</option>
+                <option value="new" data-ta="புதிய வடிவமைப்பு (+₹150)" data-en="Need new design (+₹150)">புதிய வடிவமைப்பு (+₹150)</option>
               </select>
             </div>
             <div class="md:col-span-3 flex flex-col sm:flex-row md:flex-col gap-2">
@@ -794,6 +794,8 @@
               <button type="button" onclick="orderEstimateOnWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-sm transition" data-ta="💬 வாட்ஸ்அப்பில் ஆர்டர் செய்" data-en="💬 Order on WhatsApp">💬 வாட்ஸ்அப்பில் ஆர்டர் செய்</button>
             </div>
           </div>
+          <p id="est-bulk-badge" class="mt-3 text-[11px] font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1.5 rounded-xl inline-block"></p>
+          <div id="est-live-rate-card" class="hidden mt-4 pt-4 border-t border-slate-100"></div>
         </div>
 
         <!-- Services Grid for Selected Category -->
@@ -1071,6 +1073,128 @@
           </div>
 
           <!-- =======================================================
+               PRICE LIST MANAGER (LIVE EDITABLE PRICING & RATE CARD)
+          ======================================================== -->
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-brand-200 shadow-premium space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-gold-300 bg-brand-900 px-3 py-0.5 rounded-full">💰 LIVE PRICE LIST MANAGER</span>
+                <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1.5">கட்டணப் பட்டியல் மாற்றம் (Update Print & Design Prices)</h3>
+                <p class="text-xs text-slate-500">இங்கே நீங்கள் விலைகளை மாற்றி சேமித்தால், Online Print Order, Price Estimator, Dynamic UPI QR & Rate Card எல்லாவற்றிலும் உடனடியாக மாறிவிடும்.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="window.vpsResetPricing && window.vpsResetPricing()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs px-3.5 py-2 rounded-xl border border-slate-300 transition">↩ Default விலைகள்</button>
+                <button type="button" onclick="window.vpsSavePricing && window.vpsSavePricing()" class="bg-brand-600 hover:bg-brand-700 text-white font-black text-xs px-4 py-2 rounded-xl shadow-blue-glow transition">💾 Save & Publish Prices</button>
+              </div>
+            </div>
+
+            <!-- Section A: Online Print & Xerox Rates -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <h4 class="text-xs font-black text-brand-900">🖨️ A. ஆன்லைன் பிரிண்ட் & ஜெராக்ஸ் கட்டணங்கள் (Online Print & Xerox - ₹)</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">B&W Print (₹ / page)</label>
+                  <input type="number" step="0.5" min="0" id="adm-pr-bw" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Colour Print (₹ / page)</label>
+                  <input type="number" step="0.5" min="0" id="adm-pr-color" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Lamination (+₹)</label>
+                  <input type="number" step="1" min="0" id="adm-pr-lam" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Spiral Binding (+₹)</label>
+                  <input type="number" step="1" min="0" id="adm-pr-spiral" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Lam + Spiral (+₹)</label>
+                  <input type="number" step="1" min="0" id="adm-pr-lamspiral" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Section B: Instant Printing Price Estimator Rates -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <h4 class="text-xs font-black text-brand-900">🧮 B. பிரிண்டிங் Price Estimator யூனிட் விலைகள் (Per Card / Copy - ₹)</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Visiting Card Std (₹)</label>
+                  <input type="number" step="0.1" min="0" id="adm-pr-vcstd" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Visiting Card Matte (₹)</label>
+                  <input type="number" step="0.1" min="0" id="adm-pr-vcmatte" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Notice A5 1-Color (₹)</label>
+                  <input type="number" step="0.1" min="0" id="adm-pr-noticea5" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Notice A4 Color (₹)</label>
+                  <input type="number" step="0.1" min="0" id="adm-pr-noticea4" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Wedding Card+Print (₹)</label>
+                  <input type="number" step="0.5" min="0" id="adm-pr-wedding" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">A4 Color+Lam (₹)</label>
+                  <input type="number" step="0.5" min="0" id="adm-pr-collam" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">New Design Fee (+₹)</label>
+                  <input type="number" step="10" min="0" id="adm-pr-design" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Bulk Min Qty (nos)</label>
+                  <input type="number" step="100" min="100" id="adm-pr-bulkqty" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Bulk Discount (%)</label>
+                  <input type="number" step="1" min="0" max="50" id="adm-pr-bulkpct" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black focus:border-brand-600 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Section C: Extra Custom Rate Card Items -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <div>
+                <h4 class="text-xs font-black text-brand-900">📋 C. கூடுதல் சேவைகள் கட்டணப் பட்டியல் (Custom Rate Card Items)</h4>
+                <p class="text-[11px] text-slate-500">உதா: Passport Photo Sheet, PVC ID Card Print, A3 Color Print போன்ற பிற சேவைகளின் விலைகளை நீங்களே சேர்த்து / நீக்கலாம்.</p>
+              </div>
+              <div class="grid sm:grid-cols-12 gap-2.5 items-end">
+                <div class="sm:col-span-3">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">பெயர் (தமிழ்)</label>
+                  <input type="text" id="adm-cr-name-ta" placeholder="உதா: பாஸ்போர்ட் போட்டோ (8)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Name (English)</label>
+                  <input type="text" id="adm-cr-name-en" placeholder="e.g. Passport Photo (8 nos)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">அலகு (Unit)</label>
+                  <input type="text" id="adm-cr-unit" placeholder="உதா: Set / Card" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">விலை (₹)</label>
+                  <input type="number" step="1" min="0" id="adm-cr-price" placeholder="₹" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-black" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="button" onclick="window.vpsAddCustomRateItem && window.vpsAddCustomRateItem()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2 rounded-xl shadow-sm transition">➕ Add Item</button>
+                </div>
+              </div>
+              <div id="adm-custom-rates-list" class="space-y-1.5"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="adm-price-status" class="text-xs font-extrabold text-emerald-700"></span>
+              <span id="adm-price-updated" class="text-[11px] font-semibold text-slate-500"></span>
+            </div>
+          </div>
+
+          <!-- =======================================================
                4. REPORTS, ANALYTICS & AUTOMATIC BACKUP SUITE
           ======================================================== -->
           <div class="grid lg:grid-cols-12 gap-5">
@@ -1156,9 +1280,13 @@
                   <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-3 py-0.5 rounded-full">👥 CUSTOMER CRM</span>
                   <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1">வாடிக்கையாளர் பட்டியல் (Customer Directory)</h3>
                 </div>
-                <input type="text" id="adm-crm-search" oninput="renderAdminCrm()" placeholder="🔍 பெயர் / எண் தேடு..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold" />
+                <div class="flex items-center gap-2">
+                  <input type="text" id="adm-crm-search" oninput="renderAdminCrm()" placeholder="🔍 பெயர் / எண் தேடு..." class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold w-36 sm:w-44" />
+                  <button type="button" onclick="exportCrmCsv()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-3 py-1.5 rounded-xl shadow-sm transition whitespace-nowrap">📥 CSV</button>
+                </div>
               </div>
-              <div id="adm-crm-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+              <p class="text-[11px] text-slate-500">💡 வாடிக்கையாளரின் முழு விவரம் மற்றும் பழைய ஆர்டர் வரலாற்றைப் பார்க்க <strong>"📋 Details"</strong> பட்டனைக் கிளிக் செய்யவும்.</p>
+              <div id="adm-crm-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
             </div>
 
             <!-- Staff Management (5 cols) -->
@@ -1519,8 +1647,8 @@
               <div>
                 <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="பிரிண்ட் வகை" data-en="Print Type">பிரிண்ட் வகை</label>
                 <select id="po-color" onchange="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                  <option value="2" data-ta="கருப்பு & வெள்ளை (₹2 / பக்கம்)" data-en="B&W (₹2 / page)">கருப்பு & வெள்ளை (₹2 / பக்கம்)</option>
-                  <option value="10" data-ta="கலர் பிரிண்ட் (₹10 / பக்கம்)" data-en="Colour (₹10 / page)">கலர் பிரிண்ட் (₹10 / பக்கம்)</option>
+                  <option value="bw" data-ta="கருப்பு & வெள்ளை (₹2 / பக்கம்)" data-en="B&W (₹2 / page)">கருப்பு & வெள்ளை (₹2 / பக்கம்)</option>
+                  <option value="color" data-ta="கலர் பிரிண்ட் (₹10 / பக்கம்)" data-en="Colour (₹10 / page)">கலர் பிரிண்ட் (₹10 / page)</option>
                 </select>
               </div>
               <div>
@@ -1544,10 +1672,10 @@
               <div>
                 <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="கூடுதல் சேவை" data-en="Finishing Option">கூடுதல் சேவை</label>
                 <select id="po-finish" onchange="updatePrintOrderCalc()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                  <option value="0" data-ta="ஏதுமில்லை (₹0)" data-en="None (₹0)">ஏதுமில்லை (₹0)</option>
-                  <option value="20" data-ta="லேமினேஷன் (+₹20)" data-en="Lamination (+₹20)">லேமினேஷன் (+₹20)</option>
-                  <option value="35" data-ta="ஸ்பைரல் பைண்டிங் (+₹35)" data-en="Spiral Binding (+₹35)">ஸ்பைரல் பைண்டிங் (+₹35)</option>
-                  <option value="55" data-ta="லேமினேஷன் + ஸ்பைரல் (+₹55)" data-en="Lamination + Spiral (+₹55)">லேமினேஷன் + ஸ்பைரல் (+₹55)</option>
+                  <option value="none" data-ta="ஏதுமில்லை (₹0)" data-en="None (₹0)">ஏதுமில்லை (₹0)</option>
+                  <option value="lam" data-ta="லேமினேஷன் (+₹20)" data-en="Lamination (+₹20)">லேமினேஷன் (+₹20)</option>
+                  <option value="spiral" data-ta="ஸ்பைரல் பைண்டிங் (+₹35)" data-en="Spiral Binding (+₹35)">ஸ்பைரல் பைண்டிங் (+₹35)</option>
+                  <option value="lam_spiral" data-ta="லேமினேஷன் + ஸ்பைரல் (+₹55)" data-en="Lamination + Spiral (+₹55)">லேமினேஷன் + ஸ்பைரல் (+₹55)</option>
                 </select>
               </div>
             </div>
@@ -1575,6 +1703,7 @@
               <p class="text-[11px] font-bold text-emerald-700">UPI ID: vpscomputers@ybl</p>
             </div>
             <p class="text-[11px] text-slate-500 leading-relaxed" data-ta="GPay / PhonePe / Paytm மூலம் இந்த QR குறியீட்டை ஸ்கேன் செய்தால் சரியான தொகை தானாக வரும். கடைக்கு வந்து நேரில் செலுத்தவும் விருப்பம் உள்ளது." data-en="Scan this QR code with GPay, PhonePe, or Paytm for exact amount payment. You can also pay at the shop.">GPay / PhonePe / Paytm மூலம் இந்த QR குறியீட்டை ஸ்கேன் செய்தால் சரியான தொகை தானாக வரும். கடைக்கு வந்து நேரில் செலுத்தவும் விருப்பம் உள்ளது.</p>
+            <div id="po-live-rate-card" class="text-left pt-3 border-t border-slate-100 space-y-1.5"></div>
           </div>
         </div>
       </section>
@@ -1971,6 +2100,47 @@
         </button>
 
         <button id="auth-forgot" onclick="vpsForgotPassword()" class="w-full text-xs font-bold text-brand-700 hover:underline" data-ta="கடவுச்சொல் மறந்துவிட்டதா?" data-en="Forgot password?">கடவுச்சொல் மறந்துவிட்டதா?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 5: CRM CUSTOMER FULL DETAILS & ORDER HISTORY
+  ========================================================================== -->
+  <div id="crm-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-brand-950/85 backdrop-blur-md p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-gold-400/40 max-h-[92vh] flex flex-col relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 gold-gradient"></div>
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5 pt-1 shrink-0">
+        <div>
+          <span class="text-[10px] font-black text-emerald-800 uppercase bg-emerald-100 px-3 py-0.5 rounded-full">👥 CRM CUSTOMER PROFILE</span>
+          <h3 id="crm-m-name" class="text-lg font-black text-brand-900 mt-1.5">Customer</h3>
+          <p id="crm-m-meta" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeCrmDetailModal()" class="text-slate-400 hover:text-brand-900 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition font-bold">✕</button>
+      </div>
+
+      <div class="py-4 overflow-y-auto space-y-4 flex-1">
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-brand-50 border border-brand-200 rounded-2xl p-3">
+            <span class="text-[10px] font-bold text-brand-700 block">மொத்த ஆர்டர்கள்</span>
+            <span id="crm-m-total" class="text-xl font-black text-brand-900">0</span>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+            <span class="text-[10px] font-bold text-emerald-700 block">முடிந்தவை</span>
+            <span id="crm-m-done" class="text-xl font-black text-emerald-800">0</span>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+            <span class="text-[10px] font-bold text-amber-800 block">செயலில் / புதியவை</span>
+            <span id="crm-m-pending" class="text-xl font-black text-amber-900">0</span>
+          </div>
+        </div>
+
+        <div id="crm-m-actions" class="flex flex-wrap gap-2"></div>
+
+        <div>
+          <h4 class="text-xs font-black uppercase tracking-wider text-brand-800 mb-2">📂 ஆர்டர் & விண்ணப்ப வரலாறு (Order History):</h4>
+          <div id="crm-m-history" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2523,14 +2693,23 @@
 
         try {
           const usersSnap = await getDocs(collection(db, 'users'));
+          const regUsers = [];
           for (const uDoc of usersSnap.docs) {
             const uData = uDoc.data() || {};
+            regUsers.push({
+              uid: uDoc.id,
+              name: String(uData.name || ''),
+              phone: String(uData.phone || ''),
+              email: String(uData.email || ''),
+              updatedAtMs: uData.updatedAt && uData.updatedAt.toDate ? uData.updatedAt.toDate().getTime() : 0
+            });
             const appSnap = await getDocs(collection(db, 'users', uDoc.id, 'applications'));
             appSnap.forEach(aDoc => {
               const data = aDoc.data();
               mergeFirestoreApp(aDoc.id, { ...data, userEmail: data.userEmail || uData.email || '' }, uDoc.id);
             });
           }
+          window._vpsRegisteredUsersCache = regUsers;
         } catch (eUsers) {}
       }
 
@@ -2802,6 +2981,67 @@
     const LS_FLASH_KEY = 'vps_manual_flash_v1';
     const LS_GALLERY_KEY = 'vps_manual_gallery_v1';
     const LS_LOGO_KEY = 'vps_custom_logo_v1';
+    const LS_PRICING_KEY = 'vps_pricing_v1';
+    const DEFAULT_PRICING = {
+      bwRate: 2,
+      colorRate: 10,
+      lamFee: 20,
+      spiralFee: 35,
+      lamSpiralFee: 55,
+      vcStd: 1.2,
+      vcMatte: 1.8,
+      noticeA5: 1.0,
+      noticeA4Col: 3.5,
+      weddingCard: 12.0,
+      colorPrint: 25.0,
+      designFee: 150,
+      bulkMinQty: 1000,
+      bulkDiscountPct: 15,
+      customItems: [],
+      updatedAt: 0
+    };
+    function sanitizePricing(raw) {
+      const p = raw && typeof raw === 'object' ? raw : {};
+      const num = (v, fb) => {
+        const n = Number(v);
+        return (Number.isFinite(n) && n >= 0) ? n : fb;
+      };
+      const items = Array.isArray(p.customItems)
+        ? p.customItems.filter(it => it && (it.nameTa || it.nameEn)).map(it => ({
+            id: String(it.id || ('cr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+            nameTa: String(it.nameTa || it.nameEn || '').slice(0, 120),
+            nameEn: String(it.nameEn || it.nameTa || '').slice(0, 120),
+            unit: String(it.unit || '').slice(0, 40),
+            price: num(it.price, 0)
+          }))
+        : [];
+      return {
+        bwRate: num(p.bwRate, DEFAULT_PRICING.bwRate),
+        colorRate: num(p.colorRate, DEFAULT_PRICING.colorRate),
+        lamFee: num(p.lamFee, DEFAULT_PRICING.lamFee),
+        spiralFee: num(p.spiralFee, DEFAULT_PRICING.spiralFee),
+        lamSpiralFee: num(p.lamSpiralFee, DEFAULT_PRICING.lamSpiralFee),
+        vcStd: num(p.vcStd, DEFAULT_PRICING.vcStd),
+        vcMatte: num(p.vcMatte, DEFAULT_PRICING.vcMatte),
+        noticeA5: num(p.noticeA5, DEFAULT_PRICING.noticeA5),
+        noticeA4Col: num(p.noticeA4Col, DEFAULT_PRICING.noticeA4Col),
+        weddingCard: num(p.weddingCard, DEFAULT_PRICING.weddingCard),
+        colorPrint: num(p.colorPrint, DEFAULT_PRICING.colorPrint),
+        designFee: num(p.designFee, DEFAULT_PRICING.designFee),
+        bulkMinQty: Math.max(100, Math.round(num(p.bulkMinQty, DEFAULT_PRICING.bulkMinQty))),
+        bulkDiscountPct: Math.min(50, Math.max(0, num(p.bulkDiscountPct, DEFAULT_PRICING.bulkDiscountPct))),
+        customItems: items,
+        updatedAt: num(p.updatedAt, 0)
+      };
+    }
+    function loadLocalPricing() {
+      try {
+        const raw = localStorage.getItem(LS_PRICING_KEY);
+        return sanitizePricing(raw ? JSON.parse(raw) : DEFAULT_PRICING);
+      } catch (e) { return sanitizePricing(DEFAULT_PRICING); }
+    }
+    window.vpsPricing = loadLocalPricing();
+    window.vpsGetPricing = function () { return window.vpsPricing || sanitizePricing(DEFAULT_PRICING); };
 
     function loadLocalArray(key) {
       try {
@@ -2827,6 +3067,8 @@
       renderAdminCustomNotifs();
       renderAdminFlashList();
       renderAdminGalleryList();
+      if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
+      populateAdminPricingInputs();
     }
 
     function applyRemoteCmsData(data) {
@@ -2838,6 +3080,12 @@
       if (typeof data.logo === 'string' && data.logo.startsWith('data:image')) {
         window.customSiteLogoData = data.logo;
         try { localStorage.setItem(LS_LOGO_KEY, data.logo); } catch (e) {}
+        changed = true;
+      }
+      if (data.pricing && typeof data.pricing === 'object') {
+        const cleanP = sanitizePricing(data.pricing);
+        window.vpsPricing = cleanP;
+        try { localStorage.setItem(LS_PRICING_KEY, JSON.stringify(cleanP)); } catch (e) {}
         changed = true;
       }
       if (changed) refreshAllPublicViews();
@@ -2868,6 +3116,7 @@
           imgData: String(x.imgData || '')
         })),
         logo: String(window.customSiteLogoData || ''),
+        pricing: sanitizePricing(window.vpsPricing),
         updatedAt: Date.now()
       };
 
@@ -2903,6 +3152,7 @@
         flashCards: window.manualFlashCards || [],
         gallery: window.manualGalleryImages || [],
         logo: window.customSiteLogoData || '',
+        pricing: sanitizePricing(window.vpsPricing),
         updatedAt: Date.now()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -3197,10 +3447,160 @@
       }
     };
 
+    function populateAdminPricingInputs() {
+      const p = window.vpsGetPricing();
+      const map = {
+        'adm-pr-bw': p.bwRate,
+        'adm-pr-color': p.colorRate,
+        'adm-pr-lam': p.lamFee,
+        'adm-pr-spiral': p.spiralFee,
+        'adm-pr-lamspiral': p.lamSpiralFee,
+        'adm-pr-vcstd': p.vcStd,
+        'adm-pr-vcmatte': p.vcMatte,
+        'adm-pr-noticea5': p.noticeA5,
+        'adm-pr-noticea4': p.noticeA4Col,
+        'adm-pr-wedding': p.weddingCard,
+        'adm-pr-collam': p.colorPrint,
+        'adm-pr-design': p.designFee,
+        'adm-pr-bulkqty': p.bulkMinQty,
+        'adm-pr-bulkpct': p.bulkDiscountPct
+      };
+      Object.keys(map).forEach(id => {
+        const el = $(id);
+        if (el) el.value = map[id];
+      });
+      const updEl = $('adm-price-updated');
+      if (updEl) {
+        updEl.textContent = p.updatedAt ? ('🕒 கடைசி மாற்றம்: ' + new Date(p.updatedAt).toLocaleString('en-IN')) : 'Default விலைகள் செயலில் உள்ளன';
+      }
+      renderAdminCustomRatesList();
+    }
+
+    function renderAdminCustomRatesList() {
+      const box = $('adm-custom-rates-list');
+      if (!box) return;
+      const items = (window.vpsGetPricing().customItems) || [];
+      if (!items.length) {
+        box.innerHTML = '<p class="text-[11px] text-slate-400 font-semibold">கூடுதல் கட்டணப் பட்டியல் காலியாக உள்ளது. மேலே சேர்க்கலாம்.</p>';
+        return;
+      }
+      box.innerHTML = items.map(it => `
+        <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+          <div class="min-w-0">
+            <span class="font-black text-brand-900">${esc(it.nameTa)}</span>
+            ${it.nameEn && it.nameEn !== it.nameTa ? `<span class="text-slate-400 ml-1">(${esc(it.nameEn)})</span>` : ''}
+            ${it.unit ? `<span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full ml-1">${esc(it.unit)}</span>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-black text-emerald-700">₹${Number(it.price).toLocaleString('en-IN')}</span>
+            <button type="button" onclick="window.vpsDeleteCustomRateItem('${esc(it.id)}')" class="text-red-600 hover:text-red-800 font-extrabold text-[10px] px-2 py-0.5 rounded bg-red-50 border border-red-200">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.vpsSavePricing = async function () {
+      if (!isUserAdminEmail(currentUser)) return;
+      const readVal = (id, fb) => {
+        const el = $(id);
+        if (!el || el.value === '') return fb;
+        const n = Number(el.value);
+        return (Number.isFinite(n) && n >= 0) ? n : fb;
+      };
+      const cur = window.vpsGetPricing();
+      const updated = sanitizePricing({
+        bwRate: readVal('adm-pr-bw', cur.bwRate),
+        colorRate: readVal('adm-pr-color', cur.colorRate),
+        lamFee: readVal('adm-pr-lam', cur.lamFee),
+        spiralFee: readVal('adm-pr-spiral', cur.spiralFee),
+        lamSpiralFee: readVal('adm-pr-lamspiral', cur.lamSpiralFee),
+        vcStd: readVal('adm-pr-vcstd', cur.vcStd),
+        vcMatte: readVal('adm-pr-vcmatte', cur.vcMatte),
+        noticeA5: readVal('adm-pr-noticea5', cur.noticeA5),
+        noticeA4Col: readVal('adm-pr-noticea4', cur.noticeA4Col),
+        weddingCard: readVal('adm-pr-wedding', cur.weddingCard),
+        colorPrint: readVal('adm-pr-collam', cur.colorPrint),
+        designFee: readVal('adm-pr-design', cur.designFee),
+        bulkMinQty: readVal('adm-pr-bulkqty', cur.bulkMinQty),
+        bulkDiscountPct: readVal('adm-pr-bulkpct', cur.bulkDiscountPct),
+        customItems: cur.customItems || [],
+        updatedAt: Date.now()
+      });
+      window.vpsPricing = updated;
+      try { localStorage.setItem(LS_PRICING_KEY, JSON.stringify(updated)); } catch (e) {}
+      if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
+      populateAdminPricingInputs();
+      const cloudOk = await syncCmsStateToCloud();
+      const stEl = $('adm-price-status');
+      if (stEl) {
+        stEl.textContent = cloudOk
+          ? '✅ புதிய விலைகள் உடனடியாக சேமிக்கப்பட்டு இணையதளத்தில் வெளியிடப்பட்டன!'
+          : '✅ விலைகள் இந்த சாதனத்தில் சேமிக்கப்பட்டன (மற்றவர்களுக்கும் தெரிய site-data.json அல்லது Firestore Rules சரிபார்க்கவும்).';
+        setTimeout(() => { stEl.textContent = ''; }, 4500);
+      }
+    };
+
+    window.vpsResetPricing = async function () {
+      if (!isUserAdminEmail(currentUser)) return;
+      if (!confirm('அனைத்து விலைகளையும் Default மதிப்புக்கு மாற்ற வேண்டுமா?')) return;
+      const resetP = sanitizePricing({ ...DEFAULT_PRICING, updatedAt: Date.now() });
+      window.vpsPricing = resetP;
+      try { localStorage.setItem(LS_PRICING_KEY, JSON.stringify(resetP)); } catch (e) {}
+      if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
+      populateAdminPricingInputs();
+      await syncCmsStateToCloud();
+      const stEl = $('adm-price-status');
+      if (stEl) { stEl.textContent = '↩ விலைகள் Default மதிப்புக்கு மாற்றப்பட்டன.'; setTimeout(() => { stEl.textContent = ''; }, 3500); }
+    };
+
+    window.vpsAddCustomRateItem = async function () {
+      if (!isUserAdminEmail(currentUser)) return;
+      const nameTa = ($('adm-cr-name-ta')?.value || '').trim();
+      const nameEn = ($('adm-cr-name-en')?.value || '').trim();
+      const unit = ($('adm-cr-unit')?.value || '').trim();
+      const priceVal = Number($('adm-cr-price')?.value);
+      if ((!nameTa && !nameEn) || !Number.isFinite(priceVal) || priceVal < 0) {
+        alert('தயவுசெய்து சேவையின் பெயர் மற்றும் சரியான விலையை (₹) உள்ளிடவும்.');
+        return;
+      }
+      const cur = window.vpsGetPricing();
+      const newItem = {
+        id: 'cr-' + Date.now(),
+        nameTa: nameTa || nameEn,
+        nameEn: nameEn || nameTa,
+        unit: unit,
+        price: priceVal
+      };
+      cur.customItems = [...(cur.customItems || []), newItem];
+      cur.updatedAt = Date.now();
+      window.vpsPricing = sanitizePricing(cur);
+      try { localStorage.setItem(LS_PRICING_KEY, JSON.stringify(window.vpsPricing)); } catch (e) {}
+      if ($('adm-cr-name-ta')) $('adm-cr-name-ta').value = '';
+      if ($('adm-cr-name-en')) $('adm-cr-name-en').value = '';
+      if ($('adm-cr-unit')) $('adm-cr-unit').value = '';
+      if ($('adm-cr-price')) $('adm-cr-price').value = '';
+      renderAdminCustomRatesList();
+      if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
+      await syncCmsStateToCloud();
+    };
+
+    window.vpsDeleteCustomRateItem = async function (itemId) {
+      if (!isUserAdminEmail(currentUser) || !itemId) return;
+      const cur = window.vpsGetPricing();
+      cur.customItems = (cur.customItems || []).filter(x => x.id !== itemId);
+      cur.updatedAt = Date.now();
+      window.vpsPricing = sanitizePricing(cur);
+      try { localStorage.setItem(LS_PRICING_KEY, JSON.stringify(window.vpsPricing)); } catch (e) {}
+      renderAdminCustomRatesList();
+      if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
+      await syncCmsStateToCloud();
+    };
+
     window.refreshAdminManualLists = function () {
       renderAdminCustomNotifs();
       renderAdminFlashList();
       renderAdminGalleryList();
+      populateAdminPricingInputs();
     };
 
     // PUBLIC ORDER TRACKER & PUBLIC PRINT/SLOT SAVER (LIVE CLOUD-FIRST SYNC)
@@ -4127,6 +4527,7 @@
       if (typeof updateLiveShopStatus === 'function') updateLiveShopStatus();
       if (typeof window.updateToolsLockUI === 'function') window.updateToolsLockUI();
       if (typeof updateSlotChecklist === 'function') updateSlotChecklist();
+      if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
       if (typeof updatePrintOrderCalc === 'function') updatePrintOrderCalc();
       renderNotifications();
       if (typeof renderFlashCards === 'function') renderFlashCards();
@@ -4234,6 +4635,7 @@
         document.getElementById('page-track').classList.remove('hidden');
       } else if (pageKey === 'printorder') {
         document.getElementById('page-printorder').classList.remove('hidden');
+        if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
         updatePrintOrderCalc();
       } else if (pageKey === 'slots') {
         document.getElementById('page-slots').classList.remove('hidden');
@@ -4255,7 +4657,7 @@
       const estEl = document.getElementById('print-price-estimator-section');
       if (pageKey === 'printing') {
         galleryEl.classList.remove('hidden');
-        if (estEl) { estEl.classList.remove('hidden'); calcPrintEstimate(); }
+        if (estEl) { estEl.classList.remove('hidden'); if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI(); calcPrintEstimate(); }
         renderWeddingGallery();
       } else {
         galleryEl.classList.add('hidden');
@@ -4839,13 +5241,129 @@
       }).join('');
     }
 
-    // C. Online Print & Xerox Calculator + Dynamic UPI QR + Submission
+    // C. Online Print & Xerox Calculator + Dynamic UPI QR + Submission (Reads Live Admin Prices)
+    function getLivePricingObj() {
+      if (typeof window.vpsGetPricing === 'function') return window.vpsGetPricing();
+      return { bwRate: 2, colorRate: 10, lamFee: 20, spiralFee: 35, lamSpiralFee: 55, vcStd: 1.2, vcMatte: 1.8, noticeA5: 1.0, noticeA4Col: 3.5, weddingCard: 12.0, colorPrint: 25.0, designFee: 150, bulkMinQty: 1000, bulkDiscountPct: 15, customItems: [] };
+    }
+
+    function escRateHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    window.applyCustomPricingToUI = function () {
+      const p = getLivePricingObj();
+      const ta = currentLang === 'ta';
+
+      const colorSel = document.getElementById('po-color');
+      if (colorSel) {
+        const bwOpt = colorSel.querySelector('option[value="bw"]');
+        const colOpt = colorSel.querySelector('option[value="color"]');
+        if (bwOpt) {
+          bwOpt.setAttribute('data-ta', `கருப்பு & வெள்ளை (₹${p.bwRate} / பக்கம்)`);
+          bwOpt.setAttribute('data-en', `B&W (₹${p.bwRate} / page)`);
+          bwOpt.textContent = ta ? bwOpt.getAttribute('data-ta') : bwOpt.getAttribute('data-en');
+        }
+        if (colOpt) {
+          colOpt.setAttribute('data-ta', `கலர் பிரிண்ட் (₹${p.colorRate} / பக்கம்)`);
+          colOpt.setAttribute('data-en', `Colour (₹${p.colorRate} / page)`);
+          colOpt.textContent = ta ? colOpt.getAttribute('data-ta') : colOpt.getAttribute('data-en');
+        }
+      }
+
+      const finishSel = document.getElementById('po-finish');
+      if (finishSel) {
+        const map = {
+          none: { ta: 'ஏதுமில்லை (₹0)', en: 'None (₹0)' },
+          lam: { ta: `லேமினேஷன் (+₹${p.lamFee})`, en: `Lamination (+₹${p.lamFee})` },
+          spiral: { ta: `ஸ்பைரல் பைண்டிங் (+₹${p.spiralFee})`, en: `Spiral Binding (+₹${p.spiralFee})` },
+          lam_spiral: { ta: `லேமினேஷன் + ஸ்பைரல் (+₹${p.lamSpiralFee})`, en: `Lamination + Spiral (+₹${p.lamSpiralFee})` }
+        };
+        Object.keys(map).forEach(k => {
+          const opt = finishSel.querySelector(`option[value="${k}"]`);
+          if (opt) {
+            opt.setAttribute('data-ta', map[k].ta);
+            opt.setAttribute('data-en', map[k].en);
+            opt.textContent = ta ? map[k].ta : map[k].en;
+          }
+        });
+      }
+
+      const desSel = document.getElementById('est-design');
+      if (desSel) {
+        const newOpt = desSel.querySelector('option[value="new"]');
+        if (newOpt) {
+          newOpt.setAttribute('data-ta', `புதிய வடிவமைப்பு (+₹${p.designFee})`);
+          newOpt.setAttribute('data-en', `Need new design (+₹${p.designFee})`);
+          newOpt.textContent = ta ? newOpt.getAttribute('data-ta') : newOpt.getAttribute('data-en');
+        }
+      }
+
+      const bulkBadge = document.getElementById('est-bulk-badge');
+      if (bulkBadge) {
+        if (p.bulkDiscountPct > 0) {
+          bulkBadge.classList.remove('hidden');
+          bulkBadge.textContent = ta
+            ? `🎉 ${Number(p.bulkMinQty).toLocaleString('en-IN')}+ எண்ணிக்கைக்கு ${p.bulkDiscountPct}% மொத்த ஆர்டர் தள்ளுபடி!`
+            : `🎉 ${p.bulkDiscountPct}% bulk discount applies on orders of ${Number(p.bulkMinQty).toLocaleString('en-IN')}+ qty!`;
+        } else {
+          bulkBadge.classList.add('hidden');
+        }
+      }
+
+      const poCard = document.getElementById('po-live-rate-card');
+      if (poCard) {
+        const customRows = (p.customItems || []).map(it => `
+          <div class="flex justify-between text-[11px] py-1 border-b border-slate-100 last:border-0">
+            <span class="font-semibold text-slate-700">${escRateHtml(ta ? it.nameTa : it.nameEn)}${it.unit ? ` <span class="text-slate-400">(${escRateHtml(it.unit)})</span>` : ''}</span>
+            <span class="font-black text-brand-900">₹${Number(it.price).toLocaleString('en-IN')}</span>
+          </div>
+        `).join('');
+        poCard.innerHTML = `
+          <p class="text-[11px] font-black text-brand-900 mb-1">${ta ? '📋 தற்போதைய கட்டணப் பட்டியல்' : '📋 Current Rate Card'}</p>
+          <div class="flex justify-between text-[11px] py-1 border-b border-slate-100"><span class="text-slate-600">${ta ? 'கருப்பு & வெள்ளை பிரிண்ட்' : 'B&W Print'}</span><span class="font-black text-brand-900">₹${p.bwRate} / ${ta ? 'பக்கம்' : 'pg'}</span></div>
+          <div class="flex justify-between text-[11px] py-1 border-b border-slate-100"><span class="text-slate-600">${ta ? 'கலர் பிரிண்ட்' : 'Colour Print'}</span><span class="font-black text-brand-900">₹${p.colorRate} / ${ta ? 'பக்கம்' : 'pg'}</span></div>
+          <div class="flex justify-between text-[11px] py-1 border-b border-slate-100"><span class="text-slate-600">${ta ? 'லேமினேஷன்' : 'Lamination'}</span><span class="font-black text-brand-900">₹${p.lamFee}</span></div>
+          <div class="flex justify-between text-[11px] py-1 ${customRows ? 'border-b border-slate-100' : ''}"><span class="text-slate-600">${ta ? 'ஸ்பைரல் பைண்டிங்' : 'Spiral Binding'}</span><span class="font-black text-brand-900">₹${p.spiralFee}</span></div>
+          ${customRows}
+        `;
+      }
+
+      const estCard = document.getElementById('est-live-rate-card');
+      if (estCard) {
+        const items = p.customItems || [];
+        if (items.length) {
+          estCard.classList.remove('hidden');
+          estCard.innerHTML = `
+            <p class="text-xs font-black text-brand-900 mb-2">${ta ? '📌 பிற சேவை கட்டணங்கள்' : '📌 Additional Service Rates'}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${items.map(it => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-700 truncate pr-2">${escRateHtml(ta ? it.nameTa : it.nameEn)}${it.unit ? ` <span class="text-[10px] text-slate-400">(${escRateHtml(it.unit)})</span>` : ''}</span>
+                  <span class="font-black text-emerald-700 shrink-0">₹${Number(it.price).toLocaleString('en-IN')}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          estCard.classList.add('hidden');
+          estCard.innerHTML = '';
+        }
+      }
+
+      if (typeof calcPrintEstimate === 'function' && document.getElementById('est-total-val')) calcPrintEstimate();
+    };
+
     function updatePrintOrderCalc() {
-      const rate = Number(document.getElementById('po-color')?.value || 2);
+      const p = getLivePricingObj();
+      const colorKey = document.getElementById('po-color')?.value || 'bw';
+      const rate = colorKey === 'color' ? Number(p.colorRate) : Number(p.bwRate);
       const pages = Math.max(1, Number(document.getElementById('po-pages')?.value || 1));
       const copies = Math.max(1, Number(document.getElementById('po-copies')?.value || 1));
-      const finish = Number(document.getElementById('po-finish')?.value || 0);
-      const total = (rate * pages * copies) + finish;
+      const finishKey = document.getElementById('po-finish')?.value || 'none';
+      const finishMap = { none: 0, lam: Number(p.lamFee), spiral: Number(p.spiralFee), lam_spiral: Number(p.lamSpiralFee) };
+      const finish = finishMap[finishKey] != null ? finishMap[finishKey] : 0;
+      const total = Math.round(((rate * pages * copies) + finish) * 100) / 100;
 
       const totEl = document.getElementById('po-total-display');
       const brkEl = document.getElementById('po-breakdown');
@@ -4996,14 +5514,25 @@
         <a href="https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(waMsg)}" target="_blank" class="inline-block bg-emerald-600 text-white px-4 py-2 rounded-xl mt-1">💬 WhatsApp Reminder அனுப்பவும்</a>`;
     }
 
-    // E. Instant Print & Design Price Estimator
+    // E. Instant Print & Design Price Estimator (Reads Live Admin Prices)
     function calcPrintEstimate() {
+      const p = getLivePricingObj();
       const item = document.getElementById('est-item')?.value || 'vc_std';
       const qty = Number(document.getElementById('est-qty')?.value || 500);
-      const design = Number(document.getElementById('est-design')?.value || 0);
-      const unitRates = { vc_std: 1.2, vc_matte: 1.8, notice_a5: 1.0, notice_a4_col: 3.5, wedding_card: 12.0, color_print: 25.0 };
-      let price = Math.round((unitRates[item] || 2) * qty);
-      if (qty >= 1000) price = Math.round(price * 0.85);
+      const designKey = document.getElementById('est-design')?.value || 'own';
+      const design = designKey === 'new' ? Number(p.designFee || 0) : 0;
+      const unitRates = {
+        vc_std: Number(p.vcStd),
+        vc_matte: Number(p.vcMatte),
+        notice_a5: Number(p.noticeA5),
+        notice_a4_col: Number(p.noticeA4Col),
+        wedding_card: Number(p.weddingCard),
+        color_print: Number(p.colorPrint)
+      };
+      let price = Math.round((unitRates[item] != null ? unitRates[item] : 2) * qty);
+      if (qty >= Number(p.bulkMinQty || 1000) && Number(p.bulkDiscountPct || 0) > 0) {
+        price = Math.round(price * (1 - Number(p.bulkDiscountPct) / 100));
+      }
       const total = price + design;
       const el = document.getElementById('est-total-val');
       if (el) el.textContent = '₹' + total.toLocaleString('en-IN');
@@ -5264,35 +5793,201 @@
       URL.revokeObjectURL(url);
     }
 
+    window._vpsCrmDirectory = [];
+
+    function buildCrmDirectory() {
+      const apps = Array.isArray(window._vpsAdminAppsRef) ? window._vpsAdminAppsRef : [];
+      let publicOrders = [];
+      try { publicOrders = JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]'); } catch (e) {}
+      const regUsers = Array.isArray(window._vpsRegisteredUsersCache) ? window._vpsRegisteredUsersCache : [];
+
+      const mergedAppsMap = new Map();
+      apps.forEach(a => {
+        const k = String(a.reqId || a.id || Math.random()).toUpperCase();
+        mergedAppsMap.set(k, a);
+      });
+      publicOrders.forEach(o => {
+        const k = String(o.reqId || '').toUpperCase();
+        if (k && !mergedAppsMap.has(k)) mergedAppsMap.set(k, o);
+      });
+
+      const crmMap = new Map();
+      const ensureCust = (rawPhone, rawEmail, rawName) => {
+        const digits = String(rawPhone || '').replace(/[^0-9]/g, '');
+        const cleanPhone = digits.length >= 10 ? digits.slice(-10) : digits;
+        const cleanEmail = String(rawEmail || '').trim().toLowerCase();
+        const key = cleanPhone || cleanEmail || String(rawName || '').trim().toLowerCase();
+        if (!key) return null;
+        if (!crmMap.has(key)) {
+          crmMap.set(key, {
+            key,
+            name: String(rawName || 'Customer').trim() || 'Customer',
+            phone: cleanPhone,
+            email: cleanEmail.endsWith('@mobile.vpscomputers.com') ? '' : cleanEmail,
+            orders: [],
+            count: 0,
+            completed: 0,
+            pending: 0,
+            lastService: '',
+            lastDateMs: 0,
+            lastDateStr: '',
+            registered: false
+          });
+        } else {
+          const c = crmMap.get(key);
+          if ((c.name === 'Customer' || !c.name) && rawName) c.name = String(rawName).trim();
+          if (!c.phone && cleanPhone) c.phone = cleanPhone;
+          if (!c.email && cleanEmail && !cleanEmail.endsWith('@mobile.vpscomputers.com')) c.email = cleanEmail;
+        }
+        return crmMap.get(key);
+      };
+
+      regUsers.forEach(u => {
+        const c = ensureCust(u.phone, u.email, u.name);
+        if (c) {
+          c.registered = true;
+          if (u.updatedAtMs > c.lastDateMs) {
+            c.lastDateMs = u.updatedAtMs;
+            c.lastDateStr = new Date(u.updatedAtMs).toLocaleDateString('en-IN');
+          }
+        }
+      });
+
+      mergedAppsMap.forEach(a => {
+        const c = ensureCust(a.phone, a.userEmail, a.name);
+        if (!c) return;
+        const st = String(a.status || 'submitted').toLowerCase();
+        const isDone = st.includes('complete') || st.includes('approve') || st.includes('ready') || st.includes('முடி');
+        const dtMs = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : (a.updatedAtMs || 0);
+        const dtStr = a.rawDateStr || a.when || (dtMs ? new Date(dtMs).toLocaleString('en-IN') : '');
+        c.orders.push({
+          reqId: a.reqId || a.id || '-',
+          service: a.serviceTa || a.serviceEn || 'Online Service',
+          status: isDone ? 'completed' : (st.includes('progress') || st.includes('process') ? 'processing' : (st.includes('reject') || st.includes('hold') ? 'rejected' : 'submitted')),
+          when: dtStr,
+          dtMs,
+          payment: a.utr || '',
+          details: a.details || a.notes || '',
+          adminNote: a.adminNote || ''
+        });
+        c.count++;
+        if (isDone) c.completed++;
+        else c.pending++;
+        if (dtMs >= c.lastDateMs) {
+          c.lastDateMs = dtMs;
+          c.lastDateStr = dtStr;
+          c.lastService = a.serviceTa || a.serviceEn || '';
+        } else if (!c.lastService) {
+          c.lastService = a.serviceTa || a.serviceEn || '';
+        }
+      });
+
+      const list = Array.from(crmMap.values()).sort((a, b) => (b.lastDateMs || 0) - (a.lastDateMs || 0) || b.count - a.count);
+      list.forEach(c => c.orders.sort((a, b) => (b.dtMs || 0) - (a.dtMs || 0)));
+      window._vpsCrmDirectory = list;
+      return list;
+    }
+
     function renderAdminCrm() {
       const box = document.getElementById('adm-crm-list');
       const countEl = document.getElementById('adm-rep-crm-count');
       if (!box) return;
-      const list = window._vpsAdminAppsRef || [];
+      const allCustomers = buildCrmDirectory();
       const q = (document.getElementById('adm-crm-search')?.value || '').trim().toLowerCase();
-      const crmMap = new Map();
-      list.forEach(a => {
-        const phone = String(a.phone || '').replace(/[^0-9]/g, '');
-        const key = phone || String(a.name || '').toLowerCase();
-        if (!key) return;
-        if (!crmMap.has(key)) crmMap.set(key, { name: a.name || 'Customer', phone, count: 0, lastService: a.serviceTa || '' });
-        crmMap.get(key).count++;
-      });
-      const customers = Array.from(crmMap.values()).filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q));
-      if (countEl) countEl.textContent = crmMap.size;
+      const customers = allCustomers.filter(c =>
+        !q ||
+        c.name.toLowerCase().includes(q) ||
+        c.phone.includes(q) ||
+        c.email.toLowerCase().includes(q) ||
+        c.orders.some(o => String(o.reqId).toLowerCase().includes(q) || String(o.service).toLowerCase().includes(q))
+      );
+      if (countEl) countEl.textContent = allCustomers.length;
       if (!customers.length) {
         box.innerHTML = '<p class="text-xs text-slate-400 font-semibold">வாடிக்கையாளர் பதிவுகள் இல்லை.</p>';
         return;
       }
-      box.innerHTML = customers.map(c => `
-        <div class="flex items-center justify-between gap-2 bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
-          <div class="min-w-0">
-            <p class="font-black text-brand-900 truncate">${c.name} <span class="text-[10px] font-bold bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full ml-1">${c.count} Orders</span></p>
-            <p class="text-[11px] text-slate-500 truncate">${c.phone || '-'} • ${c.lastService}</p>
+      box.innerHTML = customers.map(c => {
+        const safeKey = encodeURIComponent(c.key);
+        const waNum = c.phone ? ('91' + c.phone.slice(-10)) : '';
+        return `
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 bg-slate-50 hover:bg-brand-50/40 px-3 py-2.5 rounded-xl border border-slate-200 text-xs transition">
+            <div class="min-w-0 flex-1">
+              <p class="font-black text-brand-900 truncate">
+                ${escRateHtml(c.name)}
+                <span class="text-[10px] font-bold bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full ml-1">${c.count} Orders</span>
+                ${c.registered ? '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full ml-1">Account</span>' : ''}
+              </p>
+              <p class="text-[11px] text-slate-500 truncate mt-0.5">${escRateHtml(c.phone || c.email || '-')}${c.lastService ? ' • ' + escRateHtml(c.lastService) : ''}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="window.vpsShowCrmCustomer('${safeKey}')" class="bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-[10px] px-2.5 py-1.5 rounded-lg">📋 Details</button>
+              ${waNum ? `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px] px-2.5 py-1.5 rounded-lg">💬 WA</a>` : ''}
+            </div>
           </div>
-          ${c.phone ? `<a href="https://wa.me/91${c.phone.slice(-10)}" target="_blank" class="bg-emerald-600 text-white font-extrabold text-[10px] px-2.5 py-1.5 rounded-lg shrink-0">💬 WA</a>` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    window.vpsShowCrmCustomer = function (encodedKey) {
+      const key = decodeURIComponent(encodedKey || '');
+      const list = window._vpsCrmDirectory || buildCrmDirectory();
+      const c = list.find(x => x.key === key);
+      if (!c) return;
+      document.getElementById('crm-m-name').textContent = c.name;
+      document.getElementById('crm-m-meta').textContent = [
+        c.phone ? ('📞 ' + c.phone) : '',
+        c.email ? ('✉️ ' + c.email) : '',
+        c.registered ? '✅ Registered Account' : 'Guest / Sheet Entry'
+      ].filter(Boolean).join(' • ');
+      document.getElementById('crm-m-total').textContent = c.count;
+      document.getElementById('crm-m-done').textContent = c.completed;
+      document.getElementById('crm-m-pending').textContent = c.pending;
+
+      const actionsEl = document.getElementById('crm-m-actions');
+      const waNum = c.phone ? ('91' + c.phone.slice(-10)) : '';
+      actionsEl.innerHTML = (c.phone ? `<a href="tel:${escRateHtml(c.phone)}" class="flex-1 text-center bg-brand-900 hover:bg-brand-800 text-gold-300 font-extrabold text-xs py-2.5 px-3 rounded-xl">📞 Call ${escRateHtml(c.phone)}</a>` : '') +
+        (waNum ? `<a href="https://wa.me/${waNum}?text=${encodeURIComponent('வணக்கம் ' + c.name + ', VPS Computers & Printers-ல் இருந்து பேசுகிறோம்.')}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl">💬 WhatsApp Message</a>` : '');
+
+      const histEl = document.getElementById('crm-m-history');
+      if (!c.orders.length) {
+        histEl.innerHTML = '<p class="text-xs text-slate-400 font-semibold bg-slate-50 p-3 rounded-xl">இவர் கணக்குப் பதிவு செய்துள்ளார், இன்னும் ஆர்டர்கள் இல்லை.</p>';
+      } else {
+        const badgeCls = (st) => st === 'completed' ? 'bg-emerald-100 text-emerald-800' : (st === 'processing' ? 'bg-amber-100 text-amber-900' : (st === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'));
+        histEl.innerHTML = c.orders.map(o => `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-black text-brand-700">${escRateHtml(o.reqId)}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeCls(o.status)}">${escRateHtml(o.status.toUpperCase())}</span>
+            </div>
+            <p class="font-bold text-brand-900">${escRateHtml(o.service)}</p>
+            ${o.when ? `<p class="text-[11px] text-slate-500">🕒 ${escRateHtml(o.when)}</p>` : ''}
+            ${o.payment ? `<p class="text-[11px] text-slate-700">💳 ${escRateHtml(o.payment)}</p>` : ''}
+            ${o.details ? `<p class="text-[11px] text-slate-600">📝 ${escRateHtml(o.details)}</p>` : ''}
+            ${o.adminNote ? `<p class="text-[11px] text-amber-900 font-semibold bg-amber-50 px-2 py-1 rounded-lg">📢 ${escRateHtml(o.adminNote)}</p>` : ''}
+          </div>
+        `).join('');
+      }
+      const m = document.getElementById('crm-detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeCrmDetailModal = function () {
+      const m = document.getElementById('crm-detail-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    };
+
+    function exportCrmCsv() {
+      const list = window._vpsCrmDirectory || buildCrmDirectory();
+      if (!list.length) { alert('Export செய்ய வாடிக்கையாளர் பதிவுகள் இல்லை.'); return; }
+      const headers = ['Name', 'Phone', 'Email', 'Account Type', 'Total Orders', 'Completed', 'Pending', 'Last Service', 'Last Activity'];
+      const rows = list.map(c => [c.name, c.phone, c.email, c.registered ? 'Registered' : 'Guest', c.count, c.completed, c.pending, c.lastService, c.lastDateStr].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('
+');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `VPS-CRM-Customers-${new Date().toISOString().split('T')[0]}.csv`; a.click();
+      URL.revokeObjectURL(url);
     }
 
     function renderAdminStaff() {
@@ -5352,6 +6047,7 @@
         notifications: window.manualLiveNotifs || [],
         flashCards: window.manualFlashCards || [],
         gallery: window.manualGalleryImages || [],
+        pricing: getLivePricingObj(),
         staff: JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]'),
         publicOrders: JSON.parse(localStorage.getItem('vps_public_orders_v1') || '[]'),
         applications: window._vpsAdminAppsRef || []
@@ -5372,6 +6068,7 @@
           if (Array.isArray(data.publicOrders)) localStorage.setItem('vps_public_orders_v1', JSON.stringify(data.publicOrders));
           if (Array.isArray(data.notifications)) localStorage.setItem('vps_manual_notifs_v1', JSON.stringify(data.notifications));
           if (Array.isArray(data.flashCards)) localStorage.setItem('vps_manual_flash_v1', JSON.stringify(data.flashCards));
+          if (data.pricing && typeof data.pricing === 'object') localStorage.setItem('vps_pricing_v1', JSON.stringify(data.pricing));
           alert('✅ Backup வெற்றிகரமாக மீட்டெடுக்கப்பட்டது! பக்கம் புதுப்பிக்கப்படும்.');
           location.reload();
         } catch (err) {
@@ -5398,6 +6095,7 @@
       if (btn) { btn.classList.add('hidden'); btn.classList.remove('flex'); }
     }
 
+    if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
     // Initialize Default Language & View
     setLanguage('ta');
     navigateTo('home');
