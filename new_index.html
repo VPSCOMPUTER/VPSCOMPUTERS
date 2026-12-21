@@ -1217,6 +1217,123 @@
           </div>
 
           <!-- =======================================================
+               AUTO CUSTOMER MESSAGE MANAGER (SMS / WHATSAPP / EMAIL)
+          ======================================================== -->
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-emerald-300 shadow-premium space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider text-emerald-900 bg-emerald-100 px-3 py-0.5 rounded-full">📨 AUTO CUSTOMER MESSAGE SYSTEM</span>
+                <h3 class="text-sm sm:text-base font-black text-brand-900 mt-1.5">தானியங்கி வாடிக்கையாளர் செய்தி அமைப்பு (Auto SMS / WhatsApp / Email)</h3>
+                <p class="text-xs text-slate-500">யாராவது Sign Up, விண்ணப்பம், Print Order, Slot Booking செய்தவுடன் அல்லது Status மாற்றியவுடன் வாடிக்கையாளருக்கு தானாகவே செய்தி செல்லும்.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="window.vpsTestAutoMessage && window.vpsTestAutoMessage()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs px-3.5 py-2 rounded-xl border border-amber-300 transition">🧪 Test Message</button>
+                <button type="button" onclick="window.vpsSaveAutoMsgConfig && window.vpsSaveAutoMsgConfig()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs px-4 py-2 rounded-xl shadow-sm transition">💾 Save Auto-Msg Settings</button>
+              </div>
+            </div>
+
+            <!-- Trigger Toggles -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <h4 class="text-xs font-black text-brand-900">⚡ எப்போது Automatic Message செல்ல வேண்டும்? (Auto Triggers)</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-bold text-slate-800">
+                <label class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adm-am-enabled" class="w-4 h-4 accent-emerald-600" />
+                  <span>✅ Auto-Message Master ON</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adm-am-signup" class="w-4 h-4 accent-emerald-600" />
+                  <span>📝 புதிய கணக்குப் பதிவு (Sign Up)</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adm-am-app" class="w-4 h-4 accent-emerald-600" />
+                  <span>📤 ஆன்லைன் விண்ணப்பம் (Apply)</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adm-am-print" class="w-4 h-4 accent-emerald-600" />
+                  <span>🖨️ Online Print & Xerox Order</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adm-am-slot" class="w-4 h-4 accent-emerald-600" />
+                  <span>📅 இ-சேவை Slot Booking</span>
+                </label>
+                <label class="flex items-center gap-2 bg-white px-3 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                  <input type="checkbox" id="adm-am-status" class="w-4 h-4 accent-emerald-600" />
+                  <span>🔄 Status Update செய்யும்போது</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Delivery Channel & Webhook Setup -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <h4 class="text-xs font-black text-brand-900">📡 செய்தி அனுப்பும் வழி (Delivery Channel: MacroDroid Free SMS/WA / Apps Script Email / WhatsApp API)</h4>
+              <div class="grid sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">அனுப்பும் முறை (Delivery Mode)</label>
+                  <select id="adm-am-mode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                    <option value="apps_script">🔒 Google Apps Script (Email + Server Webhook - Recommended)</option>
+                    <option value="direct_and_script">⚡ Direct MacroDroid Webhook + Apps Script</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-8">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">MacroDroid / WhatsApp Webhook URL (Optional — placeholders: <code>{phone}</code>, <code>{message}</code>)</label>
+                  <input type="url" id="adm-am-webhook" placeholder="https://trigger.macrodroid.com/YOUR-ID/vps-auto-msg?phone={phone}&msg={message}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-mono focus:border-brand-600 focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-12 gap-3 items-center">
+                <label class="sm:col-span-5 flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold cursor-pointer">
+                  <input type="checkbox" id="adm-am-email" class="w-4 h-4 accent-emerald-600" />
+                  <span>📧 இலவச Auto-Email அனுப்பு (Gmail / Apps Script)</span>
+                </label>
+                <div class="sm:col-span-7 flex items-center gap-2">
+                  <span class="text-[11px] font-bold text-slate-600 whitespace-nowrap">🧪 Test எண்:</span>
+                  <input type="tel" id="adm-am-test-phone" maxlength="10" value="9843991974" placeholder="10 இலக்க மொபைல் எண்" class="w-36 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+                  <input type="email" id="adm-am-test-email" placeholder="Test Email (Optional)" class="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs" />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                💡 <strong>₹0 செலவில் Automatic SMS / WhatsApp:</strong> உங்கள் Android போனில் MacroDroid Webhook உருவாக்கி, அதன் URL-ஐ Google Apps Script-ல் (அல்லது மேலே) இணைத்தால், வாடிக்கையாளர் Register செய்த 2 வினாடிகளில் உங்கள் போனில் இருந்தே Automatic SMS/WhatsApp சென்றுவிடும்!
+              </p>
+            </div>
+
+            <!-- Editable Message Templates -->
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <div>
+                <h4 class="text-xs font-black text-brand-900">✍️ Automatic Message மாதிரிகள் (Editable Templates)</h4>
+                <p class="text-[11px] text-slate-500">பயன்படுத்தலாம்: <code>{name}</code>, <code>{phone}</code>, <code>{reqId}</code>, <code>{service}</code>, <code>{details}</code>, <code>{status}</code>, <code>{note}</code></p>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">1. கணக்குப் பதிவு வரவேற்பு செய்தி (Sign Up Welcome)</label>
+                  <textarea id="adm-am-tpl-signup" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">2. விண்ணப்பம் / பிரிண்ட் ஆர்டர் செய்தி (Order Confirmation)</label>
+                  <textarea id="adm-am-tpl-order" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">3. இ-சேவை Slot Booking செய்தி (Appointment Confirmed)</label>
+                  <textarea id="adm-am-tpl-slot" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">4. Status மாற்றம் செய்தி (Status Update)</label>
+                  <textarea id="adm-am-tpl-status" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="adm-am-save-msg" class="text-xs font-extrabold text-emerald-700"></span>
+              <button type="button" onclick="window.vpsClearAutoMsgLog && window.vpsClearAutoMsgLog()" class="text-[11px] font-bold text-slate-500 hover:text-red-600">🗑️ Clear Log</button>
+            </div>
+
+            <!-- Auto-Message Sent Log -->
+            <div class="space-y-2">
+              <h4 class="text-xs font-black text-brand-900">📜 அனுப்பப்பட்ட Automatic Messages வரலாறு (Recent Auto-Message Log):</h4>
+              <div id="adm-automsg-log" class="space-y-1.5 max-h-56 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- =======================================================
                4. REPORTS, ANALYTICS & AUTOMATIC BACKUP SUITE
           ======================================================== -->
           <div class="grid lg:grid-cols-12 gap-5">
@@ -2104,9 +2221,15 @@
       </div>
 
       <div class="space-y-3.5">
-        <div id="auth-name-wrap" class="hidden">
-          <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="உங்கள் பெயர் *" data-en="Your Name *">உங்கள் பெயர் *</label>
-          <input type="text" id="auth-name" maxlength="100" data-ta-ph="உங்கள் பெயரை உள்ளிடவும்" data-en-ph="Enter your full name" placeholder="உங்கள் பெயரை உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+        <div id="auth-name-wrap" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="உங்கள் பெயர் *" data-en="Your Name *">உங்கள் பெயர் *</label>
+            <input type="text" id="auth-name" maxlength="100" data-ta-ph="உங்கள் பெயரை உள்ளிடவும்" data-en-ph="Enter your full name" placeholder="உங்கள் பெயரை உள்ளிடவும்" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="📲 WhatsApp / SMS மொபைல் எண் (உடனடி செய்தி பெற)" data-en="📲 WhatsApp / SMS Mobile Number (for Auto-Alerts)">📲 WhatsApp / SMS மொபைல் எண் (உடனடி செய்தி பெற)</label>
+            <input type="tel" id="auth-phone" maxlength="10" data-ta-ph="10 இலக்க மொபைல் எண் (உதா: 9843991974)" data-en-ph="10-digit mobile number" placeholder="10 இலக்க மொபைல் எண் (உதா: 9843991974)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 focus:outline-none" />
+          </div>
         </div>
         <div>
           <label class="block text-xs font-extrabold text-brand-900 mb-1" data-ta="📱 மொபைல் எண் அல்லது மின்னஞ்சல் *" data-en="📱 Mobile Number or Email *">📱 மொபைல் எண் அல்லது மின்னஞ்சல் *</label>
@@ -2179,6 +2302,19 @@
           <div id="crm-m-history" class="space-y-2"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- AUTO-MESSAGE INSTANT CONFIRMATION TOAST -->
+  <div id="vps-automsg-toast" class="fixed bottom-20 sm:bottom-5 right-3 sm:right-5 left-3 sm:left-auto z-50 hidden max-w-md bg-brand-950 text-white border-2 border-gold-400/70 rounded-2xl p-4 shadow-2xl">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl gold-gradient text-brand-950 flex items-center justify-center text-xl shrink-0">📨</div>
+      <div class="min-w-0 flex-1">
+        <p id="vps-toast-title" class="text-xs sm:text-sm font-black text-gold-300">✅ பதிவு வெற்றிகரம்!</p>
+        <p id="vps-toast-body" class="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-relaxed"></p>
+        <div id="vps-toast-actions" class="mt-2 flex flex-wrap gap-2"></div>
+      </div>
+      <button type="button" onclick="closeAutoMsgToast()" class="text-slate-400 hover:text-white text-xs font-bold px-1.5">✕</button>
     </div>
   </div>
 
@@ -2337,10 +2473,25 @@
         btn.disabled = true;
         if (authMode === 'signup') {
           if (!name) { showError(errText('missing-name')); return; }
+          const extraPhoneRaw = ($('auth-phone')?.value || '').replace(/[^0-9]/g, '');
+          const finalPhone = phone || (extraPhoneRaw.length >= 10 ? extraPhoneRaw.slice(-10) : '');
+          const realEmail = rawId.includes('@') ? rawId : '';
           const cred = await createUserWithEmailAndPassword(auth, emailForAuth, password);
           await updateProfile(cred.user, { displayName: name });
-          await saveProfile(cred.user, name, phone);
+          await saveProfile(cred.user, name, finalPhone);
           $('auth-user-name').textContent = '👤 ' + name;
+          if ($('auth-phone')) $('auth-phone').value = '';
+          if (typeof window.vpsDispatchAutoMessage === 'function') {
+            window.vpsDispatchAutoMessage({
+              eventType: 'signup',
+              name: name,
+              phone: finalPhone,
+              email: realEmail,
+              reqId: 'REG-' + String(Date.now()).slice(-6),
+              service: 'VPS Customer Account Registration',
+              details: finalPhone ? ('Mobile: ' + finalPhone) : ('Email: ' + realEmail)
+            });
+          }
         } else {
           await signInWithEmailAndPassword(auth, emailForAuth, password);
         }
@@ -2359,7 +2510,19 @@
       const provider = new GoogleAuthProvider();
       try {
         const cred = await signInWithPopup(auth, provider);
+        const isFirstTime = !!(cred && cred._tokenResponse && cred._tokenResponse.isNewUser);
         await saveProfile(cred.user);
+        if (isFirstTime && typeof window.vpsDispatchAutoMessage === 'function') {
+          window.vpsDispatchAutoMessage({
+            eventType: 'signup',
+            name: cred.user.displayName || 'Customer',
+            phone: extractMobileFromUser(cred.user),
+            email: cred.user.email || '',
+            reqId: 'REG-' + String(Date.now()).slice(-6),
+            service: 'VPS Google Account Registration',
+            details: 'Email: ' + (cred.user.email || '')
+          });
+        }
         window.closeAuthModal();
       } catch (e) {
         if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') {
@@ -2990,6 +3153,21 @@
 
       if (cached) { cached.status = newStatus; cached.adminNote = newNote; }
       updateAdminStats(allAdminAppsCache);
+      if (updated && typeof window.vpsDispatchAutoMessage === 'function') {
+        const stLabel = getStatusBadgeInfo(newStatus, true).label;
+        const custEmail = cached.userEmail && !String(cached.userEmail).endsWith('@mobile.vpscomputers.com') ? cached.userEmail : '';
+        window.vpsDispatchAutoMessage({
+          eventType: 'status_update',
+          name: cached.name || 'Customer',
+          phone: cached.phone || '',
+          email: custEmail,
+          reqId: cleanReqId,
+          service: cached.serviceTa || cached.serviceEn || 'Online Service',
+          status: stLabel,
+          note: newNote || '-',
+          silentToast: true
+        });
+      }
 
       const badgeEl = $('adm-badge-' + appId);
       if (badgeEl) {
@@ -3021,6 +3199,56 @@
     const LS_PRICING_KEY = 'vps_pricing_v1';
     const LS_CRM_MANUAL_KEY = 'vps_crm_manual_v1';
     const LS_CRM_NOTES_KEY = 'vps_crm_notes_v1';
+    const LS_AUTOMSG_CFG_KEY = 'vps_automsg_cfg_v1';
+    const LS_AUTOMSG_LOG_KEY = 'vps_automsg_log_v1';
+    const DEFAULT_AUTOMSG_CFG = {
+      enabled: true,
+      onSignup: true,
+      onApplication: true,
+      onPrintOrder: true,
+      onSlotBooking: true,
+      onStatusUpdate: true,
+      sendEmail: true,
+      mode: 'apps_script',
+      webhookUrl: '',
+      tplSignup: 'வணக்கம் {name}! VPS Computers & Printers-ல் உங்கள் கணக்கு வெற்றிகரமாகப் பதிவு செய்யப்பட்டது. பதிவு எண்: {reqId}. உதவிக்கு: 9843991974 | vpscomputers.com',
+      tplOrder: 'வணக்கம் {name}! உங்கள் {service} பதிவு செய்யப்பட்டது. Token ID: {reqId}. விவரம்: {details}. நிலை அறிய: vpscomputers.com | 9843991974',
+      tplSlot: 'வணக்கம் {name}! உங்கள் இ-சேவை Slot முன்பதிவு உறுதியானது. Token: {reqId} | {details}. சரியான நேரத்திற்கு ஆவணங்களுடன் வரவும். - VPS Computers (9843991974)',
+      tplStatus: 'வணக்கம் {name}! உங்கள் {service} ({reqId}) நிலை: {status}. குறிப்பு: {note} - VPS Computers & Printers (9843991974)'
+    };
+    function sanitizeAutoMsgCfg(raw) {
+      const c = raw && typeof raw === 'object' ? raw : {};
+      const bool = (v, fb) => (typeof v === 'boolean' ? v : fb);
+      const str = (v, fb, maxLen) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, maxLen) : fb);
+      return {
+        enabled: bool(c.enabled, DEFAULT_AUTOMSG_CFG.enabled),
+        onSignup: bool(c.onSignup, DEFAULT_AUTOMSG_CFG.onSignup),
+        onApplication: bool(c.onApplication, DEFAULT_AUTOMSG_CFG.onApplication),
+        onPrintOrder: bool(c.onPrintOrder, DEFAULT_AUTOMSG_CFG.onPrintOrder),
+        onSlotBooking: bool(c.onSlotBooking, DEFAULT_AUTOMSG_CFG.onSlotBooking),
+        onStatusUpdate: bool(c.onStatusUpdate, DEFAULT_AUTOMSG_CFG.onStatusUpdate),
+        sendEmail: bool(c.sendEmail, DEFAULT_AUTOMSG_CFG.sendEmail),
+        mode: c.mode === 'direct_and_script' ? 'direct_and_script' : 'apps_script',
+        webhookUrl: typeof c.webhookUrl === 'string' ? c.webhookUrl.trim().slice(0, 400) : '',
+        tplSignup: str(c.tplSignup, DEFAULT_AUTOMSG_CFG.tplSignup, 500),
+        tplOrder: str(c.tplOrder, DEFAULT_AUTOMSG_CFG.tplOrder, 500),
+        tplSlot: str(c.tplSlot, DEFAULT_AUTOMSG_CFG.tplSlot, 500),
+        tplStatus: str(c.tplStatus, DEFAULT_AUTOMSG_CFG.tplStatus, 500)
+      };
+    }
+    function loadLocalAutoMsgCfg() {
+      try {
+        const raw = localStorage.getItem(LS_AUTOMSG_CFG_KEY);
+        return sanitizeAutoMsgCfg(raw ? JSON.parse(raw) : DEFAULT_AUTOMSG_CFG);
+      } catch (e) { return sanitizeAutoMsgCfg(DEFAULT_AUTOMSG_CFG); }
+    }
+    window.vpsAutoMsgCfg = loadLocalAutoMsgCfg();
+    window.vpsGetAutoMsgCfg = function () { return window.vpsAutoMsgCfg || sanitizeAutoMsgCfg(DEFAULT_AUTOMSG_CFG); };
+    window.vpsGetCurrentUserEmail = function () {
+      if (!currentUser || !currentUser.email) return '';
+      const em = String(currentUser.email);
+      return em.endsWith('@mobile.vpscomputers.com') ? '' : em;
+    };
     const DEFAULT_PRICING = {
       bwRate: 2,
       colorRate: 10,
@@ -3112,6 +3340,7 @@
       renderAdminGalleryList();
       if (typeof window.applyCustomPricingToUI === 'function') window.applyCustomPricingToUI();
       populateAdminPricingInputs();
+      populateAdminAutoMsgInputs();
     }
 
     function applyRemoteCmsData(data) {
@@ -3129,6 +3358,12 @@
         const cleanP = sanitizePricing(data.pricing);
         window.vpsPricing = cleanP;
         try { localStorage.setItem(LS_PRICING_KEY, JSON.stringify(cleanP)); } catch (e) {}
+        changed = true;
+      }
+      if (data.autoMsgCfg && typeof data.autoMsgCfg === 'object') {
+        const cleanAm = sanitizeAutoMsgCfg(data.autoMsgCfg);
+        window.vpsAutoMsgCfg = cleanAm;
+        try { localStorage.setItem(LS_AUTOMSG_CFG_KEY, JSON.stringify(cleanAm)); } catch (e) {}
         changed = true;
       }
       if (changed) refreshAllPublicViews();
@@ -3160,6 +3395,7 @@
         })),
         logo: String(window.customSiteLogoData || ''),
         pricing: sanitizePricing(window.vpsPricing),
+        autoMsgCfg: sanitizeAutoMsgCfg(window.vpsAutoMsgCfg),
         updatedAt: Date.now()
       };
 
@@ -3196,6 +3432,7 @@
         gallery: window.manualGalleryImages || [],
         logo: window.customSiteLogoData || '',
         pricing: sanitizePricing(window.vpsPricing),
+        autoMsgCfg: sanitizeAutoMsgCfg(window.vpsAutoMsgCfg),
         updatedAt: Date.now()
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -3738,6 +3975,78 @@
       if (typeof renderAdminCrm === 'function') renderAdminCrm();
     };
 
+    function populateAdminAutoMsgInputs() {
+      const c = window.vpsGetAutoMsgCfg();
+      const setChk = (id, val) => { const el = $(id); if (el) el.checked = !!val; };
+      const setVal = (id, val) => { const el = $(id); if (el) el.value = val || ''; };
+      setChk('adm-am-enabled', c.enabled);
+      setChk('adm-am-signup', c.onSignup);
+      setChk('adm-am-app', c.onApplication);
+      setChk('adm-am-print', c.onPrintOrder);
+      setChk('adm-am-slot', c.onSlotBooking);
+      setChk('adm-am-status', c.onStatusUpdate);
+      setChk('adm-am-email', c.sendEmail);
+      setVal('adm-am-mode', c.mode);
+      setVal('adm-am-webhook', c.webhookUrl);
+      setVal('adm-am-tpl-signup', c.tplSignup);
+      setVal('adm-am-tpl-order', c.tplOrder);
+      setVal('adm-am-tpl-slot', c.tplSlot);
+      setVal('adm-am-tpl-status', c.tplStatus);
+      if (typeof window.renderAdminAutoMsgLog === 'function') window.renderAdminAutoMsgLog();
+    }
+
+    window.vpsSaveAutoMsgConfig = async function () {
+      if (!isUserAdminEmail(currentUser)) return;
+      const updated = sanitizeAutoMsgCfg({
+        enabled: !!$('adm-am-enabled')?.checked,
+        onSignup: !!$('adm-am-signup')?.checked,
+        onApplication: !!$('adm-am-app')?.checked,
+        onPrintOrder: !!$('adm-am-print')?.checked,
+        onSlotBooking: !!$('adm-am-slot')?.checked,
+        onStatusUpdate: !!$('adm-am-status')?.checked,
+        sendEmail: !!$('adm-am-email')?.checked,
+        mode: $('adm-am-mode')?.value || 'apps_script',
+        webhookUrl: $('adm-am-webhook')?.value || '',
+        tplSignup: $('adm-am-tpl-signup')?.value || '',
+        tplOrder: $('adm-am-tpl-order')?.value || '',
+        tplSlot: $('adm-am-tpl-slot')?.value || '',
+        tplStatus: $('adm-am-tpl-status')?.value || ''
+      });
+      window.vpsAutoMsgCfg = updated;
+      try { localStorage.setItem(LS_AUTOMSG_CFG_KEY, JSON.stringify(updated)); } catch (e) {}
+      const cloudOk = await syncCmsStateToCloud();
+      const stEl = $('adm-am-save-msg');
+      if (stEl) {
+        stEl.textContent = cloudOk
+          ? '✅ Auto-Message அமைப்புகள் சேமிக்கப்பட்டு இணையதளத்தில் வெளியிடப்பட்டன!'
+          : '✅ Auto-Message அமைப்புகள் சேமிக்கப்பட்டன (மற்ற சாதனங்களிலும் இயங்க site-data.json / Firestore Rules சரிபார்க்கவும்).';
+        setTimeout(() => { stEl.textContent = ''; }, 4500);
+      }
+    };
+
+    window.vpsTestAutoMessage = async function () {
+      if (!isUserAdminEmail(currentUser)) return;
+      await window.vpsSaveAutoMsgConfig();
+      const phone = ($('adm-am-test-phone')?.value || '9843991974').replace(/[^0-9]/g, '').slice(-10);
+      const email = ($('adm-am-test-email')?.value || '').trim();
+      if (typeof window.vpsDispatchAutoMessage === 'function') {
+        await window.vpsDispatchAutoMessage({
+          eventType: 'application',
+          name: 'Test Customer',
+          phone: phone,
+          email: email,
+          reqId: 'TEST-' + String(Date.now()).slice(-4),
+          service: 'Auto-Message Test (VPS Computers)',
+          details: 'Automated message test check'
+        });
+      }
+      const stEl = $('adm-am-save-msg');
+      if (stEl) {
+        stEl.textContent = `🧪 Test Message அனுப்பப்பட்டது (${phone || email || '-'})! கீழே உள்ள Log-ஐ பார்க்கவும்.`;
+        setTimeout(() => { stEl.textContent = ''; }, 4500);
+      }
+    };
+
     window.refreshAdminManualLists = function () {
       renderAdminCustomNotifs();
       renderAdminFlashList();
@@ -3745,6 +4054,7 @@
       populateAdminPricingInputs();
       populateAdminServicePriceSelector();
       renderAdminServicePricesList();
+      populateAdminAutoMsgInputs();
       if (typeof window.refreshAdminEnterpriseWidgets === 'function') window.refreshAdminEnterpriseWidgets();
     };
 
@@ -5193,8 +5503,19 @@
               docs: uploadedDocNames.length ? uploadedDocNames : (extraText ? [extraText] : [])
             });
           }
+          if (typeof window.vpsDispatchAutoMessage === 'function') {
+            window.vpsDispatchAutoMessage({
+              eventType: 'application',
+              name: name,
+              phone: phone,
+              email: (typeof window.vpsGetCurrentUserEmail === 'function') ? window.vpsGetCurrentUserEmail() : '',
+              reqId: reqId,
+              service: serviceTitle,
+              details: extraText || notes || ('UTR: ' + (utr || 'Pay at Shop'))
+            });
+          }
           statusEl.className = 'p-3.5 rounded-xl text-xs font-extrabold text-center bg-emerald-100 text-emerald-900 border border-emerald-300 block';
-          statusEl.innerHTML = `✅ உங்கள் விண்ணப்ப விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டன!<br>உங்கள் விண்ணப்ப எண் (Request ID): <span class="text-base text-brand-700">${reqId}</span>`;
+          statusEl.innerHTML = `✅ உங்கள் விண்ணப்ப விவரங்கள் வெற்றிகரமாகப் பதிவு செய்யப்பட்டன!<br>உங்கள் விண்ணப்ப எண் (Request ID): <span class="text-base text-brand-700">${reqId}</span><br><span class="text-[11px] font-bold text-emerald-800">📨 உங்கள் எண்ணிற்கு உறுதிப்படுத்தல் செய்தி அனுப்பப்பட்டது!</span>`;
           submitBtn.textContent = '✔ வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது';
         } else {
           throw new Error('Upload Error');
@@ -5570,6 +5891,17 @@
         if (window.vpsSavePublicOrder) {
           await window.vpsSavePublicOrder({ reqId: tokenId, type: 'print-order', serviceTa: 'Online Print & Xerox Order', name, phone, utr, details, status: 'submitted' });
         }
+        if (typeof window.vpsDispatchAutoMessage === 'function') {
+          window.vpsDispatchAutoMessage({
+            eventType: 'print_order',
+            name: name,
+            phone: phone,
+            email: (typeof window.vpsGetCurrentUserEmail === 'function') ? window.vpsGetCurrentUserEmail() : '',
+            reqId: tokenId,
+            service: 'Online Print & Xerox Order',
+            details: details
+          });
+        }
         const waText = `வணக்கம் VPS Computers, Online Print Order!\n🆔 Token: ${tokenId}\n👤 Name: ${name}\n📞 Phone: ${phone}\n🖨️ ${details}\n💳 Payment: ${utr}`;
         statusBox.className = 'p-4 rounded-2xl text-xs font-extrabold text-center bg-emerald-100 text-emerald-900 border border-emerald-300 space-y-2 block';
         const rcptPayload = JSON.stringify({ reqId: tokenId, name, phone, service: 'Online Print & Xerox Order', details, amount: '₹' + total, utr }).replace(/'/g, '&#39;');
@@ -5648,6 +5980,17 @@
       const details = `Slot: ${dateVal} @ ${selectedSlotTime} | Service: ${srvTxt}`;
       if (window.vpsSavePublicOrder) {
         await window.vpsSavePublicOrder({ reqId: tokenId, type: 'slot-booking', serviceTa: 'e-Sevai Slot Booking: ' + srvTxt, name, phone, details, status: 'submitted' });
+      }
+      if (typeof window.vpsDispatchAutoMessage === 'function') {
+        window.vpsDispatchAutoMessage({
+          eventType: 'slot_booking',
+          name: name,
+          phone: phone,
+          email: (typeof window.vpsGetCurrentUserEmail === 'function') ? window.vpsGetCurrentUserEmail() : '',
+          reqId: tokenId,
+          service: 'e-Sevai Slot Booking: ' + srvTxt,
+          details: details
+        });
       }
       if (typeof GOOGLE_SCRIPT_URL === 'string' && GOOGLE_SCRIPT_URL.startsWith('http')) {
         fetch(GOOGLE_SCRIPT_URL, {
@@ -6230,6 +6573,7 @@
         flashCards: window.manualFlashCards || [],
         gallery: window.manualGalleryImages || [],
         pricing: getLivePricingObj(),
+        autoMsgCfg: (typeof window.vpsGetAutoMsgCfg === 'function') ? window.vpsGetAutoMsgCfg() : {},
         crmManual: JSON.parse(localStorage.getItem('vps_crm_manual_v1') || '[]'),
         crmNotes: JSON.parse(localStorage.getItem('vps_crm_notes_v1') || '{}'),
         staff: JSON.parse(localStorage.getItem('vps_staff_list_v1') || '[]'),
@@ -6253,6 +6597,7 @@
           if (Array.isArray(data.notifications)) localStorage.setItem('vps_manual_notifs_v1', JSON.stringify(data.notifications));
           if (Array.isArray(data.flashCards)) localStorage.setItem('vps_manual_flash_v1', JSON.stringify(data.flashCards));
           if (data.pricing && typeof data.pricing === 'object') localStorage.setItem('vps_pricing_v1', JSON.stringify(data.pricing));
+          if (data.autoMsgCfg && typeof data.autoMsgCfg === 'object') localStorage.setItem('vps_automsg_cfg_v1', JSON.stringify(data.autoMsgCfg));
           if (Array.isArray(data.crmManual)) localStorage.setItem('vps_crm_manual_v1', JSON.stringify(data.crmManual));
           if (data.crmNotes && typeof data.crmNotes === 'object') localStorage.setItem('vps_crm_notes_v1', JSON.stringify(data.crmNotes));
           alert('✅ Backup வெற்றிகரமாக மீட்டெடுக்கப்பட்டது! பக்கம் புதுப்பிக்கப்படும்.');
@@ -6263,6 +6608,174 @@
       };
       reader.readAsText(inputEl.files[0]);
     }
+
+    // 5B. AUTOMATIC CUSTOMER MESSAGE ENGINE (Apps Script Email/SMS/WA + MacroDroid Webhook + Toast + Log)
+    function formatAutoMsgTemplate(tpl, vars) {
+      return String(tpl || '')
+        .replace(/\{name\}/gi, vars.name || 'Customer')
+        .replace(/\{phone\}/gi, vars.phone || '-')
+        .replace(/\{reqId\}/gi, vars.reqId || '-')
+        .replace(/\{service\}/gi, vars.service || 'VPS Service')
+        .replace(/\{details\}/gi, vars.details || '-')
+        .replace(/\{status\}/gi, vars.status || 'Submitted')
+        .replace(/\{note\}/gi, vars.note || '-');
+    }
+
+    let autoMsgToastTimer = null;
+    function showAutoMsgToast(title, body, phone, msgText) {
+      const box = document.getElementById('vps-automsg-toast');
+      if (!box) return;
+      document.getElementById('vps-toast-title').textContent = title;
+      document.getElementById('vps-toast-body').textContent = body;
+      const actEl = document.getElementById('vps-toast-actions');
+      const waShopUrl = `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(msgText)}`;
+      actEl.innerHTML = `<a href="${waShopUrl}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-3 py-1.5 rounded-lg">💬 WhatsApp நகல் பெறு</a>`;
+      box.classList.remove('hidden');
+      if (autoMsgToastTimer) clearTimeout(autoMsgToastTimer);
+      autoMsgToastTimer = setTimeout(() => { closeAutoMsgToast(); }, 9000);
+    }
+
+    function closeAutoMsgToast() {
+      const box = document.getElementById('vps-automsg-toast');
+      if (box) box.classList.add('hidden');
+    }
+
+    window.renderAdminAutoMsgLog = function () {
+      const box = document.getElementById('adm-automsg-log');
+      if (!box) return;
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem('vps_automsg_log_v1') || '[]'); } catch (e) {}
+      if (!logs.length) {
+        box.innerHTML = '<p class="text-[11px] text-slate-400 font-semibold">இன்னும் Automatic Messages எதுவும் அனுப்பப்படவில்லை.</p>';
+        return;
+      }
+      box.innerHTML = logs.map(l => {
+        const waNum = l.phone ? ('91' + String(l.phone).replace(/[^0-9]/g, '').slice(-10)) : '';
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">${escRateHtml(l.eventType)}</span>
+                <span class="font-black text-brand-900">${escRateHtml(l.name)}</span>
+                <span class="text-[11px] font-bold text-slate-500">${escRateHtml(l.phone || l.email || '-')}</span>
+                <span class="text-[10px] text-slate-400">• ${escRateHtml(l.when)}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 mt-1 break-words">${escRateHtml(l.message)}</p>
+              <p class="text-[10px] font-bold text-indigo-700 mt-0.5">📡 ${escRateHtml(l.channels)}</p>
+            </div>
+            ${waNum ? `<a href="https://wa.me/${waNum}?text=${encodeURIComponent(l.message)}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px] px-2.5 py-1.5 rounded-lg shrink-0">💬 WA</a>` : ''}
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.vpsClearAutoMsgLog = function () {
+      try { localStorage.removeItem('vps_automsg_log_v1'); } catch (e) {}
+      if (typeof window.renderAdminAutoMsgLog === 'function') window.renderAdminAutoMsgLog();
+    };
+
+    window.vpsDispatchAutoMessage = async function (evt) {
+      const cfg = (typeof window.vpsGetAutoMsgCfg === 'function') ? window.vpsGetAutoMsgCfg() : { enabled: true, onSignup: true, onApplication: true, onPrintOrder: true, onSlotBooking: true, onStatusUpdate: true, sendEmail: true, mode: 'apps_script', webhookUrl: '' };
+      if (!cfg.enabled) return false;
+
+      const type = String(evt.eventType || 'application');
+      if (type === 'signup' && !cfg.onSignup) return false;
+      if (type === 'application' && !cfg.onApplication) return false;
+      if (type === 'print_order' && !cfg.onPrintOrder) return false;
+      if (type === 'slot_booking' && !cfg.onSlotBooking) return false;
+      if (type === 'status_update' && !cfg.onStatusUpdate) return false;
+
+      const digits = String(evt.phone || '').replace(/[^0-9]/g, '');
+      const cleanPhone = digits.length >= 10 ? digits.slice(-10) : digits;
+      const cleanEmail = String(evt.email || '').trim();
+      const vars = {
+        name: String(evt.name || 'Customer').trim() || 'Customer',
+        phone: cleanPhone,
+        reqId: String(evt.reqId || '-'),
+        service: String(evt.service || 'VPS Service'),
+        details: String(evt.details || '-'),
+        status: String(evt.status || 'Submitted'),
+        note: String(evt.note || '-')
+      };
+
+      const tpl = type === 'signup' ? cfg.tplSignup
+        : (type === 'slot_booking' ? cfg.tplSlot
+          : (type === 'status_update' ? cfg.tplStatus : cfg.tplOrder));
+      const message = formatAutoMsgTemplate(tpl, vars);
+      const channels = [];
+
+      // 1. Send to Google Apps Script (handles Free MailApp Email + Owner Alert + Server-side MacroDroid / WhatsApp Cloud API / Fast2SMS)
+      if (typeof GOOGLE_SCRIPT_URL === 'string' && GOOGLE_SCRIPT_URL.startsWith('http')) {
+        try {
+          fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'sendAutoMessage',
+              eventType: type,
+              name: vars.name,
+              phone: cleanPhone,
+              email: cfg.sendEmail ? cleanEmail : '',
+              reqId: vars.reqId,
+              service: vars.service,
+              details: vars.details,
+              status: vars.status,
+              note: vars.note,
+              message: message,
+              webhookUrl: (cfg.mode === 'apps_script' && cfg.webhookUrl) ? cfg.webhookUrl : ''
+            })
+          }).catch(() => {});
+          channels.push('Apps Script' + (cfg.sendEmail && cleanEmail ? ' + Email' : ''));
+        } catch (eGsAm) {}
+      }
+
+      // 2. Optional Direct Browser MacroDroid / Webhook trigger (works immediately without Apps Script update!)
+      if (cfg.mode === 'direct_and_script' && cfg.webhookUrl && cleanPhone) {
+        try {
+          let hookUrl = cfg.webhookUrl;
+          if (hookUrl.includes('{phone}') || hookUrl.includes('{message}')) {
+            hookUrl = hookUrl
+              .replace(/\{phone\}/gi, encodeURIComponent(cleanPhone))
+              .replace(/\{message\}/gi, encodeURIComponent(message))
+              .replace(/\{name\}/gi, encodeURIComponent(vars.name))
+              .replace(/\{reqId\}/gi, encodeURIComponent(vars.reqId));
+          } else {
+            hookUrl += (hookUrl.includes('?') ? '&' : '?') + `phone=${encodeURIComponent(cleanPhone)}&msg=${encodeURIComponent(message)}&name=${encodeURIComponent(vars.name)}&reqId=${encodeURIComponent(vars.reqId)}`;
+          }
+          fetch(hookUrl, { method: 'GET', mode: 'no-cors' }).catch(() => {});
+          channels.push('Direct Webhook (SMS/WA)');
+        } catch (eHook) {}
+      }
+
+      // 3. Record in Admin Auto-Message Log
+      try {
+        const logs = JSON.parse(localStorage.getItem('vps_automsg_log_v1') || '[]');
+        logs.unshift({
+          eventType: type.toUpperCase(),
+          name: vars.name,
+          phone: cleanPhone,
+          email: cleanEmail,
+          reqId: vars.reqId,
+          message: message,
+          channels: channels.join(' • ') || 'Logged',
+          when: new Date().toLocaleString('en-IN')
+        });
+        localStorage.setItem('vps_automsg_log_v1', JSON.stringify(logs.slice(0, 40)));
+        if (typeof window.renderAdminAutoMsgLog === 'function') window.renderAdminAutoMsgLog();
+      } catch (eLog) {}
+
+      // 4. Show instant confirmation toast to customer (except silent admin updates)
+      if (!evt.silentToast) {
+        const targetDisp = [cleanPhone ? ('📱 ' + cleanPhone) : '', cleanEmail ? ('📧 ' + cleanEmail) : ''].filter(Boolean).join(' / ');
+        const title = currentLang === 'ta' ? '✅ பதிவு வெற்றிகரம்! செய்தி அனுப்பப்பட்டது' : '✅ Registered! Auto-Message Sent';
+        const body = currentLang === 'ta'
+          ? `${vars.name}, உங்கள் பதிவு (${vars.reqId}) வெற்றிகரமாக முடிந்தது.${targetDisp ? ' ' + targetDisp + '-க்கு உறுதிப்படுத்தல் செய்தி அனுப்பப்பட்டுள்ளது.' : ''}`
+          : `${vars.name}, your registration (${vars.reqId}) is confirmed.${targetDisp ? ' Confirmation sent to ' + targetDisp + '.' : ''}`;
+        showAutoMsgToast(title, body, cleanPhone, message);
+      }
+      return true;
+    };
 
     // 6. PWA Mobile App Install Prompt
     let deferredPwaPrompt = null;
